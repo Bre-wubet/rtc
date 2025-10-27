@@ -1,0 +1,183 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  username        String           @unique
+  email           String?          @unique
+  phoneNumber     String?          @unique
+  passwordHash    String?
+  avatarUrl       String?
+  status          UserStatus       @default(OFFLINE)
+  lastSeen        DateTime?        
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  // Relations
+  rooms           RoomParticipant[]
+  messages        Message[]
+  callsInitiated  Call[]           @relation("CallInitiator")
+  callsReceived   Call[]           @relation("CallReceiver")
+  smsLogs         SMSLog[]
+  presences   Presence[]   @relation("UserPresence")
+}
+
+enum UserStatus {
+  ONLINE
+  OFFLINE
+  AWAY
+  BUSY
+}
+
+model Room {
+  id            String             @id @default(cuid())
+  name          String?
+  type          RoomType           @default(ONE_TO_ONE)
+  isPrivate     Boolean            @default(false)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  // Relations
+  participants  RoomParticipant[]
+  messages      Message[]
+  calls         Call[]
+}
+
+enum RoomType {
+  ONE_TO_ONE
+  ONE_TO_MANY
+  MANY_TO_ONE
+  MANY_TO_MANY
+}
+
+model RoomParticipant {
+  id         String    @id @default(cuid())
+  role       RoomRole  @default(MEMBER)
+  joinedAt   DateTime  @default(now())
+  leftAt     DateTime?
+  muted      Boolean   @default(false)
+  videoOn    Boolean   @default(true)
+  audioOn    Boolean   @default(true)
+
+  // Relations
+  userId     String
+  roomId     String
+  user       User      @relation(fields: [userId], references: [id])
+  room       Room      @relation(fields: [roomId], references: [id])
+}
+
+enum RoomRole {
+  HOST
+  MEMBER
+  GUEST
+}
+
+model Message {
+  id          String       @id @default(cuid())
+  content     String?
+  type        MessageType  @default(TEXT)
+  sentAt      DateTime     @default(now())
+  readAt      DateTime?
+  senderId    String
+  roomId      String
+
+  // Relations
+  sender      User         @relation(fields: [senderId], references: [id])
+  room        Room         @relation(fields: [roomId], references: [id])
+}
+
+enum MessageType {
+  TEXT
+  SIGNAL
+  SYSTEM
+  IMAGE
+  VIDEO
+  FILE
+}
+
+model Call {
+  id             String        @id @default(cuid())
+  callType       CallType      @default(VOICE)
+  startedAt      DateTime      @default(now())
+  endedAt        DateTime?
+  duration       Int?
+  status         CallStatus    @default(ONGOING)
+  roomId         String?
+  initiatorId    String
+  receiverId     String?
+
+  // Relations
+  room           Room?         @relation(fields: [roomId], references: [id])
+  initiator      User          @relation("CallInitiator", fields: [initiatorId], references: [id])
+  receiver       User?         @relation("CallReceiver", fields: [receiverId], references: [id])
+  mediaStreams   MediaStream[]
+}
+
+enum CallType {
+  VOICE
+  VIDEO
+}
+
+enum CallStatus {
+  ONGOING
+  COMPLETED
+  MISSED
+  CANCELLED
+}
+
+model MediaStream {
+  id           String   @id @default(cuid())
+  callId       String
+  type         MediaType
+  url          String?
+  duration     Int?
+  createdAt    DateTime @default(now())
+
+  call         Call     @relation(fields: [callId], references: [id])
+}
+
+enum MediaType {
+  AUDIO
+  VIDEO
+}
+
+model Presence {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  isOnline  Boolean    @default(false)
+  lastActive DateTime  @default(now())
+
+  user      User     @relation("UserPresence", fields: [userId], references: [id])
+}
+
+model SMSLog {
+  id          String     @id @default(cuid())
+  toNumber    String
+  fromNumber  String?
+  message     String
+  status      SMSStatus  @default(SENT)
+  sentAt      DateTime   @default(now())
+  provider    String?    // e.g., Twilio, Vonage, etc.
+
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id])
+}
+
+enum SMSStatus {
+  SENT
+  DELIVERED
+  FAILED
+}
