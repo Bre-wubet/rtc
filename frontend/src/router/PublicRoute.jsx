@@ -3,7 +3,7 @@
  * Redirects to dashboard if already authenticated
  */
 import { Navigate } from 'react-router-dom';
-import { useAuthStore } from '../store/useAuthStore.js';
+import useAuthStore from '../store/useAuthStore.js';
 
 const PublicRoute = ({ children }) => {
   const { isAuthenticated } = useAuthStore();
