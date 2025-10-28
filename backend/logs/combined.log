@@ -2469,3 +2469,183 @@ Unknown argument `status`. Available options are marked with ?. {"name":"PrismaC
 2025-10-28 15:28:55 [debug]: Rate limit cleanup: 1 active entries
 2025-10-28 15:38:55 [debug]: Rate limit cleanup: 1 active entries
 2025-10-28 15:48:55 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 16:30:45 [info]: Express app configured
+2025-10-28 16:30:45 [info]: Environment: development
+2025-10-28 16:30:45 [info]: Allowed origins: http://localhost:3000
+2025-10-28 16:30:46 [info]: ✅ Database connected successfully
+2025-10-28 16:30:46 [info]: ✅ Redis connected successfully
+2025-10-28 16:30:46 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 16:30:46 [info]: ✅ Socket.IO server initialized
+2025-10-28 16:30:46 [info]: 🚀 Server running on port 5000
+2025-10-28 16:30:46 [info]: 📡 Socket.IO ready for connections
+2025-10-28 16:30:46 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 16:40:45 [debug]: Rate limit cleanup: 0 active entries
+2025-10-28 16:41:18 [info]: Express app configured
+2025-10-28 16:41:18 [info]: Environment: development
+2025-10-28 16:41:18 [info]: Allowed origins: http://localhost:3000
+2025-10-28 16:41:19 [info]: ✅ Database connected successfully
+2025-10-28 16:41:19 [info]: ✅ Redis connected successfully
+2025-10-28 16:41:19 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 16:41:19 [info]: ✅ Socket.IO server initialized
+2025-10-28 16:41:19 [info]: 🚀 Server running on port 5000
+2025-10-28 16:41:19 [info]: 📡 Socket.IO ready for connections
+2025-10-28 16:41:19 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 16:51:13 [info]: Express app configured
+2025-10-28 16:51:13 [info]: Environment: development
+2025-10-28 16:51:13 [info]: Allowed origins: http://localhost:3000
+2025-10-28 16:51:15 [info]: ✅ Database connected successfully
+2025-10-28 16:51:15 [info]: ✅ Redis connected successfully
+2025-10-28 16:51:15 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 16:51:15 [info]: ✅ Socket.IO server initialized
+2025-10-28 16:51:15 [info]: 🚀 Server running on port 5000
+2025-10-28 16:51:15 [info]: 📡 Socket.IO ready for connections
+2025-10-28 16:51:15 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 16:52:09 [info]: Express app configured
+2025-10-28 16:52:09 [info]: Environment: development
+2025-10-28 16:52:09 [info]: Allowed origins: http://localhost:3000
+2025-10-28 16:52:11 [info]: ✅ Database connected successfully
+2025-10-28 16:52:11 [info]: ✅ Redis connected successfully
+2025-10-28 16:52:11 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 16:52:11 [info]: ✅ Socket.IO server initialized
+2025-10-28 16:52:11 [info]: 🚀 Server running on port 5000
+2025-10-28 16:52:11 [info]: 📡 Socket.IO ready for connections
+2025-10-28 16:52:11 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 16:53:35 [info]: Express app configured
+2025-10-28 16:53:35 [info]: Environment: development
+2025-10-28 16:53:35 [info]: Allowed origins: http://localhost:3000
+2025-10-28 16:53:36 [info]: ✅ Database connected successfully
+2025-10-28 16:53:36 [info]: ✅ Redis connected successfully
+2025-10-28 16:53:36 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 16:53:36 [info]: ✅ Socket.IO server initialized
+2025-10-28 16:53:36 [info]: 🚀 Server running on port 5000
+2025-10-28 16:53:36 [info]: 📡 Socket.IO ready for connections
+2025-10-28 16:53:36 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 16:55:24 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:55:25 [info]: User logged in: diana
+2025-10-28 16:55:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:55:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:55:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:55:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:55:45 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:56:05 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:56:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:56:45 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:05 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Room created: cmhams9cz0000vz0krzreed8r
+2025-10-28 16:57:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhams9cz0000vz0krzreed8r/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhams9cz0000vz0krzreed8r","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhams9cz0000vz0krzreed8r/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhams9cz0000vz0krzreed8r/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:57:21 [info]: Socket connected: diana (a7XUj9ltZQGmMFsRAAAC)
+2025-10-28 16:57:21 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhams9cz0000vz0krzreed8r","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:21 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:57:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:57:22 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:57:22 [info]: Socket connected: diana (-dyWEMtIwI4uVdEhAAAD)
+2025-10-28 16:57:22 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhams9cz0000vz0krzreed8r
+2025-10-28 16:57:22 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:57:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:57:22 [info]: User diana joined room cmhams9cz0000vz0krzreed8r
+2025-10-28 16:57:41 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 16:57:41 [info]: Socket disconnected: diana (client namespace disconnect)
+2025-10-28 16:57:41 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:57:41 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhams9cz0000vz0krzreed8r/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:41 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:41 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:41 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhams9cz0000vz0krzreed8r
+2025-10-28 16:57:41 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:41 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:48 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:48 [info]: Room created: cmhamsuba0009vz0kf2t2ltxy
+2025-10-28 16:57:48 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamsuba0009vz0kf2t2ltxy","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:48 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamsuba0009vz0kf2t2ltxy/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:48 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamsuba0009vz0kf2t2ltxy/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:49 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamsuba0009vz0kf2t2ltxy/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:49 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamsuba0009vz0kf2t2ltxy","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:49 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:57:49 [info]: Socket connected: diana (9rg4M4l7VBnMG-4KAAAG)
+2025-10-28 16:57:49 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:57:49 [info]: Socket connected: diana (r8MvNtlXzEgB_o2vAAAH)
+2025-10-28 16:57:49 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhamsuba0009vz0kf2t2ltxy
+2025-10-28 16:57:49 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:57:49 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:57:49 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:57:49 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:57:49 [info]: User diana joined room cmhamsuba0009vz0kf2t2ltxy
+2025-10-28 16:57:53 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 16:57:53 [info]: Socket disconnected: diana (client namespace disconnect)
+2025-10-28 16:57:53 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:57:53 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamsuba0009vz0kf2t2ltxy/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:53 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhamsuba0009vz0kf2t2ltxy
+2025-10-28 16:57:53 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:53 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:53 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:57:53 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:20 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 16:58:20 [info]: Socket disconnected: diana (transport close)
+2025-10-28 16:58:20 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 16:58:20 [info]: Socket disconnected: diana (transport close)
+2025-10-28 16:58:20 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:58:20 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:58:22 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:22 [info]: User logged in: diana
+2025-10-28 16:58:22 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:22 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:22 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:22 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:58:26 [info]: Socket connected: diana (mj74rEWJG_vlegDjAAAK)
+2025-10-28 16:58:26 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:58:26 [info]: Socket connected: diana (okU_pyRPwf_eFVLjAAAL)
+2025-10-28 16:58:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:58:26 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhamnj3f000evzxk6zvkckoi
+2025-10-28 16:58:26 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:58:26 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:58:26 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:58:26 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:58:26 [info]: User diana joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-28 16:58:26 [info]: User diana joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-28 16:59:23 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 16:59:23 [info]: Socket disconnected: diana (client namespace disconnect)
+2025-10-28 16:59:23 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:59:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:23 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:23 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:23 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:23 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:23 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhamnj3f000evzxk6zvkckoi
+2025-10-28 16:59:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000dvzxktffey0sn/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000dvzxktffey0sn/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:29 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000dvzxktffey0sn","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000dvzxktffey0sn/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000dvzxktffey0sn/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:30 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000dvzxktffey0sn","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 16:59:30 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:59:30 [info]: Socket connected: diana (-PVW7cJga0qXHO9aAAAP)
+2025-10-28 16:59:30 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-28 16:59:30 [info]: Socket connected: diana (WaXiph6E-yGnVhxJAAAO)
+2025-10-28 16:59:30 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhamnj3f000dvzxktffey0sn
+2025-10-28 16:59:30 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:59:30 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:59:30 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-28 16:59:30 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 16:59:30 [info]: User diana joined room cmhamnj3f000dvzxktffey0sn
+2025-10-28 16:59:40 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 16:59:40 [info]: Socket disconnected: diana (transport close)
+2025-10-28 16:59:40 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 16:59:40 [info]: Socket disconnected: diana (transport close)
+2025-10-28 16:59:40 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 16:59:40 [info]: Socket disconnected: diana (transport close)
+2025-10-28 16:59:40 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:59:40 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 16:59:40 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-28 17:03:35 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 17:13:35 [debug]: Rate limit cleanup: 1 active entries

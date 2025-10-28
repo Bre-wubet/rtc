@@ -25,7 +25,7 @@ async function main() {
   await prisma.roomParticipant.deleteMany();
   await prisma.room.deleteMany();
   await prisma.presence.deleteMany();
-  await prisma.smsLog.deleteMany();
+  await prisma.message.deleteMany();
   await prisma.user.deleteMany();
 
   // Create Users
@@ -275,8 +275,7 @@ async function main() {
         content: 'Perfect, let\'s catch up at 2 PM',
         type: 'TEXT',
         senderId: users[0].id,
-        roomId: rooms[0].id,
-        readAt: new Date(),
+        roomId: rooms[0].id
       },
     }),
     // Messages in room 1 (Group chat)
@@ -335,11 +334,18 @@ async function main() {
         content: 'I\'m doing great, thanks for asking!',
         type: 'TEXT',
         senderId: users[3].id,
-        roomId: rooms[3].id,
-        readAt: new Date(),
+        roomId: rooms[3].id
       },
     }),
   ]);
+  // Mark last message as read by Bob
+await prisma.messageRead.create({
+  data: {
+    messageId: messages[2].id,
+    userId: users[1].id,
+    readAt: new Date(),
+  },
+});
 
   console.log(`✅ Created ${messages.length} messages`);
 
