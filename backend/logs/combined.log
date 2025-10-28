@@ -415,3 +415,26 @@
 2025-10-28 05:55:03 [info]: 🚀 Server running on port 5000
 2025-10-28 05:55:03 [info]: 📡 Socket.IO ready for connections
 2025-10-28 05:55:03 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 06:05:01 [debug]: Rate limit cleanup: 0 active entries
+2025-10-28 06:15:01 [debug]: Rate limit cleanup: 0 active entries
+2025-10-28 06:25:01 [debug]: Rate limit cleanup: 0 active entries
+2025-10-28 06:35:01 [debug]: Rate limit cleanup: 0 active entries
+2025-10-28 06:41:30 [info]: Express app configured
+2025-10-28 06:41:30 [info]: Environment: development
+2025-10-28 06:41:30 [info]: Allowed origins: http://localhost:3000
+2025-10-28 06:41:31 [info]: ✅ Database connected successfully
+2025-10-28 06:41:31 [info]: ✅ Redis connected successfully
+2025-10-28 06:41:31 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 06:41:31 [info]: ✅ Socket.IO server initialized
+2025-10-28 06:41:31 [info]: 🚀 Server running on port 5000
+2025-10-28 06:41:31 [info]: 📡 Socket.IO ready for connections
+2025-10-28 06:41:31 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 06:42:54 [info]: Express app configured
+2025-10-28 06:42:54 [info]: Environment: development
+2025-10-28 06:42:54 [info]: Allowed origins: http://localhost:3000
+2025-10-28 06:42:55 [info]: ✅ Database connected successfully
+2025-10-28 06:42:55 [info]: ✅ Redis connected successfully
+2025-10-28 06:42:55 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 06:43:04 [info]: Incoming request {"method":"GET","url":"/health","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.6584"}
+2025-10-28 06:43:36 [info]: Incoming request {"method":"POST","url":"/api/auth/register","ip":"::1","userAgent":"PostmanRuntime/7.49.0"}
+2025-10-28 06:43:36 [info]: User registered: charlie
