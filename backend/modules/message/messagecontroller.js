@@ -112,6 +112,56 @@ export const markRoomAsRead = async (req, res) => {
   }
 };
 
+/**
+ * Upload media file for message
+ */
+export const uploadMedia = async (req, res) => {
+  try {
+    if (!req.file) {
+      return sendError(res, 'No file uploaded', 400);
+    }
+
+    const { roomId, caption } = req.body;
+
+    if (!roomId) {
+      return sendError(res, 'Room ID is required', 400);
+    }
+
+    // Get file URL
+    const baseUrl = process.env.BASE_URL || `${req.protocol}://${req.get('host')}`;
+    const mediaUrl = `${baseUrl}/uploads/messages/${req.file.filename}`;
+
+    // Determine message type based on file mimetype
+    let messageType = 'FILE';
+    if (req.file.mimetype.startsWith('image/')) {
+      messageType = 'IMAGE';
+    } else if (req.file.mimetype.startsWith('video/')) {
+      messageType = 'VIDEO';
+    }
+
+    // Create message with media
+    const message = await messageService.sendMessage({
+      content: caption || mediaUrl,
+      type: messageType,
+      senderId: req.userId,
+      roomId,
+      mediaUrl,
+      fileName: req.file.originalname,
+      fileSize: req.file.size,
+    });
+
+    return sendSuccess(res, { 
+      mediaUrl, 
+      message,
+      fileName: req.file.originalname,
+      fileSize: req.file.size,
+      type: messageType
+    }, 'Media uploaded successfully', 201);
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   sendMessage,
   getMessages,
@@ -120,5 +170,6 @@ export default {
   getUnreadCount,
   getUnreadMessages,
   markRoomAsRead,
+  uploadMedia,
 };
 

@@ -14,11 +14,12 @@ const CallControls = ({ onEndCall }) => {
   
   const { 
     audioOn, videoOn, toggleAudio, toggleVideo,
+    screenSharing, toggleScreenShare,
     availableDevices, selectedDevices,
     switchAudioInput, switchVideoInput, switchAudioOutput
   } = useMediaStore();
   
-  const { connectionQuality, isReconnecting, endCall } = usePeerStore();
+  const { connectionQuality, isReconnecting, endCall, peerConnectionStats } = usePeerStore();
 
   const handleEndCall = () => {
     endCall();
@@ -47,7 +48,8 @@ const CallControls = ({ onEndCall }) => {
         {/* Connection status */}
         <ConnectionQualityIndicator 
           quality={connectionQuality} 
-          isReconnecting={isReconnecting} 
+          isReconnecting={isReconnecting}
+          stats={Object.values(peerConnectionStats)[0]}
         />
       </div>
       
@@ -80,6 +82,22 @@ const CallControls = ({ onEndCall }) => {
               <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
             ) : (
               <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+            )}
+          </svg>
+        </Button>
+
+        {/* Screen Share button */}
+        <Button
+          onClick={toggleScreenShare}
+          variant={screenSharing ? 'success' : 'secondary'}
+          title={screenSharing ? 'Stop sharing screen' : 'Share screen'}
+          className="rounded-full p-3"
+        >
+          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            {screenSharing ? (
+              <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v8a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 1v6h10V5H5z" clipRule="evenodd" />
+            ) : (
+              <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             )}
           </svg>
         </Button>

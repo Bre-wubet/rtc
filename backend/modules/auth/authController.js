@@ -133,6 +133,30 @@ export const getOnlineContacts = async (req, res) => {
   }
 };
 
+/**
+ * Upload avatar
+ */
+export const uploadAvatar = async (req, res) => {
+  try {
+    if (!req.file) {
+      return sendError(res, 'No file uploaded', 400);
+    }
+
+    // Get file URL
+    const baseUrl = process.env.BASE_URL || `${req.protocol}://${req.get('host')}`;
+    const avatarUrl = `${baseUrl}/uploads/avatars/${req.file.filename}`;
+
+    // Update user avatar
+    const user = await authService.updateUserProfile(req.userId, {
+      avatarUrl,
+    });
+
+    return sendSuccess(res, { avatarUrl, user }, 'Avatar uploaded successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   register,
   login,
@@ -141,5 +165,6 @@ export default {
   changePassword,
   searchUsers,
   getOnlineContacts,
+  uploadAvatar,
 };
 

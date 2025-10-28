@@ -15,11 +15,11 @@ export const setupChatHandlers = (io, socket) => {
   const typingUsers = new Map();
   
   /**
-   * User typing indicator
+   * User typing indicator (start typing)
    */
-  socket.on(SocketEvents.USER_TYPING, async (data) => {
+  socket.on(SocketEvents.TYPING_START, async (data) => {
     try {
-      const { roomId } = data;
+      const { roomId, userId, username } = data;
       
       if (!roomId) {
         return socket.emit(SocketEvents.ERROR, {
@@ -48,11 +48,13 @@ export const setupChatHandlers = (io, socket) => {
       
       typingUsers.get(roomId).add(socket.userId);
       
-      // Broadcast typing indicator to room
-      const typingUsernames = await getTypingUsernames(roomId, typingUsers.get(roomId));
-      io.to(roomId).emit(SocketEvents.TYPING_INDICATOR, {
+      // Broadcast typing indicator to others in the room (not to sender)
+      const typingUserObjects = await getTypingUserObjects(roomId, typingUsers.get(roomId));
+      socket.to(roomId).emit(SocketEvents.USER_TYPING, {
         roomId,
-        users: typingUsernames,
+        userId: socket.userId,
+        username: socket.user.username,
+        userObjects: typingUserObjects,
       });
       
       logger.debug(`User ${socket.user.username} is typing in room ${roomId}`);
@@ -64,9 +66,9 @@ export const setupChatHandlers = (io, socket) => {
   /**
    * User stopped typing
    */
-  socket.on(SocketEvents.USER_STOPPED_TYPING, async (data) => {
+  socket.on(SocketEvents.TYPING_STOP, async (data) => {
     try {
-      const { roomId } = data;
+      const { roomId, userId } = data;
       
       if (!roomId) {
         return;
@@ -76,11 +78,12 @@ export const setupChatHandlers = (io, socket) => {
       if (typingUsers.has(roomId)) {
         typingUsers.get(roomId).delete(socket.userId);
         
-        // Broadcast updated typing indicator to room
-        const typingUsernames = await getTypingUsernames(roomId, typingUsers.get(roomId));
-        io.to(roomId).emit(SocketEvents.TYPING_INDICATOR, {
+        // Broadcast updated typing indicator to others in the room
+        const typingUserObjects = await getTypingUserObjects(roomId, typingUsers.get(roomId));
+        socket.to(roomId).emit(SocketEvents.USER_STOPPED_TYPING, {
           roomId,
-          users: typingUsernames,
+          userId: socket.userId,
+          userObjects: typingUserObjects,
         });
       }
     } catch (error) {
@@ -88,8 +91,8 @@ export const setupChatHandlers = (io, socket) => {
     }
   });
   
-  // Helper function to get usernames of typing users
-  const getTypingUsernames = async (roomId, userIds) => {
+  // Helper function to get user objects of typing users
+  const getTypingUserObjects = async (roomId, userIds) => {
     if (!userIds || userIds.size === 0) {
       return [];
     }
@@ -104,12 +107,13 @@ export const setupChatHandlers = (io, socket) => {
         select: {
           id: true,
           username: true,
+          avatarUrl: true,
         },
       });
       
-      return users.map(user => user.username);
+      return users;
     } catch (error) {
-      logger.error('Error getting typing usernames:', error);
+      logger.error('Error getting typing user objects:', error);
       return [];
     }
   };

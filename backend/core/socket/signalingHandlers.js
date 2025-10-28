@@ -176,6 +176,70 @@ export const setupSignalingHandlers = (io, socket) => {
       });
     }
   });
+  /**
+   * Handle screen share start
+   */
+  socket.on(SocketEvents.SCREEN_SHARE_START, async (data) => {
+    try {
+      const { roomId } = data;
+
+      if (!roomId) {
+        return socket.emit(SocketEvents.ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+
+      // Notify all users in the room that screen sharing started
+      socket.to(roomId).emit(SocketEvents.SCREEN_SHARE_STARTED, {
+        userId: socket.userId,
+        username: socket.user.username,
+        user: {
+          id: socket.userId,
+          username: socket.user.username,
+          avatarUrl: socket.user.avatarUrl,
+        },
+        roomId,
+      });
+
+      logger.debug(`Screen share started by ${socket.user.username} in room ${roomId}`);
+    } catch (error) {
+      logger.error('Error handling screen share start:', error);
+      socket.emit(SocketEvents.ERROR, {
+        message: 'Failed to start screen share',
+        error: error.message,
+      });
+    }
+  });
+
+  /**
+   * Handle screen share stop
+   */
+  socket.on(SocketEvents.SCREEN_SHARE_STOP, async (data) => {
+    try {
+      const { roomId } = data;
+
+      if (!roomId) {
+        return socket.emit(SocketEvents.ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+
+      // Notify all users in the room that screen sharing stopped
+      socket.to(roomId).emit(SocketEvents.SCREEN_SHARE_STOPPED, {
+        userId: socket.userId,
+        username: socket.user.username,
+        roomId,
+      });
+
+      logger.debug(`Screen share stopped by ${socket.user.username} in room ${roomId}`);
+    } catch (error) {
+      logger.error('Error handling screen share stop:', error);
+      socket.emit(SocketEvents.ERROR, {
+        message: 'Failed to stop screen share',
+        error: error.message,
+      });
+    }
+  });
 };
 
 export default {

@@ -13,6 +13,8 @@ const useChatStore = create(
       messages: {}, // { [roomId]: [messages] }
       typingUsers: {}, // { [roomId]: [userId] }
       unreadCounts: {}, // { [roomId]: count }
+      readReceipts: {}, // { [messageId]: [userId] }
+      lastReadMessageId: {}, // { [roomId]: messageId }
 
       // Actions
       /**
@@ -95,14 +97,99 @@ const useChatStore = create(
         });
       },
 
-      /**
-       * Set typing users
-       */
-      setTypingUsers: (roomId, users) => {
-        set((state) => ({
-          typingUsers: { ...state.typingUsers, [roomId]: users },
-        }));
+  /**
+   * Set typing users
+   */
+  setTypingUsers: (roomId, users) => {
+    set((state) => ({
+      typingUsers: { ...state.typingUsers, [roomId]: users },
+    }));
+  },
+
+  /**
+   * Add typing user
+   */
+  addTypingUser: (roomId, userId) => {
+    set((state) => {
+      const currentTyping = state.typingUsers[roomId] || [];
+      if (!currentTyping.includes(userId)) {
+        return {
+          typingUsers: {
+            ...state.typingUsers,
+            [roomId]: [...currentTyping, userId],
+          },
+        };
+      }
+      return state;
+    });
+  },
+
+  /**
+   * Remove typing user
+   */
+  removeTypingUser: (roomId, userId) => {
+    set((state) => {
+      const currentTyping = state.typingUsers[roomId] || [];
+      return {
+        typingUsers: {
+          ...state.typingUsers,
+          [roomId]: currentTyping.filter((id) => id !== userId),
+        },
+      };
+    });
+  },
+
+  /**
+   * Get typing users for room
+   */
+  getTypingUsers: (roomId) => {
+    return get().typingUsers[roomId] || [];
+  },
+
+  /**
+   * Mark message as read
+   */
+  markMessageAsRead: (messageId, userId) => {
+    set((state) => {
+      const currentReaders = state.readReceipts[messageId] || [];
+      if (!currentReaders.includes(userId)) {
+        return {
+          readReceipts: {
+            ...state.readReceipts,
+            [messageId]: [...currentReaders, userId],
+          },
+        };
+      }
+      return state;
+    });
+  },
+
+  /**
+   * Set last read message
+   */
+  setLastReadMessage: (roomId, messageId) => {
+    set((state) => ({
+      lastReadMessageId: {
+        ...state.lastReadMessageId,
+        [roomId]: messageId,
       },
+    }));
+  },
+
+  /**
+   * Get read receipts for message
+   */
+  getReadReceipts: (messageId) => {
+    return get().readReceipts[messageId] || [];
+  },
+
+  /**
+   * Check if message is read by user
+   */
+  isMessageReadBy: (messageId, userId) => {
+    const receipts = get().readReceipts[messageId] || [];
+    return receipts.includes(userId);
+  },
 
       /**
        * Clear messages for room
@@ -146,6 +233,8 @@ const useChatStore = create(
           messages: {},
           typingUsers: {},
           unreadCounts: {},
+          readReceipts: {},
+          lastReadMessageId: {},
         });
       },
     }),

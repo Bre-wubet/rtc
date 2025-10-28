@@ -38,6 +38,16 @@ export const messageApi = {
     const response = await apiClient.delete(`/messages/${messageId}`);
     return response.data?.data;
   },
+
+  /**
+   * Upload media for a message
+   */
+  uploadMedia: async (formData) => {
+    const response = await apiClient.post('/messages/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return response.data?.data;
+  },
 };
 
 export default messageApi;

@@ -54,6 +54,12 @@ export const SocketEvents = {
   MEDIA_TOGGLE: 'media_toggle',
   MEDIA_STATE_CHANGED: 'media_state_changed',
   
+  // Screen Sharing
+  SCREEN_SHARE_START: 'screen_share_start',
+  SCREEN_SHARE_STOP: 'screen_share_stop',
+  SCREEN_SHARE_STARTED: 'screen_share_started',
+  SCREEN_SHARE_STOPPED: 'screen_share_stopped',
+  
   // Chat / Messages (Socket + DataChannel)
   SEND_MESSAGE: 'send_message',
   MESSAGE_RECEIVED: 'message_received',
@@ -69,6 +75,8 @@ export const SocketEvents = {
   USER_STATUS_CHANGED: 'user_status_changed',
   USER_TYPING: 'user_typing',
   USER_STOPPED_TYPING: 'user_stopped_typing',
+  TYPING_START: 'typing_start',
+  TYPING_STOP: 'typing_stop',
   TYPING_INDICATOR: 'typing_indicator',
   GET_ONLINE_USERS: 'get_online_users',
   ONLINE_USERS: 'online_users',

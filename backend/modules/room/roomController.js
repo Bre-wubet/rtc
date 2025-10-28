@@ -86,6 +86,40 @@ export const deleteRoom = async (req, res) => {
   }
 };
 
+/**
+ * Update participant media state
+ */
+export const updateParticipantMedia = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    const { audioOn, videoOn, muted } = req.body;
+    
+    const participant = await roomService.updateParticipantMedia(
+      roomId,
+      req.userId,
+      { audioOn, videoOn, muted }
+    );
+    
+    return sendSuccess(res, participant, 'Participant media state updated successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
+/**
+ * Get room participants
+ */
+export const getRoomParticipants = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    const participants = await roomService.getRoomParticipants(roomId);
+    
+    return sendSuccess(res, participants, 'Participants retrieved successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   createRoom,
   getRoom,
@@ -93,5 +127,7 @@ export default {
   joinRoom,
   leaveRoom,
   deleteRoom,
+  updateParticipantMedia,
+  getRoomParticipants,
 };
 

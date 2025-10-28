@@ -52,6 +52,22 @@ export const roomApi = {
     const response = await apiClient.delete(`/rooms/${roomId}`);
     return response.data?.data;
   },
+
+  /**
+   * Get participants in a room
+   */
+  getParticipants: async (roomId) => {
+    const response = await apiClient.get(`/rooms/${roomId}/participants`);
+    return response.data?.data;
+  },
+
+  /**
+   * Update my participant media state
+   */
+  updateParticipantMedia: async (roomId, data) => {
+    const response = await apiClient.patch(`/rooms/${roomId}/participant/media`, data);
+    return response.data?.data;
+  },
 };
 
 export default roomApi;

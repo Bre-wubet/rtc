@@ -14,6 +14,8 @@ const useMediaStore = create(
   videoOn: true,
   microphoneMuted: false,
   cameraOff: false,
+  screenSharing: false,
+  screenStream: null,
   availableDevices: {
     audioInputs: [],
     audioOutputs: [],
@@ -259,15 +261,131 @@ const useMediaStore = create(
    */
   clearDeviceError: () => set({ deviceError: null }),
 
+  /**
+   * Start screen sharing
+   */
+  startScreenShare: async () => {
+    try {
+      // Request screen sharing permission
+      const screenStream = await navigator.mediaDevices.getDisplayMedia({
+        video: {
+          cursor: 'always',
+          displaySurface: 'monitor',
+        },
+        audio: false,
+      });
+
+      // Store the screen stream
+      set({ screenStream, screenSharing: true });
+
+      // Handle when user stops sharing via browser UI
+      screenStream.getVideoTracks()[0].addEventListener('ended', () => {
+        get().stopScreenShare();
+      });
+
+      // Update peer connections with screen share track
+      const { peers } = usePeerStore.getState();
+      Object.values(peers).forEach((peer) => {
+        const videoSenders = peer.getSenders().filter((sender) => sender.track?.kind === 'video');
+        
+        if (videoSenders.length > 0) {
+          // Replace camera with screen share
+          videoSenders[0].replaceTrack(screenStream.getVideoTracks()[0]);
+        } else {
+          // Add screen share track
+          peer.addTrack(screenStream.getVideoTracks()[0], screenStream);
+        }
+      });
+
+      return true;
+    } catch (error) {
+      console.error('Error starting screen share:', error);
+      set({ 
+        deviceError: error.message || 'Failed to start screen sharing',
+        screenSharing: false 
+      });
+      return false;
+    }
+  },
+
+  /**
+   * Stop screen sharing
+   */
+  stopScreenShare: async () => {
+    const { screenStream } = get();
+    
+    if (screenStream) {
+      // Stop all tracks
+      screenStream.getTracks().forEach((track) => track.stop());
+      
+      // Restore camera if it was on before
+      if (get().videoOn) {
+        try {
+          const videoConstraints = {
+            video: {
+              deviceId: get().selectedDevices.videoInput 
+                ? { exact: get().selectedDevices.videoInput }
+                : undefined,
+            },
+          };
+          
+          const cameraStream = await navigator.mediaDevices.getUserMedia(videoConstraints);
+          const videoTrack = cameraStream.getVideoTracks()[0];
+          
+          // Update peer connections to use camera again
+          const { peers } = usePeerStore.getState();
+          Object.values(peers).forEach((peer) => {
+            const videoSenders = peer.getSenders().filter((sender) => sender.track?.kind === 'video');
+            
+            if (videoSenders.length > 0) {
+              videoSenders[0].replaceTrack(videoTrack);
+            }
+          });
+          
+          // Update local stream
+          const { localStream, setLocalStream } = usePeerStore.getState();
+          if (localStream) {
+            const audioTracks = localStream.getAudioTracks();
+            const newStream = new MediaStream([...audioTracks, videoTrack]);
+            setLocalStream(newStream);
+          }
+        } catch (error) {
+          console.error('Error restoring camera:', error);
+        }
+      }
+    }
+    
+    set({ screenStream: null, screenSharing: false });
+  },
+
+  /**
+   * Toggle screen sharing
+   */
+  toggleScreenShare: async () => {
+    if (get().screenSharing) {
+      await get().stopScreenShare();
+      return false;
+    } else {
+      return await get().startScreenShare();
+    }
+  },
+
       /**
        * Reset media state
        */
       reset: () => {
+        // Stop screen sharing if active
+        if (get().screenSharing) {
+          get().stopScreenShare();
+        }
+        
         set({
           audioOn: true,
           videoOn: true,
           microphoneMuted: false,
           cameraOff: false,
+          screenSharing: false,
+          screenStream: null,
         });
       },
     }),

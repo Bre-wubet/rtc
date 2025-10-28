@@ -2,7 +2,7 @@
  * Dashboard Page
  * User's main dashboard with rooms and contacts
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/useAuthStore.js';
 import useSocketStore from '../store/useSocketStore.js';
@@ -15,10 +15,34 @@ import VideoCallButton from '../components/call/VideoCallButton.jsx';
 import authApi from '../api/authApi.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
 
+const StatPill = ({ label, value, color = 'bg-blue-50 text-blue-700' }) => (
+  <div className={`px-3 py-2 rounded-lg text-xs font-medium ${color} border`}>{label}: <span className="ml-1 font-semibold">{value}</span></div>
+);
+
+const SectionCard = ({ title, action, children }) => (
+  <div className="bg-white rounded-xl shadow-sm border">
+    <div className="px-5 py-4 border-b flex items-center justify-between">
+      <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+      {action}
+    </div>
+    <div className="p-5">{children}</div>
+  </div>
+);
+
+const EmptyState = ({ title, subtitle, action }) => (
+  <div className="text-center py-10">
+    <div className="mx-auto w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+      <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3M3 11h18M5 19h14a2 2 0 002-2v-6H3v6a2 2 0 002 2z"/></svg>
+    </div>
+    <h3 className="mt-4 text-sm font-semibold text-gray-900">{title}</h3>
+    <p className="mt-1 text-sm text-gray-500">{subtitle}</p>
+    <div className="mt-4">{action}</div>
+  </div>
+);
+
 const Dashboard = () => {
   const { user, logout } = useAuthStore();
-  const { isConnected } = useSocketStore();
-  const { on, off } = useSocketStore();
+  const { isConnected, on, off } = useSocketStore();
   const navigate = useNavigate();
   const [rooms, setRooms] = useState([]);
   const [contacts, setContacts] = useState([]);
@@ -107,12 +131,12 @@ const Dashboard = () => {
   };
 
   // Derive contacts from rooms (includes offline) when toggled
-  const derivedContactsFromRooms = (() => {
+  const derivedContactsFromRooms = useMemo(() => {
     const seen = new Set();
     const list = [];
     (rooms || []).forEach((room) => {
       (room.participants || []).forEach((p) => {
-        const u = p.user || p; // backend may return nested user or flat
+        const u = p.user || p;
         if (!u || u.id === user?.id) return;
         if (!seen.has(u.id)) {
           seen.add(u.id);
@@ -126,7 +150,7 @@ const Dashboard = () => {
       });
     });
     return list;
-  })();
+  }, [rooms, user?.id]);
 
   const contactsSource = showAllContacts ? derivedContactsFromRooms : contacts;
 
@@ -177,69 +201,103 @@ const Dashboard = () => {
     navigate('/login');
   };
 
+  // Stats
+  const stats = useMemo(() => ({
+    rooms: rooms?.length || 0,
+    contacts: contacts?.length || 0,
+    online: (contacts || []).filter(c => (c.status || '').toUpperCase() !== 'OFFLINE').length,
+  }), [rooms, contacts]);
+
   return (
     <AppLayout title="Dashboard">
-      <div className="flex items-center justify-end pb-4">
-        <span
-          className={`px-3 py-1 rounded-full text-xs font-medium ${
-            isConnected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-          }`}
-        >
-          {isConnected ? 'Online' : 'Offline'}
-        </span>
+      {/* Header row with connection + actions */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-medium ${
+              isConnected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+            }`}
+            title={isConnected ? 'Connected to signaling server' : 'Disconnected'}
+          >
+            {isConnected ? 'Online' : 'Offline'}
+          </span>
+          <div className="hidden md:flex items-center gap-2">
+            <StatPill label="Rooms" value={stats.rooms} />
+            <StatPill label="Contacts" value={stats.contacts} color="bg-purple-50 text-purple-700" />
+            <StatPill label="Active" value={stats.online} color="bg-green-50 text-green-700" />
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" onClick={handleRefresh}>Refresh</Button>
+          <Button onClick={() => navigate('/create-room')}>Create Room</Button>
+        </div>
       </div>
+
       {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Rooms */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold mb-4">Rooms</h2>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Rooms (span 2 cols) */}
+        <div className="lg:col-span-2">
+          <SectionCard title="Your Rooms" action={
+            <div className="hidden md:flex items-center gap-2">
+              <Button variant="secondary" onClick={() => navigate('/rooms')}>Browse</Button>
+            </div>
+          }>
             {roomsError && (
               <div className="mb-3 text-sm text-red-600">{roomsError}</div>
             )}
             {isLoadingRooms ? (
-              <div className="space-y-2 animate-pulse">
-                <div className="h-12 bg-gray-100 rounded" />
-                <div className="h-12 bg-gray-100 rounded" />
-                <div className="h-12 bg-gray-100 rounded" />
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-28 rounded-lg bg-gray-100 animate-pulse" />
+                ))}
               </div>
             ) : (
-              <div className="space-y-2">
-                {rooms.map((room) => (
-                  <div
-                    key={room.id}
-                    className="p-3 border rounded-lg flex items-center justify-between"
-                  >
-                    <div className="cursor-pointer" onClick={() => navigate(`/room/${room.id}`)}>
-                      <p className="font-medium">{room.name || 'Untitled Room'}</p>
-                      <p className="text-sm text-gray-500">{room.type}</p>
-                      {Array.isArray(room.participants) && room.participants.length > 0 && (
-                        <p className="text-xs text-gray-400 mt-1">
-                          {room.participants.length} participant{room.participants.length > 1 ? 's' : ''}
-                        </p>
+              rooms && rooms.length > 0 ? (
+                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {rooms.map((room) => (
+                    <div
+                      key={room.id}
+                      className="p-4 border rounded-lg hover:shadow-sm transition flex flex-col gap-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{room.name || 'Untitled Room'}</p>
+                          <p className="text-xs text-gray-500">{room.type}</p>
+                        </div>
+                        <Button size="sm" onClick={() => handleJoinRoom(room.id)}>Join</Button>
+                      </div>
+                      {Array.isArray(room.participants) && room.participants.length > 0 ? (
+                        <div className="flex -space-x-2 mt-1">
+                          {room.participants.slice(0, 5).map((p, idx) => (
+                            <Avatar key={idx} src={(p.user?.avatarUrl || p.avatarUrl)} name={(p.user?.username || p.username)} size="xs" status={(p.user?.status || p.status)} />
+                          ))}
+                          {room.participants.length > 5 && (
+                            <div className="w-6 h-6 rounded-full bg-gray-100 text-xs flex items-center justify-center border">+{room.participants.length - 5}</div>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-gray-400">No participants yet</p>
                       )}
                     </div>
-                    <Button onClick={() => handleJoinRoom(room.id)}>Join</Button>
-                  </div>
-                ))}
-                {rooms.length === 0 && (
-                  <div className="text-sm text-gray-500">
-                    No rooms yet. Create one to get started.
-                    <div className="mt-3">
-                      <Button onClick={() => navigate('/create-room')}>Create Room</Button>
-                    </div>
-                  </div>
-                )}
-              </div>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState
+                  title="No rooms yet"
+                  subtitle="Create your first room to start calling and chatting."
+                  action={<Button onClick={() => navigate('/create-room')}>Create Room</Button>}
+                />
+              )
             )}
-          </div>
+          </SectionCard>
+        </div>
 
-          {/* Contacts */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold">
-                {showAllContacts ? 'Contacts (all from your rooms)' : 'Online Contacts'}
-              </h2>
-              <label className="flex items-center gap-2 text-sm">
+        {/* Contacts */}
+        <div className="lg:col-span-1">
+          <SectionCard
+            title={showAllContacts ? 'Contacts (from your rooms)' : 'Online Contacts'}
+            action={
+              <label className="flex items-center gap-2 text-xs">
                 <input
                   type="checkbox"
                   checked={showAllContacts}
@@ -248,62 +306,79 @@ const Dashboard = () => {
                 />
                 Show all
               </label>
-            </div>
-            <div className="mb-3">
+            }
+          >
+            <div className="mb-3 relative">
               <input
                 type="text"
                 value={contactsQuery}
                 onChange={(e) => setContactsQuery(e.target.value)}
                 placeholder="Search contacts..."
-                className="w-full px-3 py-2 border border-gray-300 rounded"
+                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded"
               />
+              <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
             </div>
             {contactsError && (
               <div className="mb-3 text-sm text-red-600">{contactsError}</div>
             )}
             {isLoadingContacts ? (
-              <div className="space-y-2 animate-pulse">
-                <div className="h-12 bg-gray-100 rounded" />
-                <div className="h-12 bg-gray-100 rounded" />
-                <div className="h-12 bg-gray-100 rounded" />
+              <div className="space-y-2">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-12 bg-gray-100 rounded animate-pulse" />
+                ))}
               </div>
             ) : (
-              <div className="space-y-2">
-                {filteredContacts.map((c) => (
-                <div key={c.id} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div className="flex items-center space-x-3">
-                    <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
-                    <div>
-                      <p className="font-medium">{c.username}</p>
-                      <p className="text-xs text-gray-500">{c.status?.replace('_', ' ').toLowerCase()}</p>
+              filteredContacts && filteredContacts.length > 0 ? (
+                <div className="space-y-2">
+                  {filteredContacts.map((c) => (
+                    <div key={c.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3 min-w-0">
+                        <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{c.username}</p>
+                          <p className="text-xs text-gray-500 truncate">{(c.status || 'offline').replace('_', ' ').toLowerCase()}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <VoiceCallButton targetUserId={c.id} />
+                        <VideoCallButton targetUserId={c.id} />
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <VoiceCallButton targetUserId={c.id} />
-                    <VideoCallButton targetUserId={c.id} />
-                  </div>
+                  ))}
                 </div>
-                ))}
-                {filteredContacts.length === 0 && (
-                  <div className="text-sm text-gray-500">No contacts found</div>
-                )}
-              </div>
+              ) : (
+                <EmptyState
+                  title={contactsQuery ? 'No matches found' : 'No online contacts'}
+                  subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
+                  action={
+                    <Button variant="secondary" onClick={handleRefresh}>Refresh</Button>
+                  }
+                />
+              )
             )}
-          </div>
+          </SectionCard>
+        </div>
 
-          {/* Quick Actions */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold mb-4">Quick Actions</h2>
-            <div className="space-y-2">
-              <Button
-                className="w-full"
-                onClick={() => navigate('/create-room')}
-              >
+        {/* Quick Actions */}
+        <div className="lg:col-span-3">
+          <SectionCard title="Quick Actions">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <Button onClick={() => navigate('/create-room')} className="justify-start">
+                <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd"/></svg>
                 Create Room
               </Button>
+              <Button variant="secondary" onClick={handleRefresh} className="justify-start">
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Refresh Data
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/rooms')} className="justify-start">
+                <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                Browse Rooms
+              </Button>
             </div>
-          </div>
+          </SectionCard>
         </div>
+      </div>
     </AppLayout>
   );
 };

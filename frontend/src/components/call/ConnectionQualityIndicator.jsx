@@ -1,20 +1,22 @@
 /**
  * Connection Quality Indicator Component
- * Displays the current WebRTC connection quality and reconnection status
+ * Displays the current WebRTC connection quality and reconnection status with details
  */
-import React from 'react';
+import { useState } from 'react';
 
-const ConnectionQualityIndicator = ({ quality, isReconnecting }) => {
+const ConnectionQualityIndicator = ({ quality, isReconnecting, stats }) => {
+  const [showDetails, setShowDetails] = useState(false);
+
   // If reconnecting, show reconnecting status
   if (isReconnecting) {
     return (
-      <div className="flex items-center space-x-1" title="Reconnecting...">
-        <div className="animate-pulse">
-          <svg className="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+      <div className="flex items-center gap-2 px-3 py-2 bg-yellow-50 border border-yellow-200 rounded-lg" title="Reconnecting...">
+        <div className="animate-spin">
+          <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </div>
-        <span className="text-sm text-yellow-500 font-medium">Reconnecting...</span>
+        <span className="text-sm text-yellow-700 font-medium">Reconnecting...</span>
       </div>
     );
   }
@@ -87,9 +89,68 @@ const ConnectionQualityIndicator = ({ quality, isReconnecting }) => {
   }
 
   return (
-    <div className="flex items-center space-x-2" title={`Connection quality: ${qualityText}`}>
-      {qualityIndicator}
-      <span className={`text-sm font-medium ${qualityColor}`}>{qualityText}</span>
+    <div className="relative">
+      <button
+        onClick={() => setShowDetails(!showDetails)}
+        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors"
+        title={`Connection quality: ${qualityText}${stats ? ' (click for details)' : ''}`}
+      >
+        {qualityIndicator}
+        <span className={`text-sm font-medium ${qualityColor}`}>{qualityText}</span>
+      </button>
+
+      {/* Details Popup */}
+      {showDetails && stats && (
+        <div className="absolute top-full right-0 mt-2 w-64 bg-white border rounded-lg shadow-lg p-4 z-10">
+          <div className="flex items-center justify-between mb-3">
+            <h4 className="font-semibold text-gray-900">Connection Stats</h4>
+            <button
+              onClick={() => setShowDetails(false)}
+              className="text-gray-400 hover:text-gray-600"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+          </div>
+          
+          <div className="space-y-2 text-sm">
+            {stats.packetsLost !== undefined && stats.packetsReceived !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">Packet Loss:</span>
+                <span className="font-medium">
+                  {((stats.packetsLost / (stats.packetsLost + stats.packetsReceived)) * 100).toFixed(2)}%
+                </span>
+              </div>
+            )}
+            
+            {stats.jitter !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">Jitter:</span>
+                <span className="font-medium">{(stats.jitter * 1000).toFixed(1)} ms</span>
+              </div>
+            )}
+            
+            {stats.packetsReceived !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">Packets Received:</span>
+                <span className="font-medium">{stats.packetsReceived.toLocaleString()}</span>
+              </div>
+            )}
+            
+            {stats.packetsLost !== undefined && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">Packets Lost:</span>
+                <span className="font-medium text-red-600">{stats.packetsLost.toLocaleString()}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

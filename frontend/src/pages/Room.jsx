@@ -19,6 +19,8 @@ import VideoCallButton from '../components/call/VideoCallButton.jsx';
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 import AppLayout from '../components/layout/AppLayout.jsx';
+import ParticipantList from '../components/shared/ParticipantList.jsx';
+import messageApi from '../api/messageApi.js';
 
 const Room = () => {
   const { roomId } = useParams();
@@ -26,59 +28,93 @@ const Room = () => {
   const { localStream, audioOn, videoOn, toggleAudio, toggleVideo, initializeStream } = useMediaStream();
   const { isReconnecting, connectionQuality, callType } = usePeerStore();
   const { currentCall } = useCallStore();
-  const { messages, sendMesdsage } = useChat(roomId);
+  const { messages, sendMessage } = useChat(roomId);
   const [participants, setParticipants] = useState([]);
+  const [typingUsers, setTypingUsers] = useState([]);
   const { emit, on, off } = useSocketStore();
 
   useEffect(() => {
     initializeStream();
   }, [initializeStream]);
 
-  // Ensure backend join + socket join on mount
+  // Ensure backend join + socket join on mount and load participants
   useEffect(() => {
     if (!roomId) return;
     const doJoin = async () => {
       try {
         await roomApi.joinRoom(roomId);
       } catch (e) {
-        // ignore if already joined
+        /* ignore if already joined */
       }
       emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+      try {
+        const list = await roomApi.getParticipants(roomId);
+        setParticipants(list || []);
+      } catch {}
     };
     doJoin();
 
-    const handleParticipantJoined = (data) => {
-      // Placeholder to extend with remote streams via SFU
-      // We can load participants list here if sent from server
+    const handleParticipantJoined = async () => {
+      try {
+        const list = await roomApi.getParticipants(roomId);
+        setParticipants(list || []);
+      } catch {}
     };
+    const handleParticipantLeft = handleParticipantJoined;
+
+    // Typing events (backend emits USER_TYPING / USER_STOPPED_TYPING)
+    const handleUserTyping = ({ userObjects }) => {
+      setTypingUsers(userObjects?.map(u => u.username) || []);
+    };
+    const handleUserStoppedTyping = ({ userObjects }) => {
+      setTypingUsers(userObjects?.map(u => u.username) || []);
+    };
+
     on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+    on(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+    on(SOCKET_EVENTS.USER_TYPING, handleUserTyping);
+    on(SOCKET_EVENTS.USER_STOPPED_TYPING, handleUserStoppedTyping);
 
     return () => {
       emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
       roomApi.leaveRoom(roomId).catch(() => {});
       off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+      off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+      off(SOCKET_EVENTS.USER_TYPING, handleUserTyping);
+      off(SOCKET_EVENTS.USER_STOPPED_TYPING, handleUserStoppedTyping);
     };
   }, [roomId, emit, on, off]);
 
-  // Add current user to participants
+  // Add current local preview to grid for better UX
   useEffect(() => {
     if (localStream && user) {
-      setParticipants([
-        {
-          userId: user.id,
-          name: user.username,
-          avatarUrl: user.avatarUrl,
-          stream: localStream,
-          isMuted: !audioOn,
-          videoOff: !videoOn,
-          status: user.status || 'ONLINE',
-        },
-      ]);
+      setParticipants(prev => {
+        const others = (prev || []).filter(p => (p.user?.id || p.userId) !== user.id);
+        return [
+          ...others,
+          {
+            user: { id: user.id, username: user.username, avatarUrl: user.avatarUrl, status: user.status || 'ONLINE' },
+            stream: localStream,
+            isMuted: !audioOn,
+            videoOff: !videoOn,
+          },
+        ];
+      });
     }
   }, [localStream, user, audioOn, videoOn]);
 
   const handleSendMessage = (content) => {
     sendMessage(content);
+  };
+
+  const handleSendMedia = async (file, caption) => {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('roomId', roomId);
+    if (caption) form.append('caption', caption);
+    try {
+      await messageApi.uploadMedia(form);
+    } catch {}
   };
 
   // Render video call room if in a call
@@ -91,7 +127,10 @@ const Room = () => {
     <div className="h-[calc(100vh-56px)] flex flex-col">
       {/* Room Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
-        <div className="font-semibold">Room: {roomId}</div>
+        <div className="min-w-0">
+          <div className="text-sm text-gray-500">Room</div>
+          <div className="font-semibold truncate">{roomId}</div>
+        </div>
         <div className="flex items-center gap-2">
           <VoiceCallButton />
           <VideoCallButton />
@@ -111,9 +150,16 @@ const Room = () => {
           <VideoGrid participants={participants} />
         </div>
 
-        {/* Chat Sidebar */}
-        <div className="w-80 border-l bg-white">
-          <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} />
+        {/* Right Sidebar */}
+        <div className="w-[380px] border-l bg-white flex flex-col">
+          {/* Participants */}
+          <div className="p-4 border-b">
+            <ParticipantList participants={participants} roomId={roomId} />
+          </div>
+          {/* Chat */}
+          <div className="flex-1">
+            <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} onSendMedia={handleSendMedia} typingUsers={typingUsers} />
+          </div>
         </div>
       </div>
 

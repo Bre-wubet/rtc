@@ -185,6 +185,86 @@ export const deleteRoom = async (roomId, userId) => {
   }
 };
 
+/**
+ * Update participant media state
+ */
+export const updateParticipantMedia = async (roomId, userId, mediaState) => {
+  try {
+    const { audioOn, videoOn, muted } = mediaState;
+    
+    // Find the participant
+    const participant = await prisma.roomParticipant.findFirst({
+      where: {
+        roomId,
+        userId,
+        leftAt: null,
+      },
+    });
+
+    if (!participant) {
+      throw new Error('Participant not found in room');
+    }
+
+    // Update media state
+    const updatedParticipant = await prisma.roomParticipant.update({
+      where: { id: participant.id },
+      data: {
+        audioOn: audioOn !== undefined ? audioOn : participant.audioOn,
+        videoOn: videoOn !== undefined ? videoOn : participant.videoOn,
+        muted: muted !== undefined ? muted : participant.muted,
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            username: true,
+            avatarUrl: true,
+            status: true,
+          },
+        },
+      },
+    });
+
+    logger.debug(`Updated media state for user ${userId} in room ${roomId}`);
+
+    return updatedParticipant;
+  } catch (error) {
+    logger.error('Error updating participant media state:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get room participants
+ */
+export const getRoomParticipants = async (roomId) => {
+  try {
+    const participants = await prisma.roomParticipant.findMany({
+      where: {
+        roomId,
+        leftAt: null,
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            username: true,
+            avatarUrl: true,
+            status: true,
+            lastSeen: true,
+          },
+        },
+      },
+      orderBy: { joinedAt: 'asc' },
+    });
+
+    return participants;
+  } catch (error) {
+    logger.error('Error getting room participants:', error);
+    throw error;
+  }
+};
+
 export default {
   createRoom,
   getRoomById,
@@ -192,5 +272,7 @@ export default {
   joinRoom,
   leaveRoom,
   deleteRoom,
+  updateParticipantMedia,
+  getRoomParticipants,
 };
 

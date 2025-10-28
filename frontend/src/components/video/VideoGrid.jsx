@@ -30,9 +30,9 @@ const VideoGrid = ({ participants = [], className, onTileClick }) => {
         className
       )}
     >
-      {participants.map((participant) => (
+      {participants.map((participant, index) => (
         <VideoTile
-          key={participant.userId}
+          key={participant?.user?.id || participant.userId || participant.id || `p-${index}`}
           participant={participant}
           onClick={onTileClick}
         />

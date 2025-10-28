@@ -35,6 +35,9 @@ export const SOCKET_EVENTS = {
   // Messages
   SEND_MESSAGE: 'send_message',
   MESSAGE_RECEIVED: 'message_received',
+  TYPING_START: 'typing_start',
+  TYPING_STOP: 'typing_stop',
+  MESSAGE_READ: 'message_read',
 
   // Calls
   START_CALL: 'start_call',
@@ -42,6 +45,18 @@ export const SOCKET_EVENTS = {
   INCOMING_CALL: 'incoming_call',
   ACCEPT_CALL: 'accept_call',
   REJECT_CALL: 'reject_call',
+  
+  // Presence
+  PRESENCE_UPDATE: 'presence_update',
+  USER_STATUS_CHANGED: 'user_status_changed',
+  
+  // Screen Share
+  SCREEN_SHARE_START: 'screen_share_start',
+  SCREEN_SHARE_STOP: 'screen_share_stop',
+  
+  // Participants
+  PARTICIPANT_JOINED: 'participant_joined',
+  PARTICIPANT_LEFT: 'participant_left',
 };
 
 // Room Types
