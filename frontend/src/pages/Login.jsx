@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Button from '../components/shared/Button.jsx';
+import AppLayout from '../components/layout/AppLayout.jsx';
 import useAuthStore from '../store/useAuthStore.js';
 
 const Login = () => {
@@ -22,8 +23,8 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+    <AppLayout hideSidebar title="Login">
+      <div className="max-w-md mx-auto w-full bg-white rounded-lg shadow-lg p-8 mt-16">
         <h1 className="text-3xl font-bold text-center mb-8">Login</h1>
         
         {error && (
@@ -79,7 +80,7 @@ const Login = () => {
           </Link>
         </p>
       </div>
-    </div>
+    </AppLayout>
   );
 };
 

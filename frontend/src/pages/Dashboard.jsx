@@ -8,6 +8,7 @@ import useAuthStore from '../store/useAuthStore.js';
 import useSocketStore from '../store/useSocketStore.js';
 import Button from '../components/shared/Button.jsx';
 import Avatar from '../components/shared/Avatar.jsx';
+import AppLayout from '../components/layout/AppLayout.jsx';
 import roomApi from '../api/roomApi.js';
 import VoiceCallButton from '../components/call/VoiceCallButton.jsx';
 import VideoCallButton from '../components/call/VideoCallButton.jsx';
@@ -177,41 +178,17 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold">WebRTC App</h1>
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-medium ${
-                isConnected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-              }`}
-            >
-              {isConnected ? 'Online' : 'Offline'}
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-4">
-            <Avatar
-              src={user?.avatarUrl}
-              name={user?.username}
-              size="sm"
-              status={user?.status || 'ONLINE'}
-            />
-            <span className="text-gray-700">{user?.username}</span>
-            <Button variant="secondary" onClick={handleRefresh}>
-              Refresh
-            </Button>
-            <Button variant="ghost" onClick={handleLogout}>
-              Logout
-            </Button>
-          </div>
-        </div>
-      </header>
-
+    <AppLayout title="Dashboard">
+      <div className="flex items-center justify-end pb-4">
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-medium ${
+            isConnected ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+          }`}
+        >
+          {isConnected ? 'Online' : 'Offline'}
+        </span>
+      </div>
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Rooms */}
           <div className="bg-white rounded-lg shadow p-6">
@@ -327,8 +304,7 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-      </main>
-    </div>
+    </AppLayout>
   );
 };
 
