@@ -169,3 +169,249 @@
 2025-10-28 05:32:39 [info]: 🚀 Server running on port 5000
 2025-10-28 05:32:39 [info]: 📡 Socket.IO ready for connections
 2025-10-28 05:32:39 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:32:44 [info]: Express app configured
+2025-10-28 05:32:44 [info]: Environment: development
+2025-10-28 05:32:44 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:32:46 [info]: ✅ Database connected successfully
+2025-10-28 05:32:46 [info]: ✅ Redis connected successfully
+2025-10-28 05:32:46 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:32:46 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:32:46 [info]: 🚀 Server running on port 5000
+2025-10-28 05:32:46 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:32:46 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:37:28 [info]: Express app configured
+2025-10-28 05:37:28 [info]: Environment: development
+2025-10-28 05:37:28 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:37:29 [info]: ✅ Database connected successfully
+2025-10-28 05:37:29 [info]: ✅ Redis connected successfully
+2025-10-28 05:37:29 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:37:29 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:37:29 [info]: 🚀 Server running on port 5000
+2025-10-28 05:37:29 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:37:29 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:37:35 [info]: Express app configured
+2025-10-28 05:37:35 [info]: Environment: development
+2025-10-28 05:37:35 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:37:36 [info]: ✅ Database connected successfully
+2025-10-28 05:37:37 [info]: ✅ Redis connected successfully
+2025-10-28 05:37:37 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:37:37 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:37:37 [info]: 🚀 Server running on port 5000
+2025-10-28 05:37:37 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:37:37 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:38:32 [info]: Express app configured
+2025-10-28 05:38:32 [info]: Environment: development
+2025-10-28 05:38:32 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:38:33 [info]: ✅ Database connected successfully
+2025-10-28 05:38:33 [info]: ✅ Redis connected successfully
+2025-10-28 05:38:33 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:38:33 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:38:33 [info]: 🚀 Server running on port 5000
+2025-10-28 05:38:33 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:38:33 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:41:18 [info]: Express app configured
+2025-10-28 05:41:18 [info]: Environment: development
+2025-10-28 05:41:18 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:41:19 [info]: ✅ Database connected successfully
+2025-10-28 05:41:19 [info]: ✅ Redis connected successfully
+2025-10-28 05:41:20 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:41:20 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:41:20 [info]: 🚀 Server running on port 5000
+2025-10-28 05:41:20 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:41:20 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:06 [info]: Express app configured
+2025-10-28 05:46:06 [info]: Environment: development
+2025-10-28 05:46:06 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:07 [info]: ✅ Database connected successfully
+2025-10-28 05:46:07 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:07 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:07 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:07 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:07 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:07 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:15 [info]: Express app configured
+2025-10-28 05:46:15 [info]: Environment: development
+2025-10-28 05:46:15 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:16 [info]: ✅ Database connected successfully
+2025-10-28 05:46:16 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:16 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:16 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:16 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:16 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:16 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:19 [info]: Express app configured
+2025-10-28 05:46:19 [info]: Environment: development
+2025-10-28 05:46:19 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:21 [info]: ✅ Database connected successfully
+2025-10-28 05:46:21 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:21 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:21 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:21 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:21 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:21 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:23 [info]: Express app configured
+2025-10-28 05:46:23 [info]: Environment: development
+2025-10-28 05:46:23 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:25 [info]: ✅ Database connected successfully
+2025-10-28 05:46:25 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:25 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:25 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:25 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:25 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:25 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:30 [info]: Express app configured
+2025-10-28 05:46:30 [info]: Environment: development
+2025-10-28 05:46:30 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:32 [info]: ✅ Database connected successfully
+2025-10-28 05:46:32 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:32 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:32 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:32 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:32 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:32 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:34 [info]: Express app configured
+2025-10-28 05:46:34 [info]: Environment: development
+2025-10-28 05:46:34 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:35 [info]: ✅ Database connected successfully
+2025-10-28 05:46:35 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:35 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:35 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:35 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:35 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:35 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:37 [info]: Express app configured
+2025-10-28 05:46:37 [info]: Environment: development
+2025-10-28 05:46:37 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:38 [info]: ✅ Database connected successfully
+2025-10-28 05:46:38 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:38 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:38 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:38 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:38 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:38 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:42 [info]: Express app configured
+2025-10-28 05:46:42 [info]: Environment: development
+2025-10-28 05:46:42 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:44 [info]: ✅ Database connected successfully
+2025-10-28 05:46:44 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:44 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:44 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:44 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:44 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:44 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:46:50 [info]: Express app configured
+2025-10-28 05:46:50 [info]: Environment: development
+2025-10-28 05:46:50 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:53 [info]: Express app configured
+2025-10-28 05:46:53 [info]: Environment: development
+2025-10-28 05:46:53 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:46:54 [info]: ✅ Database connected successfully
+2025-10-28 05:46:54 [info]: ✅ Redis connected successfully
+2025-10-28 05:46:54 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:46:54 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:46:54 [info]: 🚀 Server running on port 5000
+2025-10-28 05:46:54 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:46:54 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:47:06 [info]: Express app configured
+2025-10-28 05:47:06 [info]: Environment: development
+2025-10-28 05:47:06 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:47:07 [info]: ✅ Database connected successfully
+2025-10-28 05:47:07 [info]: ✅ Redis connected successfully
+2025-10-28 05:47:07 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:47:07 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:47:07 [info]: 🚀 Server running on port 5000
+2025-10-28 05:47:07 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:47:07 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:48:20 [info]: Express app configured
+2025-10-28 05:48:20 [info]: Environment: development
+2025-10-28 05:48:20 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:48:21 [info]: ✅ Database connected successfully
+2025-10-28 05:48:22 [info]: ✅ Redis connected successfully
+2025-10-28 05:48:22 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:48:22 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:48:22 [info]: 🚀 Server running on port 5000
+2025-10-28 05:48:22 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:48:22 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:48:43 [info]: Express app configured
+2025-10-28 05:48:43 [info]: Environment: development
+2025-10-28 05:48:43 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:48:44 [info]: ✅ Database connected successfully
+2025-10-28 05:48:44 [info]: ✅ Redis connected successfully
+2025-10-28 05:48:44 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:48:44 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:48:44 [info]: 🚀 Server running on port 5000
+2025-10-28 05:48:44 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:48:44 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:51:04 [info]: Express app configured
+2025-10-28 05:51:04 [info]: Environment: development
+2025-10-28 05:51:04 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:51:06 [info]: ✅ Database connected successfully
+2025-10-28 05:51:06 [info]: ✅ Redis connected successfully
+2025-10-28 05:51:06 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:51:06 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:51:06 [info]: 🚀 Server running on port 5000
+2025-10-28 05:51:06 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:51:06 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:51:15 [info]: Express app configured
+2025-10-28 05:51:15 [info]: Environment: development
+2025-10-28 05:51:15 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:51:19 [info]: ✅ Database connected successfully
+2025-10-28 05:51:20 [info]: ✅ Redis connected successfully
+2025-10-28 05:51:20 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:51:20 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:51:20 [info]: 🚀 Server running on port 5000
+2025-10-28 05:51:20 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:51:20 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:51:41 [info]: Express app configured
+2025-10-28 05:51:41 [info]: Environment: development
+2025-10-28 05:51:41 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:51:43 [info]: ✅ Database connected successfully
+2025-10-28 05:51:43 [info]: ✅ Redis connected successfully
+2025-10-28 05:51:43 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:51:43 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:51:43 [info]: 🚀 Server running on port 5000
+2025-10-28 05:51:43 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:51:43 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:51:56 [info]: Express app configured
+2025-10-28 05:51:56 [info]: Environment: development
+2025-10-28 05:51:56 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:51:59 [info]: Express app configured
+2025-10-28 05:51:59 [info]: Environment: development
+2025-10-28 05:51:59 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:52:02 [info]: ✅ Database connected successfully
+2025-10-28 05:52:02 [info]: ✅ Redis connected successfully
+2025-10-28 05:52:02 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:52:02 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:52:02 [info]: 🚀 Server running on port 5000
+2025-10-28 05:52:02 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:52:02 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:53:45 [info]: Express app configured
+2025-10-28 05:53:45 [info]: Environment: development
+2025-10-28 05:53:45 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:53:46 [info]: ✅ Database connected successfully
+2025-10-28 05:53:46 [info]: ✅ Redis connected successfully
+2025-10-28 05:53:46 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:53:46 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:53:46 [info]: 🚀 Server running on port 5000
+2025-10-28 05:53:46 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:53:46 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:54:58 [info]: Express app configured
+2025-10-28 05:54:58 [info]: Environment: development
+2025-10-28 05:54:58 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:54:59 [info]: ✅ Database connected successfully
+2025-10-28 05:54:59 [info]: ✅ Redis connected successfully
+2025-10-28 05:54:59 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:54:59 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:54:59 [info]: 🚀 Server running on port 5000
+2025-10-28 05:54:59 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:54:59 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:55:01 [info]: Express app configured
+2025-10-28 05:55:01 [info]: Environment: development
+2025-10-28 05:55:01 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:55:03 [info]: ✅ Database connected successfully
+2025-10-28 05:55:03 [info]: ✅ Redis connected successfully
+2025-10-28 05:55:03 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:55:03 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:55:03 [info]: 🚀 Server running on port 5000
+2025-10-28 05:55:03 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:55:03 [info]: 🔗 Health check: http://localhost:5000/health

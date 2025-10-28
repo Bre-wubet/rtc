@@ -4,6 +4,7 @@
  */
 import callService from '../../services/callService.js';
 import { notifyIncomingCall } from '../../services/notificationService.js';
+import { startRecording, stopRecording } from '../../services/recordingService.js';
 import logger from '../../utils/logger.js';
 import SocketEvents from './events.js';
 
@@ -58,6 +59,18 @@ export const setupCallHandlers = (io, socket) => {
 
       logger.info(`Call started: ${call.id} by ${socket.user.username}`);
 
+      // Start recording if enabled
+      try {
+        const recording = await startRecording(call.id, {
+          callType,
+          roomId,
+        });
+        logger.debug(`Recording started for call ${call.id}: ${recording.recordingId}`);
+      } catch (error) {
+        logger.warn('Recording could not be started:', error.message);
+        // Don't fail the call if recording fails
+      }
+
       socket.emit(SocketEvents.CALL_STARTED, { call });
     } catch (error) {
       logger.error('Error starting call:', error);
@@ -82,6 +95,14 @@ export const setupCallHandlers = (io, socket) => {
       }
 
       const call = await callService.endCall(callId, status || 'COMPLETED');
+
+      // Stop recording if started
+      try {
+        await stopRecording(callId);
+        logger.debug(`Recording stopped for call ${callId}`);
+      } catch (error) {
+        logger.warn('Recording could not be stopped:', error.message);
+      }
 
       // Notify participants
       if (call.roomId) {

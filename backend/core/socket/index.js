@@ -10,6 +10,8 @@ import { setupSignalingHandlers } from './signalingHandlers.js';
 import { setupChatHandlers } from './chatHandler.js';
 import { setupPresenceHandlers } from './presenceHandler.js';
 import { setupCallHandlers } from './callHandler.js';
+import { setupSfuHandlers } from './sfuHandlers.js';
+import { updatePresence } from '../../services/presenceService.js';
 import logger from '../../utils/logger.js';
 import config from '../../config/env.js';
 import { getRedisClient } from '../../config/redis.js';
@@ -46,8 +48,17 @@ export const initializeSocketIO = async (httpServer) => {
     io.use(socketAuth);
 
     // Connection handler
-    io.on('connection', (socket) => {
+    io.on('connection', async (socket) => {
       logger.info(`Socket connected: ${socket.user?.username} (${socket.id})`);
+
+      // Update user presence to online
+      if (socket.userId) {
+        try {
+          await updatePresence(socket.userId, true);
+        } catch (error) {
+          logger.error('Error updating presence on connect:', error);
+        }
+      }
 
       // Setup event handlers
       setupRoomHandlers(io, socket);
@@ -55,21 +66,16 @@ export const initializeSocketIO = async (httpServer) => {
       setupChatHandlers(io, socket);
       setupPresenceHandlers(io, socket);
       setupCallHandlers(io, socket);
+      setupSfuHandlers(io, socket);
 
       // Handle disconnection
       socket.on('disconnect', async (reason) => {
         logger.info(`Socket disconnected: ${socket.user?.username} (${reason})`);
         
-        // Update user status to offline
+        // Update user status to offline and presence
         try {
-          await prisma.user.update({
-            where: { id: socket.userId },
-            data: { 
-              status: 'OFFLINE',
-              lastSeen: new Date(),
-            },
-          });
-
+          await updatePresence(socket.userId, false);
+          
           // Leave all rooms
           const rooms = Array.from(socket.rooms);
           rooms.forEach((roomId) => {

@@ -68,6 +68,27 @@ export const SocketEvents = {
   CALL_REJECTED: 'call_rejected',
   CALL_ERROR: 'call_error',
   
+  // SFU (Selective Forwarding Unit)
+  GET_ROUTER_CAPABILITIES: 'get_router_capabilities',
+  ROUTER_CAPABILITIES: 'router_capabilities',
+  CREATE_TRANSPORT: 'create_transport',
+  TRANSPORT_CREATED: 'transport_created',
+  CONNECT_TRANSPORT: 'connect_transport',
+  TRANSPORT_CONNECTED: 'transport_connected',
+  PUBLISH: 'publish',
+  PUBLISHED: 'published',
+  UNPUBLISH: 'unpublish',
+  UNPUBLISHED: 'unpublished',
+  SUBSCRIBE: 'subscribe',
+  SUBSCRIBED: 'subscribed',
+  RESUME_CONSUMER: 'resume_consumer',
+  CONSUMER_RESUMED: 'consumer_resumed',
+  PRODUCER_ADDED: 'producer_added',
+  PRODUCER_REMOVED: 'producer_removed',
+  LEAVE_SFU_ROOM: 'leave_sfu_room',
+  SFU_ROOM_LEFT: 'sfu_room_left',
+  SFU_ERROR: 'sfu_error',
+  
   // Error Events
   ERROR: 'error',
   WARNING: 'warning',

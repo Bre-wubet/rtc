@@ -8,6 +8,7 @@ import config from './config/env.js';
 import logger from './utils/logger.js';
 import { connectDb } from './config/db.js';
 import { initializeSocketIO } from './core/socket/index.js';
+import { initializeMediasoup } from './services/mediasoupService.js';
 
 // Create HTTP server
 const server = http.createServer(app);
@@ -19,6 +20,18 @@ let io = null;
   try {
     // Connect to database
     await connectDb();
+
+    // Initialize Mediasoup (optional, for SFU support)
+    if (config.mediasoupEnabled) {
+      try {
+        const worker = await initializeMediasoup();
+        if (worker) {
+          logger.info(`✅ Mediasoup worker PID: ${worker.pid}`);
+        }
+      } catch (error) {
+        logger.warn('Mediasoup initialization failed, falling back to P2P mode:', error.message);
+      }
+    }
 
     // Initialize Socket.IO
     io = await initializeSocketIO(server);
