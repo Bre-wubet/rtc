@@ -3,10 +3,10 @@
  * Manages Socket.IO connection and events
  */
 import { useEffect, useCallback } from 'react';
-import { useSocketStore } from '../store/useSocketStore.js';
-import { useAuthStore } from '../store/useAuthStore.js';
-import { usePresenceStore } from '../store/usePresenceStore.js';
-import { useChatStore } from '../store/useChatStore.js';
+import useSocketStore from '../store/useSocketStore.js';
+import useAuthStore from '../store/useAuthStore.js';
+import usePresenceStore from '../store/usePresenceStore.js';
+import useChatStore from '../store/useChatStore.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
 
 export const useSocket = () => {

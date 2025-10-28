@@ -4,7 +4,7 @@
  */
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { useAuthStore } from '../store/useAuthStore.js';
+import useAuthStore from '../store/useAuthStore.js';
 import { useMediaStream } from '../hooks/useMediaStream.js';
 import { useChat } from '../hooks/useChat.js';
 import VideoGrid from '../components/video/VideoGrid.jsx';

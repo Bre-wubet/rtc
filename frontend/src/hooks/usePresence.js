@@ -3,7 +3,7 @@
  * Manages user presence (online/offline status)
  */
 import { useEffect } from 'react';
-import { usePresenceStore } from '../store/usePresenceStore.js';
+import usePresenceStore from '../store/usePresenceStore.js';
 import { useSocket } from './useSocket.js';
 
 export const usePresence = () => {

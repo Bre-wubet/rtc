@@ -3,8 +3,8 @@
  * Manages user media streams (mic/camera)
  */
 import { useEffect, useCallback, useState } from 'react';
-import { useMediaStore } from '../store/useMediaStore.js';
-import { usePeerStore } from '../store/usePeerStore.js';
+import useMediaStore from '../store/useMediaStore.js';
+import usePeerStore from '../store/usePeerStore.js';
 import { getMediaDevices, getMediaStream } from '../utils/mediaDevices.js';
 
 export const useMediaStream = () => {

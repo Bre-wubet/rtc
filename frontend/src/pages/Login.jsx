@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Button from '../components/shared/Button.jsx';
-import { useAuthStore } from '../store/useAuthStore.js';
+import useAuthStore from '../store/useAuthStore.js';
 
 const Login = () => {
   const [credentials, setCredentials] = useState({ username: '', password: '' });

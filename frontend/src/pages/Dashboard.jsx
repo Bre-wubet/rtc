@@ -4,8 +4,8 @@
  */
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../store/useAuthStore.js';
-import { useSocketStore } from '../store/useSocketStore.js';
+import useAuthStore from '../store/useAuthStore.js';
+import useSocketStore from '../store/useSocketStore.js';
 import Button from '../components/shared/Button.jsx';
 import Avatar from '../components/shared/Avatar.jsx';
 import roomApi from '../api/roomApi.js';

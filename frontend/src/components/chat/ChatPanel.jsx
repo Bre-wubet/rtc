@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage.jsx';
 import MessageInput from './MessageInput.jsx';
 import TypingIndicator from './TypingIndicator.jsx';
-import { useChatStore } from '../../store/useChatStore.js';
+import useChatStore from '../../store/useChatStore.js';
 
 const ChatPanel = ({ roomId, onSendMessage, typingUsers = [] }) => {
   const { getRoomMessages } = useChatStore();

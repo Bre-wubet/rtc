@@ -3,7 +3,7 @@
  * Manages chat functionality
  */
 import { useCallback, useEffect } from 'react';
-import { useChatStore } from '../store/useChatStore.js';
+import useChatStore from '../store/useChatStore.js';
 import { useSocket } from './useSocket.js';
 
 export const useChat = (roomId) => {

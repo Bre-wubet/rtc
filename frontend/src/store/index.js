@@ -2,7 +2,7 @@
  * Store Index
  * Exports all Zustand stores
  */
-import { useAuthStore } from './useAuthStore.js';
+import useAuthStore from './useAuthStore.js';
 import { useSocketStore } from './useSocketStore.js';
 import { usePeerStore } from './usePeerStore.js';
 import { useChatStore } from './useChatStore.js';

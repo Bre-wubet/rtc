@@ -3,9 +3,9 @@
  * Manages WebRTC peer connections and signaling
  */
 import { useCallback, useEffect } from 'react';
-import { usePeerStore } from '../store/usePeerStore.js';
-import { useSocketStore } from '../store/useSocketStore.js';
-import { useMediaStore } from '../store/useMediaStore.js';
+import usePeerStore from '../store/usePeerStore.js';
+import useSocketStore from '../store/useSocketStore.js';
+import useMediaStore from '../store/useMediaStore.js';
 import { SOCKET_EVENTS, RTC_CONFIG } from '../utils/constants.js';
 
 export const useWebRTC = (roomId) => {
