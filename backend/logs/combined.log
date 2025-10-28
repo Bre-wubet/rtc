@@ -438,3 +438,6 @@
 2025-10-28 06:43:04 [info]: Incoming request {"method":"GET","url":"/health","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.6584"}
 2025-10-28 06:43:36 [info]: Incoming request {"method":"POST","url":"/api/auth/register","ip":"::1","userAgent":"PostmanRuntime/7.49.0"}
 2025-10-28 06:43:36 [info]: User registered: charlie
+2025-10-28 06:51:30 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 07:01:30 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 07:11:30 [debug]: Rate limit cleanup: 1 active entries
