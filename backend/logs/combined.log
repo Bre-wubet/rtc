@@ -441,3 +441,18 @@
 2025-10-28 06:51:30 [debug]: Rate limit cleanup: 1 active entries
 2025-10-28 07:01:30 [debug]: Rate limit cleanup: 1 active entries
 2025-10-28 07:11:30 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 08:42:49 [info]: Express app configured
+2025-10-28 08:42:49 [info]: Environment: development
+2025-10-28 08:42:49 [info]: Allowed origins: http://localhost:3000
+2025-10-28 08:42:51 [info]: ✅ Database connected successfully
+2025-10-28 08:42:51 [info]: ✅ Redis connected successfully
+2025-10-28 08:42:51 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 08:42:51 [info]: ✅ Socket.IO server initialized
+2025-10-28 08:42:51 [info]: 🚀 Server running on port 5000
+2025-10-28 08:42:51 [info]: 📡 Socket.IO ready for connections
+2025-10-28 08:42:51 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 08:43:37 [info]: Incoming request {"method":"POST","url":"/api/auth/register","ip":"::1","userAgent":"PostmanRuntime/7.49.0"}
+2025-10-28 08:43:37 [info]: User registered: diana
+2025-10-28 08:52:49 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 09:02:49 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 09:12:49 [debug]: Rate limit cleanup: 1 active entries

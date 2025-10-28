@@ -1,0 +1,101 @@
+/**
+ * Application Constants
+ * Centralized constants for the application
+ */
+
+// Socket Events
+export const SOCKET_EVENTS = {
+  // Connection
+  CONNECT: 'connect',
+  DISCONNECT: 'disconnect',
+  CONNECT_ERROR: 'connect_error',
+
+  // Authentication
+  AUTHENTICATE: 'authenticate',
+  AUTHENTICATED: 'authenticated',
+
+  // Room Management
+  CREATE_ROOM: 'create_room',
+  JOIN_ROOM: 'join_room',
+  LEAVE_ROOM: 'leave_room',
+  ROOM_JOINED: 'room_joined',
+  ROOM_LEFT: 'room_left',
+  USER_JOINED: 'user_joined',
+  USER_LEFT: 'user_left',
+
+  // WebRTC Signaling
+  OFFER: 'offer',
+  ANSWER: 'answer',
+  ICE_CANDIDATE: 'ice_candidate',
+
+  // Media Control
+  MEDIA_TOGGLE: 'media_toggle',
+  MEDIA_STATE_CHANGED: 'media_state_changed',
+
+  // Messages
+  SEND_MESSAGE: 'send_message',
+  MESSAGE_RECEIVED: 'message_received',
+
+  // Calls
+  START_CALL: 'start_call',
+  END_CALL: 'end_call',
+  INCOMING_CALL: 'incoming_call',
+  ACCEPT_CALL: 'accept_call',
+  REJECT_CALL: 'reject_call',
+};
+
+// Room Types
+export const ROOM_TYPE = {
+  ONE_TO_ONE: 'ONE_TO_ONE',
+  ONE_TO_MANY: 'ONE_TO_MANY',
+  MANY_TO_ONE: 'MANY_TO_ONE',
+  MANY_TO_MANY: 'MANY_TO_MANY',
+};
+
+// User Status
+export const USER_STATUS = {
+  ONLINE: 'ONLINE',
+  OFFLINE: 'OFFLINE',
+  AWAY: 'AWAY',
+  BUSY: 'BUSY',
+};
+
+// Message Types
+export const MESSAGE_TYPE = {
+  TEXT: 'TEXT',
+  IMAGE: 'IMAGE',
+  VIDEO: 'VIDEO',
+  FILE: 'FILE',
+  SYSTEM: 'SYSTEM',
+};
+
+// Call Types
+export const CALL_TYPE = {
+  VOICE: 'VOICE',
+  VIDEO: 'VIDEO',
+};
+
+// WebRTC Configuration
+export const RTC_CONFIG = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+  ],
+};
+
+// API Configuration
+export const API_CONFIG = {
+  BASE_URL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
+  TIMEOUT: 30000,
+};
+
+export default {
+  SOCKET_EVENTS,
+  ROOM_TYPE,
+  USER_STATUS,
+  MESSAGE_TYPE,
+  CALL_TYPE,
+  RTC_CONFIG,
+  API_CONFIG,
+};
+

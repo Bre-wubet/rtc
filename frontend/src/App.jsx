@@ -1,9 +1,11 @@
-import React from 'react'
+/**
+ * App Component
+ * Main application entry point
+ */
+import AppRouter from './router/index.jsx';
 
 function App() {
-  return (
-    <div className='text-3xl font-bold underline'>App</div>
-  )
+  return <AppRouter />;
 }
 
-export default App
+export default App;
