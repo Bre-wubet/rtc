@@ -111,10 +111,102 @@ export const deleteMessage = async (messageId, userId) => {
   }
 };
 
+/**
+ * Get unread message count for user
+ */
+export const getUnreadCount = async (userId) => {
+  try {
+    // Get all rooms user is in
+    const rooms = await prisma.room.findMany({
+      where: {
+        participants: {
+          some: {
+            userId,
+            leftAt: null,
+          },
+        },
+      },
+      select: { id: true },
+    });
+
+    const roomIds = rooms.map((room) => room.id);
+
+    // Count unread messages (not sent by user and not read)
+    const unreadCount = await prisma.message.count({
+      where: {
+        roomId: { in: roomIds },
+        senderId: { not: userId },
+        readAt: null,
+      },
+    });
+
+    return unreadCount;
+  } catch (error) {
+    logger.error('Error getting unread count:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get unread messages for a room
+ */
+export const getUnreadMessages = async (roomId, userId) => {
+  try {
+    const messages = await prisma.message.findMany({
+      where: {
+        roomId,
+        senderId: { not: userId },
+        readAt: null,
+      },
+      include: {
+        sender: {
+          select: {
+            id: true,
+            username: true,
+            avatarUrl: true,
+          },
+        },
+      },
+      orderBy: { sentAt: 'asc' },
+    });
+
+    return messages;
+  } catch (error) {
+    logger.error('Error getting unread messages:', error);
+    throw error;
+  }
+};
+
+/**
+ * Mark all messages in room as read
+ */
+export const markRoomAsRead = async (roomId, userId) => {
+  try {
+    await prisma.message.updateMany({
+      where: {
+        roomId,
+        senderId: { not: userId },
+        readAt: null,
+      },
+      data: {
+        readAt: new Date(),
+      },
+    });
+
+    return true;
+  } catch (error) {
+    logger.error('Error marking room as read:', error);
+    throw error;
+  }
+};
+
 export default {
   sendMessage,
   getRoomMessages,
   markAsRead,
   deleteMessage,
+  getUnreadCount,
+  getUnreadMessages,
+  markRoomAsRead,
 };
 

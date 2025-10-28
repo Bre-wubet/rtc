@@ -9,6 +9,7 @@ import { setupRoomHandlers } from './roomManager.js';
 import { setupSignalingHandlers } from './signalingHandlers.js';
 import { setupChatHandlers } from './chatHandler.js';
 import { setupPresenceHandlers } from './presenceHandler.js';
+import { setupCallHandlers } from './callHandler.js';
 import logger from '../../utils/logger.js';
 import config from '../../config/env.js';
 import { getRedisClient } from '../../config/redis.js';
@@ -53,6 +54,7 @@ export const initializeSocketIO = async (httpServer) => {
       setupSignalingHandlers(io, socket);
       setupChatHandlers(io, socket);
       setupPresenceHandlers(io, socket);
+      setupCallHandlers(io, socket);
 
       // Handle disconnection
       socket.on('disconnect', async (reason) => {

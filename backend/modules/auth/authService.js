@@ -192,10 +192,161 @@ export const updateUserProfile = async (userId, updates) => {
   }
 };
 
+/**
+ * Change user password
+ */
+export const changePassword = async (userId, oldPassword, newPassword) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    // Verify old password
+    if (user.passwordHash) {
+      const isValid = await bcrypt.compare(oldPassword, user.passwordHash);
+      if (!isValid) {
+        throw new Error('Invalid old password');
+      }
+    }
+
+    // Hash new password
+    const passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash },
+    });
+
+    logger.info(`Password changed for user: ${userId}`);
+
+    return true;
+  } catch (error) {
+    logger.error('Error changing password:', error);
+    throw error;
+  }
+};
+
+/**
+ * Search users
+ */
+export const searchUsers = async (query, options = {}) => {
+  try {
+    const { limit = 20, excludeUserId } = options;
+
+    const where = {
+      AND: [
+        {
+          OR: [
+            { username: { contains: query, mode: 'insensitive' } },
+            { email: { contains: query, mode: 'insensitive' } },
+          ],
+        },
+      ],
+    };
+
+    if (excludeUserId) {
+      where.id = { not: excludeUserId };
+    }
+
+    const users = await prisma.user.findMany({
+      where,
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        phoneNumber: true,
+        avatarUrl: true,
+        status: true,
+        lastSeen: true,
+      },
+      take: limit,
+      orderBy: { username: 'asc' },
+    });
+
+    return users;
+  } catch (error) {
+    logger.error('Error searching users:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get user's online contacts
+ */
+export const getOnlineContacts = async (userId) => {
+  try {
+    // Get all users the current user has interacted with
+    const rooms = await prisma.room.findMany({
+      where: {
+        participants: {
+          some: { userId },
+        },
+      },
+      include: {
+        participants: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                username: true,
+                email: true,
+                avatarUrl: true,
+                status: true,
+                lastSeen: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    // Extract unique user IDs from all rooms
+    const contactIds = new Set();
+    rooms.forEach((room) => {
+      room.participants.forEach((participant) => {
+        if (participant.userId !== userId) {
+          contactIds.add(participant.userId);
+        }
+      });
+    });
+
+    // Get user details
+    const contacts = await prisma.user.findMany({
+      where: {
+        id: { in: Array.from(contactIds) },
+      },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        avatarUrl: true,
+        status: true,
+        lastSeen: true,
+      },
+      orderBy: [
+        { status: 'asc' }, // ONLINE users first
+        { lastSeen: 'desc' },
+      ],
+    });
+
+    return contacts;
+  } catch (error) {
+    logger.error('Error getting online contacts:', error);
+    throw error;
+  }
+};
+
 export default {
   registerUser,
   loginUser,
   getUserById,
   updateUserProfile,
+  changePassword,
+  searchUsers,
+  getOnlineContacts,
 };
 

@@ -57,14 +57,16 @@ export const SocketEvents = {
   USER_STATUS_CHANGED: 'user_status_changed',
   
   // Call Management
-  CALL_START: 'call_start',
-  CALL_END: 'call_end',
-  CALL_ANSWER: 'call_answer',
-  CALL_REJECT: 'call_reject',
-  CALL_TIMEOUT: 'call_timeout',
-  CALL_RINGING: 'call_ringing',
-  CALL_BUSY: 'call_busy',
+  START_CALL: 'start_call',
+  END_CALL: 'end_call',
+  ACCEPT_CALL: 'accept_call',
+  REJECT_CALL: 'reject_call',
   INCOMING_CALL: 'incoming_call',
+  CALL_STARTED: 'call_started',
+  CALL_ENDED: 'call_ended',
+  CALL_ACCEPTED: 'call_accepted',
+  CALL_REJECTED: 'call_rejected',
+  CALL_ERROR: 'call_error',
   
   // Error Events
   ERROR: 'error',

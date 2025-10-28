@@ -13,6 +13,7 @@ import { createRateLimiter } from './middleware/rateLimiter.js';
 import authRoutes from './modules/auth/authRoute.js';
 import roomRoutes from './modules/room/roomRoutes.js';
 import messageRoutes from './modules/message/messageRoutes.js';
+import callRoutes from './modules/call/callRoutes.js';
 
 // Create Express app
 const app = express();
@@ -60,6 +61,7 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/rooms', roomRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/calls', callRoutes);
 
 // 404 handler
 app.use(notFoundHandler);

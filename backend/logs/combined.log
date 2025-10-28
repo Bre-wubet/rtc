@@ -1,0 +1,171 @@
+2025-10-28 05:08:37 [info]: Express app configured
+2025-10-28 05:08:37 [info]: Environment: development
+2025-10-28 05:08:37 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:08:39 [info]: ✅ Database connected successfully
+2025-10-28 05:08:39 [info]: ✅ Redis connected successfully
+2025-10-28 05:08:39 [error]: ❌ Failed to initialize Socket.IO: Cannot find package '@socket.io/redis-adapter' imported from D:\My-Projects\WebRtc-system\backend\core\socket\index.js {"code":"ERR_MODULE_NOT_FOUND","stack":"Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@socket.io/redis-adapter' imported from D:\\My-Projects\\WebRtc-system\\backend\\core\\socket\\index.js\n    at packageResolve (node:internal/modules/esm/resolve:857:9)\n    at moduleResolve (node:internal/modules/esm/resolve:926:18)\n    at defaultResolve (node:internal/modules/esm/resolve:1056:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:603:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)\n    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:546:36)\n    at TracingChannel.tracePromise (node:diagnostics_channel:344:14)\n    at ModuleLoader.import (node:internal/modules/esm/loader:545:21)"}
+2025-10-28 05:08:47 [info]: Express app configured
+2025-10-28 05:08:47 [info]: Environment: development
+2025-10-28 05:08:47 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:08:49 [info]: ✅ Database connected successfully
+2025-10-28 05:08:49 [info]: ✅ Redis connected successfully
+2025-10-28 05:08:49 [error]: ❌ Failed to initialize Socket.IO: Cannot find package '@socket.io/redis-adapter' imported from D:\My-Projects\WebRtc-system\backend\core\socket\index.js {"code":"ERR_MODULE_NOT_FOUND","stack":"Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@socket.io/redis-adapter' imported from D:\\My-Projects\\WebRtc-system\\backend\\core\\socket\\index.js\n    at packageResolve (node:internal/modules/esm/resolve:857:9)\n    at moduleResolve (node:internal/modules/esm/resolve:926:18)\n    at defaultResolve (node:internal/modules/esm/resolve:1056:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:603:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)\n    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:546:36)\n    at TracingChannel.tracePromise (node:diagnostics_channel:344:14)\n    at ModuleLoader.import (node:internal/modules/esm/loader:545:21)"}
+2025-10-28 05:09:19 [info]: Express app configured
+2025-10-28 05:09:19 [info]: Environment: development
+2025-10-28 05:09:19 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:09:20 [info]: ✅ Database connected successfully
+2025-10-28 05:09:20 [info]: ✅ Redis connected successfully
+2025-10-28 05:09:20 [error]: ❌ Failed to initialize Socket.IO: Cannot find package '@socket.io/redis-adapter' imported from D:\My-Projects\WebRtc-system\backend\core\socket\index.js {"code":"ERR_MODULE_NOT_FOUND","stack":"Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@socket.io/redis-adapter' imported from D:\\My-Projects\\WebRtc-system\\backend\\core\\socket\\index.js\n    at packageResolve (node:internal/modules/esm/resolve:857:9)\n    at moduleResolve (node:internal/modules/esm/resolve:926:18)\n    at defaultResolve (node:internal/modules/esm/resolve:1056:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:603:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)\n    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:546:36)\n    at TracingChannel.tracePromise (node:diagnostics_channel:344:14)\n    at ModuleLoader.import (node:internal/modules/esm/loader:545:21)"}
+2025-10-28 05:10:13 [info]: Express app configured
+2025-10-28 05:10:13 [info]: Environment: development
+2025-10-28 05:10:13 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:10:14 [info]: ✅ Database connected successfully
+2025-10-28 05:10:15 [info]: ✅ Redis connected successfully
+2025-10-28 05:10:15 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:10:15 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:10:15 [info]: 🚀 Server running on port 5000
+2025-10-28 05:10:15 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:10:15 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:11:02 [info]: Incoming request {"method":"GET","url":"/health","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 05:11:02 [info]: Incoming request {"method":"GET","url":"/favicon.ico","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 05:20:13 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 05:29:12 [info]: Express app configured
+2025-10-28 05:29:12 [info]: Environment: development
+2025-10-28 05:29:12 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:29:13 [info]: ✅ Database connected successfully
+2025-10-28 05:29:13 [info]: ✅ Redis connected successfully
+2025-10-28 05:29:13 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:29:13 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:29:13 [info]: 🚀 Server running on port 5000
+2025-10-28 05:29:13 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:29:13 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:29:31 [info]: Express app configured
+2025-10-28 05:29:31 [info]: Environment: development
+2025-10-28 05:29:31 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:29:32 [info]: ✅ Database connected successfully
+2025-10-28 05:29:32 [info]: ✅ Redis connected successfully
+2025-10-28 05:29:32 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:29:32 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:29:33 [info]: 🚀 Server running on port 5000
+2025-10-28 05:29:33 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:29:33 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:29:40 [info]: Express app configured
+2025-10-28 05:29:40 [info]: Environment: development
+2025-10-28 05:29:40 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:29:41 [info]: ✅ Database connected successfully
+2025-10-28 05:29:42 [info]: ✅ Redis connected successfully
+2025-10-28 05:29:42 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:29:42 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:29:42 [info]: 🚀 Server running on port 5000
+2025-10-28 05:29:42 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:29:42 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:29:56 [info]: Express app configured
+2025-10-28 05:29:56 [info]: Environment: development
+2025-10-28 05:29:56 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:29:57 [info]: ✅ Database connected successfully
+2025-10-28 05:29:57 [info]: ✅ Redis connected successfully
+2025-10-28 05:29:57 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:29:57 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:29:57 [info]: 🚀 Server running on port 5000
+2025-10-28 05:29:57 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:29:57 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:30:11 [info]: Express app configured
+2025-10-28 05:30:11 [info]: Environment: development
+2025-10-28 05:30:11 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:30:13 [info]: ✅ Database connected successfully
+2025-10-28 05:30:13 [info]: ✅ Redis connected successfully
+2025-10-28 05:30:13 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:30:13 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:30:13 [info]: 🚀 Server running on port 5000
+2025-10-28 05:30:13 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:30:13 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:30:29 [info]: Express app configured
+2025-10-28 05:30:29 [info]: Environment: development
+2025-10-28 05:30:29 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:30:30 [info]: ✅ Database connected successfully
+2025-10-28 05:30:31 [info]: ✅ Redis connected successfully
+2025-10-28 05:30:31 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:30:31 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:30:31 [info]: 🚀 Server running on port 5000
+2025-10-28 05:30:31 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:30:31 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:30:48 [info]: Express app configured
+2025-10-28 05:30:48 [info]: Environment: development
+2025-10-28 05:30:48 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:30:49 [info]: ✅ Database connected successfully
+2025-10-28 05:30:49 [info]: ✅ Redis connected successfully
+2025-10-28 05:30:49 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:30:49 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:30:49 [info]: 🚀 Server running on port 5000
+2025-10-28 05:30:49 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:30:49 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:00 [info]: Express app configured
+2025-10-28 05:31:00 [info]: Environment: development
+2025-10-28 05:31:00 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:01 [info]: ✅ Database connected successfully
+2025-10-28 05:31:01 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:01 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:01 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:01 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:01 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:01 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:07 [info]: Express app configured
+2025-10-28 05:31:07 [info]: Environment: development
+2025-10-28 05:31:07 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:08 [info]: ✅ Database connected successfully
+2025-10-28 05:31:08 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:08 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:08 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:08 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:08 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:08 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:26 [info]: Express app configured
+2025-10-28 05:31:26 [info]: Environment: development
+2025-10-28 05:31:26 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:28 [info]: ✅ Database connected successfully
+2025-10-28 05:31:28 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:28 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:28 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:28 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:28 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:28 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:36 [info]: Express app configured
+2025-10-28 05:31:36 [info]: Environment: development
+2025-10-28 05:31:36 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:37 [info]: ✅ Database connected successfully
+2025-10-28 05:31:38 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:38 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:38 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:38 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:38 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:38 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:42 [info]: Express app configured
+2025-10-28 05:31:42 [info]: Environment: development
+2025-10-28 05:31:42 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:43 [info]: ✅ Database connected successfully
+2025-10-28 05:31:43 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:43 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:43 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:43 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:43 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:43 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:31:44 [info]: Express app configured
+2025-10-28 05:31:44 [info]: Environment: development
+2025-10-28 05:31:44 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:31:46 [info]: ✅ Database connected successfully
+2025-10-28 05:31:46 [info]: ✅ Redis connected successfully
+2025-10-28 05:31:46 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:31:46 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:31:46 [info]: 🚀 Server running on port 5000
+2025-10-28 05:31:46 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:31:46 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 05:32:38 [info]: Express app configured
+2025-10-28 05:32:38 [info]: Environment: development
+2025-10-28 05:32:38 [info]: Allowed origins: http://localhost:3000
+2025-10-28 05:32:38 [info]: ✅ Database connected successfully
+2025-10-28 05:32:39 [info]: ✅ Redis connected successfully
+2025-10-28 05:32:39 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 05:32:39 [info]: ✅ Socket.IO server initialized
+2025-10-28 05:32:39 [info]: 🚀 Server running on port 5000
+2025-10-28 05:32:39 [info]: 📡 Socket.IO ready for connections
+2025-10-28 05:32:39 [info]: 🔗 Health check: http://localhost:5000/health

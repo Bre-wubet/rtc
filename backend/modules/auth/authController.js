@@ -75,10 +75,71 @@ export const updateProfile = async (req, res) => {
   }
 };
 
+/**
+ * Change password
+ */
+export const changePassword = async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+
+    if (!oldPassword || !newPassword) {
+      return sendError(res, 'Old password and new password are required', 400);
+    }
+
+    if (newPassword.length < 6) {
+      return sendError(res, 'New password must be at least 6 characters', 400);
+    }
+
+    await authService.changePassword(req.userId, oldPassword, newPassword);
+
+    return sendSuccess(res, null, 'Password changed successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
+/**
+ * Search users
+ */
+export const searchUsers = async (req, res) => {
+  try {
+    const { q } = req.query;
+
+    if (!q) {
+      return sendError(res, 'Search query is required', 400);
+    }
+
+    const users = await authService.searchUsers(q, {
+      limit: parseInt(req.query.limit) || 20,
+      excludeUserId: req.userId,
+    });
+
+    return sendSuccess(res, users, 'Users found successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
+/**
+ * Get online contacts
+ */
+export const getOnlineContacts = async (req, res) => {
+  try {
+    const contacts = await authService.getOnlineContacts(req.userId);
+
+    return sendSuccess(res, contacts, 'Online contacts retrieved successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   register,
   login,
   getMe,
   updateProfile,
+  changePassword,
+  searchUsers,
+  getOnlineContacts,
 };
 

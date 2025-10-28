@@ -71,10 +71,54 @@ export const deleteMessage = async (req, res) => {
   }
 };
 
+/**
+ * Get unread message count
+ */
+export const getUnreadCount = async (req, res) => {
+  try {
+    const count = await messageService.getUnreadCount(req.userId);
+
+    return sendSuccess(res, { count }, 'Unread count retrieved successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
+/**
+ * Get unread messages for a room
+ */
+export const getUnreadMessages = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    const messages = await messageService.getUnreadMessages(roomId, req.userId);
+
+    return sendSuccess(res, messages, 'Unread messages retrieved successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
+/**
+ * Mark all messages in room as read
+ */
+export const markRoomAsRead = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    await messageService.markRoomAsRead(roomId, req.userId);
+
+    return sendSuccess(res, null, 'Room marked as read successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   sendMessage,
   getMessages,
   markAsRead,
   deleteMessage,
+  getUnreadCount,
+  getUnreadMessages,
+  markRoomAsRead,
 };
 

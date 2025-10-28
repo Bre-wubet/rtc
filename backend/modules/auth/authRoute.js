@@ -8,10 +8,16 @@ import { asyncHandler } from '../../middleware/errorHandler.js';
 
 const router = Router();
 
+// Public routes
 router.post('/register', asyncHandler(authController.register));
 router.post('/login', asyncHandler(authController.login));
+
+// Protected routes
 router.get('/me', authenticate, asyncHandler(authController.getMe));
 router.patch('/profile', authenticate, asyncHandler(authController.updateProfile));
+router.post('/change-password', authenticate, asyncHandler(authController.changePassword));
+router.get('/search', authenticate, asyncHandler(authController.searchUsers));
+router.get('/contacts', authenticate, asyncHandler(authController.getOnlineContacts));
 
 export default router;
 
