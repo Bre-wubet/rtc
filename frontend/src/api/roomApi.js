@@ -4,13 +4,15 @@
  */
 import apiClient from './axios.js';
 
+const unwrap = (res) => res?.data?.data ?? res?.data?.rooms ?? res?.data ?? null;
+
 export const roomApi = {
   /**
    * Create a new room
    */
   createRoom: async (data) => {
     const response = await apiClient.post('/rooms', data);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -18,7 +20,7 @@ export const roomApi = {
    */
   getRoom: async (roomId) => {
     const response = await apiClient.get(`/rooms/${roomId}`);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -26,7 +28,7 @@ export const roomApi = {
    */
   getMyRooms: async () => {
     const response = await apiClient.get('/rooms/my');
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -34,7 +36,7 @@ export const roomApi = {
    */
   joinRoom: async (roomId) => {
     const response = await apiClient.post(`/rooms/${roomId}/join`);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -42,7 +44,7 @@ export const roomApi = {
    */
   leaveRoom: async (roomId) => {
     const response = await apiClient.post(`/rooms/${roomId}/leave`);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -50,7 +52,7 @@ export const roomApi = {
    */
   deleteRoom: async (roomId) => {
     const response = await apiClient.delete(`/rooms/${roomId}`);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -58,7 +60,7 @@ export const roomApi = {
    */
   getParticipants: async (roomId) => {
     const response = await apiClient.get(`/rooms/${roomId}/participants`);
-    return response.data?.data;
+    return unwrap(response);
   },
 
   /**
@@ -66,7 +68,7 @@ export const roomApi = {
    */
   updateParticipantMedia: async (roomId, data) => {
     const response = await apiClient.patch(`/rooms/${roomId}/participant/media`, data);
-    return response.data?.data;
+    return unwrap(response);
   },
 };
 
