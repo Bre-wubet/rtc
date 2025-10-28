@@ -2291,3 +2291,181 @@ Unknown argument `status`. Available options are marked with ?. {"name":"PrismaC
 2025-10-28 14:39:01 [info]: Express app configured
 2025-10-28 14:39:01 [info]: Environment: development
 2025-10-28 14:39:01 [info]: Allowed origins: http://localhost:3000
+2025-10-28 14:39:04 [info]: ✅ Database connected successfully
+2025-10-28 14:39:05 [info]: ✅ Redis connected successfully
+2025-10-28 14:39:05 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 14:39:05 [info]: ✅ Socket.IO server initialized
+2025-10-28 14:39:05 [info]: 🚀 Server running on port 5000
+2025-10-28 14:39:05 [info]: 📡 Socket.IO ready for connections
+2025-10-28 14:39:05 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 14:39:07 [info]: Socket authenticated: diana (cmha55baj0000vzhctiwok51t)
+2025-10-28 14:39:07 [info]: Socket connected: diana (vevL9wNPStp6HdSuAAAB)
+2025-10-28 14:39:07 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> ONLINE
+2025-10-28 14:39:07 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:39:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:40:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:41:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:42:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:43:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:58 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:58 [info]: User logged in: brwubet
+2025-10-28 14:44:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:58 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:58 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:44:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:10 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:19 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:40 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:40 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:40 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:40 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:45:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:21 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:23 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:23 [info]: User logged in: diana
+2025-10-28 14:46:23 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:23 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:23 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:23 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:33 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:33 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:36 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:36 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:41 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:46:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Room created: cmhai4zr30002vzmszuzwwco2
+2025-10-28 14:47:17 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhai4zr30002vzmszuzwwco2","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai4zr30002vzmszuzwwco2/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai4zr30002vzmszuzwwco2/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai4zr30002vzmszuzwwco2/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhai4zr30002vzmszuzwwco2","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:17 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhai4zr30002vzmszuzwwco2
+2025-10-28 14:47:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:36 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:47:37 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:01 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 14:49:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:50 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:50 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:52 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:52 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:52 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:52 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Room created: cmhai8dhl0005vzmst821ml8a
+2025-10-28 14:49:55 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhai8dhl0005vzmst821ml8a","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai8dhl0005vzmst821ml8a/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai8dhl0005vzmst821ml8a/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Socket authenticated: diana (cmha55baj0000vzhctiwok51t)
+2025-10-28 14:49:55 [info]: Socket connected: diana (oRyesjzK7_aE-YA-AAAE)
+2025-10-28 14:49:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhai8dhl0005vzmst821ml8a/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [info]: Socket authenticated: diana (cmha55baj0000vzhctiwok51t)
+2025-10-28 14:49:55 [info]: Socket connected: diana (xH5aq8iEOIr6XLYRAAAF)
+2025-10-28 14:49:55 [info]: User cmha55baj0000vzhctiwok51t left room cmhai8dhl0005vzmst821ml8a
+2025-10-28 14:49:55 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhai8dhl0005vzmst821ml8a","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:49:55 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> ONLINE
+2025-10-28 14:49:55 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:49:55 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> ONLINE
+2025-10-28 14:49:55 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:49:55 [info]: User diana joined room cmhai8dhl0005vzmst821ml8a
+2025-10-28 14:49:55 [info]: User diana joined room cmhai8dhl0005vzmst821ml8a
+2025-10-28 14:50:51 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:50:51 [info]: Socket disconnected: diana (transport close)
+2025-10-28 14:50:51 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 14:50:56 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:50:56 [info]: Socket disconnected: diana (transport close)
+2025-10-28 14:50:56 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:50:56 [info]: Socket disconnected: diana (transport close)
+2025-10-28 14:50:56 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 14:50:56 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 14:58:55 [info]: Express app configured
+2025-10-28 14:58:55 [info]: Environment: development
+2025-10-28 14:58:55 [info]: Allowed origins: http://localhost:3000
+2025-10-28 14:58:57 [info]: ✅ Database connected successfully
+2025-10-28 14:58:57 [info]: ✅ Redis connected successfully
+2025-10-28 14:58:57 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 14:58:57 [info]: ✅ Socket.IO server initialized
+2025-10-28 14:58:57 [info]: 🚀 Server running on port 5000
+2025-10-28 14:58:57 [info]: 📡 Socket.IO ready for connections
+2025-10-28 14:58:57 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 14:59:59 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:00 [info]: User logged in: brwubet
+2025-10-28 15:00:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:18 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:18 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:34 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:34 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:34 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:34 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:00:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:01:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:01:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:01:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:02:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:02:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:02:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:03:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:04:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:05:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:06:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:07:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:08:55 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 15:08:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:09:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:10:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:11:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:12:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:13:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:14:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:21 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:21 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:33 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:33 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:37 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:37 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:37 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:37 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:15:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:18:55 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 15:21:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:21:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:21:58 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:21:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:08 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:08 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:12 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:22:12 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 15:28:55 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 15:38:55 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 15:48:55 [debug]: Rate limit cleanup: 1 active entries

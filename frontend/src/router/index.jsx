@@ -12,6 +12,7 @@ import Register from '../pages/Register.jsx';
 import Dashboard from '../pages/Dashboard.jsx';
 import Room from '../pages/Room.jsx';
 import CreateRoom from '../pages/CreateRoom.jsx';
+import Rooms from '../pages/Rooms.jsx';
 
 const AppRouter = () => {
   return (
@@ -46,6 +47,14 @@ const AppRouter = () => {
           element={
             <PrivateRoute>
               <Dashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/rooms"
+          element={
+            <PrivateRoute>
+              <Rooms />
             </PrivateRoute>
           }
         />

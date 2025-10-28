@@ -33,6 +33,7 @@ const Header = ({ title }) => {
         </div>
 
         <div className="flex items-center gap-3">
+          <Button variant="secondary" onClick={() => navigate('/rooms')}>Rooms</Button>
           <Button variant="secondary" onClick={() => navigate('/create-room')}>Create Room</Button>
           <div className="flex items-center gap-2">
             <Avatar src={user?.avatarUrl} name={user?.username} size="sm" status={user?.status || 'ONLINE'} />

@@ -26,7 +26,7 @@ const Room = () => {
   const { localStream, audioOn, videoOn, toggleAudio, toggleVideo, initializeStream } = useMediaStream();
   const { isReconnecting, connectionQuality, callType } = usePeerStore();
   const { currentCall } = useCallStore();
-  const { messages, sendMessage } = useChat(roomId);
+  const { messages, sendMesdsage } = useChat(roomId);
   const [participants, setParticipants] = useState([]);
   const { emit, on, off } = useSocketStore();
 

@@ -24,6 +24,7 @@ const Sidebar = () => {
       </div>
       <nav className="p-2 space-y-1">
         <NavItem to="/dashboard">Dashboard</NavItem>
+        <NavItem to="/rooms">Rooms</NavItem>
         <NavItem to="/create-room">Create Room</NavItem>
         <NavItem to="/">Home</NavItem>
       </nav>

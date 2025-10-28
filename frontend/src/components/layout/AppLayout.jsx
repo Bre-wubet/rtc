@@ -4,6 +4,7 @@
  */
 import Header from './Header.jsx';
 import Sidebar from './Sidebar.jsx';
+import CallModal from '../call/CallModal.jsx';
 
 const AppLayout = ({ children, hideSidebar = false, fullBleed = false, title }) => {
   return (
@@ -22,6 +23,9 @@ const AppLayout = ({ children, hideSidebar = false, fullBleed = false, title }) 
         <main className={fullBleed ? 'flex-1 min-w-0' : 'flex-1 min-w-0 max-w-7xl mx-auto w-full px-4 py-6'}>
           {children}
         </main>
+
+        {/* Global incoming call modal */}
+        <CallModal />
       </div>
     </div>
   );
