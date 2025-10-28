@@ -11,6 +11,109 @@ import SocketEvents from './events.js';
  * Setup chat handlers
  */
 export const setupChatHandlers = (io, socket) => {
+  // Track typing status
+  const typingUsers = new Map();
+  
+  /**
+   * User typing indicator
+   */
+  socket.on(SocketEvents.USER_TYPING, async (data) => {
+    try {
+      const { roomId } = data;
+      
+      if (!roomId) {
+        return socket.emit(SocketEvents.ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+      
+      // Check if user is in the room
+      const participant = await prisma.roomParticipant.findFirst({
+        where: {
+          roomId,
+          userId: socket.userId,
+        },
+      });
+
+      if (!participant) {
+        return socket.emit(SocketEvents.ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+      
+      // Add user to typing users for this room
+      if (!typingUsers.has(roomId)) {
+        typingUsers.set(roomId, new Set());
+      }
+      
+      typingUsers.get(roomId).add(socket.userId);
+      
+      // Broadcast typing indicator to room
+      const typingUsernames = await getTypingUsernames(roomId, typingUsers.get(roomId));
+      io.to(roomId).emit(SocketEvents.TYPING_INDICATOR, {
+        roomId,
+        users: typingUsernames,
+      });
+      
+      logger.debug(`User ${socket.user.username} is typing in room ${roomId}`);
+    } catch (error) {
+      logger.error('Error handling typing indicator:', error);
+    }
+  });
+  
+  /**
+   * User stopped typing
+   */
+  socket.on(SocketEvents.USER_STOPPED_TYPING, async (data) => {
+    try {
+      const { roomId } = data;
+      
+      if (!roomId) {
+        return;
+      }
+      
+      // Remove user from typing users for this room
+      if (typingUsers.has(roomId)) {
+        typingUsers.get(roomId).delete(socket.userId);
+        
+        // Broadcast updated typing indicator to room
+        const typingUsernames = await getTypingUsernames(roomId, typingUsers.get(roomId));
+        io.to(roomId).emit(SocketEvents.TYPING_INDICATOR, {
+          roomId,
+          users: typingUsernames,
+        });
+      }
+    } catch (error) {
+      logger.error('Error handling stopped typing:', error);
+    }
+  });
+  
+  // Helper function to get usernames of typing users
+  const getTypingUsernames = async (roomId, userIds) => {
+    if (!userIds || userIds.size === 0) {
+      return [];
+    }
+    
+    try {
+      const users = await prisma.user.findMany({
+        where: {
+          id: {
+            in: Array.from(userIds),
+          },
+        },
+        select: {
+          id: true,
+          username: true,
+        },
+      });
+      
+      return users.map(user => user.username);
+    } catch (error) {
+      logger.error('Error getting typing usernames:', error);
+      return [];
+    }
+  };
+  
   /**
    * Send message to room
    */
@@ -81,11 +184,118 @@ export const setupChatHandlers = (io, socket) => {
   });
 
   /**
+   * Get message history for a room
+   */
+  socket.on(SocketEvents.GET_MESSAGE_HISTORY, async (data) => {
+    try {
+      const { roomId, limit = 50, before, after } = data;
+
+      if (!roomId) {
+        return socket.emit(SocketEvents.MESSAGE_ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+
+      // Check if user is in the room
+      const participant = await prisma.roomParticipant.findFirst({
+        where: {
+          roomId,
+          userId: socket.userId,
+        },
+      });
+
+      if (!participant) {
+        return socket.emit(SocketEvents.MESSAGE_ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+
+      // Build query conditions
+      const whereConditions = {
+        roomId,
+      };
+
+      // Add pagination conditions
+      if (before) {
+        whereConditions.createdAt = {
+          lt: new Date(before),
+        };
+      } else if (after) {
+        whereConditions.createdAt = {
+          gt: new Date(after),
+        };
+      }
+
+      // Get messages with read status
+      const messages = await prisma.message.findMany({
+        where: whereConditions,
+        orderBy: {
+          createdAt: before ? 'desc' : 'asc',
+        },
+        take: Math.min(limit, 100), // Cap at 100 messages
+        include: {
+          sender: {
+            select: {
+              id: true,
+              username: true,
+              avatar: true,
+            },
+          },
+          reads: {
+            include: {
+              user: {
+                select: {
+                  id: true,
+                  username: true,
+                },
+              },
+            },
+          },
+        },
+      });
+
+      // Format messages for response
+      const formattedMessages = messages.map(message => ({
+        id: message.id,
+        content: message.content,
+        contentType: message.type,
+        sender: {
+          id: message.sender.id,
+          username: message.sender.username,
+          avatar: message.sender.avatar,
+        },
+        createdAt: message.createdAt,
+        updatedAt: message.updatedAt,
+        reads: message.reads.map(read => ({
+          userId: read.user.id,
+          username: read.user.username,
+          readAt: read.readAt,
+        })),
+      }));
+
+      // Send message history to the requester
+      socket.emit(SocketEvents.MESSAGE_HISTORY, {
+        roomId,
+        messages: formattedMessages,
+        hasMore: formattedMessages.length === Math.min(limit, 100),
+      });
+
+      logger.debug(`Sent ${formattedMessages.length} messages to ${socket.user.username} for room ${roomId}`);
+    } catch (error) {
+      logger.error('Error getting message history:', error);
+      socket.emit(SocketEvents.MESSAGE_ERROR, {
+        message: 'Failed to get message history',
+        error: error.message,
+      });
+    }
+  });
+
+  /**
    * Mark message as read
    */
   socket.on(SocketEvents.MESSAGE_READ, async (data) => {
     try {
-      const { messageId } = data;
+      const { messageId, roomId } = data;
 
       if (!messageId) {
         return socket.emit(SocketEvents.MESSAGE_ERROR, {
@@ -93,13 +303,64 @@ export const setupChatHandlers = (io, socket) => {
         });
       }
 
-      // Update message read status
-      await prisma.message.update({
+      // Check if message exists and user is in the room
+      const message = await prisma.message.findUnique({
         where: { id: messageId },
-        data: { readAt: new Date() },
+        include: {
+          room: {
+            include: {
+              participants: {
+                where: {
+                  userId: socket.userId,
+                }
+              }
+            }
+          }
+        }
       });
 
-      logger.debug(`Message ${messageId} marked as read`);
+      if (!message) {
+        return socket.emit(SocketEvents.MESSAGE_ERROR, {
+          message: 'Message not found',
+        });
+      }
+
+      if (message.room.participants.length === 0) {
+        return socket.emit(SocketEvents.MESSAGE_ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+
+      // Create or update message read record
+      await prisma.messageRead.upsert({
+        where: {
+          messageId_userId: {
+            messageId: messageId,
+            userId: socket.userId,
+          },
+        },
+        update: {
+          readAt: new Date(),
+        },
+        create: {
+          messageId: messageId,
+          userId: socket.userId,
+          readAt: new Date(),
+        },
+      });
+
+      // Get the room ID from the message
+      const msgRoomId = message.roomId;
+
+      // Notify other participants in the room that the message was read
+      socket.to(msgRoomId).emit(SocketEvents.MESSAGE_READ, {
+        messageId,
+        userId: socket.userId,
+        username: socket.user.username,
+        readAt: new Date(),
+      });
+
+      logger.debug(`Message ${messageId} marked as read by ${socket.user.username}`);
     } catch (error) {
       logger.error('Error marking message as read:', error);
       socket.emit(SocketEvents.MESSAGE_ERROR, {

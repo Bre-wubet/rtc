@@ -52,7 +52,7 @@ const VideoTile = ({ participant, onClick, className }) => {
             src={avatarUrl}
             name={name}
             size="sm"
-            online={participant.online}
+            status={participant.status || 'ONLINE'}
           />
           <div className="flex-1 min-w-0">
             <p className="text-white text-sm font-medium truncate">{name}</p>

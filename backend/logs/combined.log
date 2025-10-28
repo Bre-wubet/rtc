@@ -1232,3 +1232,862 @@
 2025-10-28 11:12:08 [info]: Socket disconnected: diana (transport close)
 2025-10-28 11:12:08 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
 2025-10-28 11:12:08 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 13:20:16 [info]: Express app configured
+2025-10-28 13:20:16 [info]: Environment: development
+2025-10-28 13:20:16 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:20:17 [info]: ✅ Database connected successfully
+2025-10-28 13:20:17 [info]: ✅ Redis connected successfully
+2025-10-28 13:20:17 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:20:17 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:20:17 [info]: 🚀 Server running on port 5000
+2025-10-28 13:20:17 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:20:17 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:21:10 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:10 [info]: User logged in: brwubet
+2025-10-28 13:21:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:10 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:10 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmha899ev0041vzhcva12nn8d/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmha899ev0041vzhcva12nn8d/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmha899ev0041vzhcva12nn8d","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmha899ev0041vzhcva12nn8d/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmha899ev0041vzhcva12nn8d/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmha899ev0041vzhcva12nn8d","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:21:22 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmha899ev0041vzhcva12nn8d
+2025-10-28 13:21:22 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:21:22 [info]: Socket connected: brwubet (QEs5sc016EAJVDvgAAAD)
+2025-10-28 13:21:22 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 13:21:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:21:22 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:21:22 [info]: Socket connected: brwubet (ph2CdvXo8wrkxfG2AAAB)
+2025-10-28 13:21:22 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 13:21:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:21:22 [info]: User brwubet joined room cmha899ev0041vzhcva12nn8d
+2025-10-28 13:22:03 [debug]: Message sent by brwubet in room cmha899ev0041vzhcva12nn8d
+2025-10-28 13:23:06 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:06 [info]: User logged in: diana
+2025-10-28 13:23:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaabvnk0000vz5c2o7zruk1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaabvnk0000vz5c2o7zruk1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhaabvnk0000vz5c2o7zruk1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaabvnk0000vz5c2o7zruk1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaabvnk0000vz5c2o7zruk1/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhaabvnk0000vz5c2o7zruk1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:23:19 [info]: Socket authenticated: diana (cmha55baj0000vzhctiwok51t)
+2025-10-28 13:23:19 [info]: Socket connected: diana (RyXBvlT3hfd1W3kLAAAG)
+2025-10-28 13:23:19 [info]: Socket authenticated: diana (cmha55baj0000vzhctiwok51t)
+2025-10-28 13:23:19 [info]: Socket connected: diana (qkuyJWMxsSr2wTXGAAAH)
+2025-10-28 13:23:19 [info]: User cmha55baj0000vzhctiwok51t left room cmhaabvnk0000vz5c2o7zruk1
+2025-10-28 13:23:19 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> ONLINE
+2025-10-28 13:23:19 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:23:19 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> ONLINE
+2025-10-28 13:23:19 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:23:19 [info]: User diana joined room cmhaabvnk0000vz5c2o7zruk1
+2025-10-28 13:23:19 [info]: User diana joined room cmhaabvnk0000vz5c2o7zruk1
+2025-10-28 13:26:00 [info]: Socket disconnected: brwubet (client namespace disconnect)
+2025-10-28 13:26:00 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 13:26:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmha899ev0041vzhcva12nn8d/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:00 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmha899ev0041vzhcva12nn8d
+2025-10-28 13:26:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: Socket disconnected: diana (client namespace disconnect)
+2025-10-28 13:26:16 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 13:26:16 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaabvnk0000vz5c2o7zruk1/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:16 [info]: User cmha55baj0000vzhctiwok51t left room cmhaabvnk0000vz5c2o7zruk1
+2025-10-28 13:26:21 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:41 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:26:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:21 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:41 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:27:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:28:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:28:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:28:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:28:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:28:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:29:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:29:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:29:52 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:29:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:29:57 [info]: Socket disconnected: diana (transport close)
+2025-10-28 13:29:57 [debug]: Presence updated: cmha55baj0000vzhctiwok51t -> OFFLINE
+2025-10-28 13:30:16 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 13:30:52 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:30:53 [info]: User logged in: brwubet
+2025-10-28 13:30:53 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:30:53 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:30:53 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:30:53 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:30:53 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Room created: cmhaffeis000gvz8w7j8llr8i
+2025-10-28 13:31:24 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhaffeis000gvz8w7j8llr8i","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaffeis000gvz8w7j8llr8i/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaffeis000gvz8w7j8llr8i/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:31:24 [info]: Socket connected: brwubet (l-KCZwQCEqliJBcHAAAK)
+2025-10-28 13:31:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhaffeis000gvz8w7j8llr8i/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:31:24 [info]: Socket connected: brwubet (FzIdXPTVmqPegWIkAAAL)
+2025-10-28 13:31:24 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhaffeis000gvz8w7j8llr8i
+2025-10-28 13:31:24 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhaffeis000gvz8w7j8llr8i","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Trae/1.100.3 Chrome/132.0.6834.210 Electron/34.5.1 Safari/537.36"}
+2025-10-28 13:31:24 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 13:31:24 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:31:24 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 13:31:24 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:31:24 [info]: User brwubet joined room cmhaffeis000gvz8w7j8llr8i
+2025-10-28 13:31:24 [info]: User brwubet joined room cmhaffeis000gvz8w7j8llr8i
+2025-10-28 13:31:54 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:32:02 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 13:32:02 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 13:32:02 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 13:32:02 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 13:32:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:33:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:34:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:56 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:56 [info]: User logged in: brwubet
+2025-10-28 13:35:56 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:56 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:35:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:36:03 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:36:03 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 13:36:03 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 13:40:16 [debug]: Rate limit cleanup: 1 active entries
+2025-10-28 13:41:06 [info]: Express app configured
+2025-10-28 13:41:06 [info]: Environment: development
+2025-10-28 13:41:06 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:41:07 [info]: ✅ Database connected successfully
+2025-10-28 13:41:07 [info]: ✅ Redis connected successfully
+2025-10-28 13:41:07 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:41:07 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:41:07 [info]: 🚀 Server running on port 5000
+2025-10-28 13:41:07 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:41:07 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:42:43 [info]: Express app configured
+2025-10-28 13:42:43 [info]: Environment: development
+2025-10-28 13:42:43 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:42:44 [info]: ✅ Database connected successfully
+2025-10-28 13:42:44 [info]: ✅ Redis connected successfully
+2025-10-28 13:42:44 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:42:44 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:42:44 [info]: 🚀 Server running on port 5000
+2025-10-28 13:42:44 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:42:44 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:42:44 [info]: Express app configured
+2025-10-28 13:42:44 [info]: Environment: development
+2025-10-28 13:42:44 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:42:45 [info]: ✅ Database connected successfully
+2025-10-28 13:42:45 [info]: ✅ Redis connected successfully
+2025-10-28 13:42:45 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:42:45 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:42:45 [info]: 🚀 Server running on port 5000
+2025-10-28 13:42:45 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:42:45 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:42:57 [info]: Express app configured
+2025-10-28 13:42:57 [info]: Environment: development
+2025-10-28 13:42:57 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:42:58 [info]: ✅ Database connected successfully
+2025-10-28 13:42:58 [info]: ✅ Redis connected successfully
+2025-10-28 13:42:58 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:42:58 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:42:58 [info]: 🚀 Server running on port 5000
+2025-10-28 13:42:58 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:42:58 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:43:16 [info]: Express app configured
+2025-10-28 13:43:16 [info]: Environment: development
+2025-10-28 13:43:16 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:43:17 [info]: ✅ Database connected successfully
+2025-10-28 13:43:17 [info]: ✅ Redis connected successfully
+2025-10-28 13:43:17 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:43:17 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:43:17 [info]: 🚀 Server running on port 5000
+2025-10-28 13:43:17 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:43:17 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:43:31 [info]: Express app configured
+2025-10-28 13:43:31 [info]: Environment: development
+2025-10-28 13:43:31 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:43:33 [info]: ✅ Database connected successfully
+2025-10-28 13:43:33 [info]: ✅ Redis connected successfully
+2025-10-28 13:43:33 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:43:33 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:43:33 [info]: 🚀 Server running on port 5000
+2025-10-28 13:43:33 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:43:33 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:43:44 [info]: Express app configured
+2025-10-28 13:43:44 [info]: Environment: development
+2025-10-28 13:43:44 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:43:45 [info]: ✅ Database connected successfully
+2025-10-28 13:43:45 [info]: ✅ Redis connected successfully
+2025-10-28 13:43:45 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:43:45 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:43:45 [info]: 🚀 Server running on port 5000
+2025-10-28 13:43:45 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:43:45 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:44:28 [info]: Express app configured
+2025-10-28 13:44:28 [info]: Environment: development
+2025-10-28 13:44:28 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:44:29 [info]: ✅ Database connected successfully
+2025-10-28 13:44:29 [info]: ✅ Redis connected successfully
+2025-10-28 13:44:29 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:44:29 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:44:29 [info]: 🚀 Server running on port 5000
+2025-10-28 13:44:29 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:44:29 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:44:36 [info]: Express app configured
+2025-10-28 13:44:36 [info]: Environment: development
+2025-10-28 13:44:36 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:44:37 [info]: ✅ Database connected successfully
+2025-10-28 13:44:37 [info]: ✅ Redis connected successfully
+2025-10-28 13:44:37 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:44:37 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:44:37 [info]: 🚀 Server running on port 5000
+2025-10-28 13:44:37 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:44:37 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:44:45 [info]: Express app configured
+2025-10-28 13:44:45 [info]: Environment: development
+2025-10-28 13:44:45 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:44:45 [info]: ✅ Database connected successfully
+2025-10-28 13:44:45 [info]: ✅ Redis connected successfully
+2025-10-28 13:44:45 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:44:45 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:44:45 [info]: 🚀 Server running on port 5000
+2025-10-28 13:44:45 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:44:45 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:44:54 [info]: Express app configured
+2025-10-28 13:44:54 [info]: Environment: development
+2025-10-28 13:44:54 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:44:55 [info]: ✅ Database connected successfully
+2025-10-28 13:44:55 [info]: ✅ Redis connected successfully
+2025-10-28 13:44:55 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:44:55 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:44:55 [info]: 🚀 Server running on port 5000
+2025-10-28 13:44:55 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:44:55 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:45:20 [info]: Express app configured
+2025-10-28 13:45:20 [info]: Environment: development
+2025-10-28 13:45:20 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:45:21 [info]: ✅ Database connected successfully
+2025-10-28 13:45:21 [info]: ✅ Redis connected successfully
+2025-10-28 13:45:21 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:45:21 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:45:21 [info]: 🚀 Server running on port 5000
+2025-10-28 13:45:21 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:45:21 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:45:34 [info]: Express app configured
+2025-10-28 13:45:34 [info]: Environment: development
+2025-10-28 13:45:34 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:45:35 [info]: ✅ Database connected successfully
+2025-10-28 13:45:35 [info]: ✅ Redis connected successfully
+2025-10-28 13:45:35 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:45:35 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:45:35 [info]: 🚀 Server running on port 5000
+2025-10-28 13:45:35 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:45:35 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:45:42 [info]: Express app configured
+2025-10-28 13:45:42 [info]: Environment: development
+2025-10-28 13:45:42 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:45:43 [info]: ✅ Database connected successfully
+2025-10-28 13:45:43 [info]: ✅ Redis connected successfully
+2025-10-28 13:45:43 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:45:43 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:45:43 [info]: 🚀 Server running on port 5000
+2025-10-28 13:45:43 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:45:43 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:45:49 [info]: Express app configured
+2025-10-28 13:45:49 [info]: Environment: development
+2025-10-28 13:45:49 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:45:50 [info]: ✅ Database connected successfully
+2025-10-28 13:45:50 [info]: ✅ Redis connected successfully
+2025-10-28 13:45:50 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:45:50 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:45:50 [info]: 🚀 Server running on port 5000
+2025-10-28 13:45:50 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:45:50 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:46:02 [info]: Express app configured
+2025-10-28 13:46:02 [info]: Environment: development
+2025-10-28 13:46:02 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:46:03 [info]: ✅ Database connected successfully
+2025-10-28 13:46:03 [info]: ✅ Redis connected successfully
+2025-10-28 13:46:03 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:46:03 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:46:03 [info]: 🚀 Server running on port 5000
+2025-10-28 13:46:03 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:46:03 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:46:10 [info]: Express app configured
+2025-10-28 13:46:10 [info]: Environment: development
+2025-10-28 13:46:10 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:46:11 [info]: ✅ Database connected successfully
+2025-10-28 13:46:11 [info]: ✅ Redis connected successfully
+2025-10-28 13:46:11 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:46:11 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:46:11 [info]: 🚀 Server running on port 5000
+2025-10-28 13:46:11 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:46:11 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:46:54 [info]: Express app configured
+2025-10-28 13:46:54 [info]: Environment: development
+2025-10-28 13:46:54 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:46:55 [info]: ✅ Database connected successfully
+2025-10-28 13:46:55 [info]: ✅ Redis connected successfully
+2025-10-28 13:46:55 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:46:55 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:46:55 [info]: 🚀 Server running on port 5000
+2025-10-28 13:46:55 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:46:55 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:47:21 [info]: Express app configured
+2025-10-28 13:47:21 [info]: Environment: development
+2025-10-28 13:47:21 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:47:22 [info]: ✅ Database connected successfully
+2025-10-28 13:47:22 [info]: ✅ Redis connected successfully
+2025-10-28 13:47:22 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:47:22 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:47:22 [info]: 🚀 Server running on port 5000
+2025-10-28 13:47:22 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:47:22 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:47:58 [info]: Express app configured
+2025-10-28 13:47:58 [info]: Environment: development
+2025-10-28 13:47:58 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:47:59 [info]: ✅ Database connected successfully
+2025-10-28 13:47:59 [info]: ✅ Redis connected successfully
+2025-10-28 13:47:59 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:47:59 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:47:59 [info]: 🚀 Server running on port 5000
+2025-10-28 13:47:59 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:47:59 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:48:10 [info]: Express app configured
+2025-10-28 13:48:10 [info]: Environment: development
+2025-10-28 13:48:10 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:48:11 [info]: ✅ Database connected successfully
+2025-10-28 13:48:11 [info]: ✅ Redis connected successfully
+2025-10-28 13:48:11 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:48:11 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:48:11 [info]: 🚀 Server running on port 5000
+2025-10-28 13:48:11 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:48:11 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:48:18 [info]: Express app configured
+2025-10-28 13:48:18 [info]: Environment: development
+2025-10-28 13:48:18 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:48:19 [info]: ✅ Database connected successfully
+2025-10-28 13:48:19 [info]: ✅ Redis connected successfully
+2025-10-28 13:48:19 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:48:19 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:48:19 [info]: 🚀 Server running on port 5000
+2025-10-28 13:48:19 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:48:19 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:48:30 [info]: Express app configured
+2025-10-28 13:48:30 [info]: Environment: development
+2025-10-28 13:48:30 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:48:31 [info]: ✅ Database connected successfully
+2025-10-28 13:48:31 [info]: ✅ Redis connected successfully
+2025-10-28 13:48:31 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:48:31 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:48:31 [info]: 🚀 Server running on port 5000
+2025-10-28 13:48:31 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:48:31 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:48:55 [info]: Express app configured
+2025-10-28 13:48:55 [info]: Environment: development
+2025-10-28 13:48:55 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:48:55 [info]: ✅ Database connected successfully
+2025-10-28 13:48:55 [info]: ✅ Redis connected successfully
+2025-10-28 13:48:55 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:48:55 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:48:55 [info]: 🚀 Server running on port 5000
+2025-10-28 13:48:55 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:48:55 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:49:07 [info]: Express app configured
+2025-10-28 13:49:07 [info]: Environment: development
+2025-10-28 13:49:07 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:49:08 [info]: ✅ Database connected successfully
+2025-10-28 13:49:08 [info]: ✅ Redis connected successfully
+2025-10-28 13:49:08 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:49:08 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:49:08 [info]: 🚀 Server running on port 5000
+2025-10-28 13:49:08 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:49:08 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:49:24 [info]: Express app configured
+2025-10-28 13:49:24 [info]: Environment: development
+2025-10-28 13:49:24 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:49:24 [info]: ✅ Database connected successfully
+2025-10-28 13:49:24 [info]: ✅ Redis connected successfully
+2025-10-28 13:49:24 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:49:24 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:49:24 [info]: 🚀 Server running on port 5000
+2025-10-28 13:49:24 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:49:24 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:49:31 [info]: Express app configured
+2025-10-28 13:49:31 [info]: Environment: development
+2025-10-28 13:49:31 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:49:32 [info]: ✅ Database connected successfully
+2025-10-28 13:49:32 [info]: ✅ Redis connected successfully
+2025-10-28 13:49:32 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:49:32 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:49:32 [info]: 🚀 Server running on port 5000
+2025-10-28 13:49:32 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:49:32 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:49:49 [info]: Express app configured
+2025-10-28 13:49:49 [info]: Environment: development
+2025-10-28 13:49:49 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:49:50 [info]: ✅ Database connected successfully
+2025-10-28 13:49:51 [info]: ✅ Redis connected successfully
+2025-10-28 13:49:51 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:49:51 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:49:51 [info]: 🚀 Server running on port 5000
+2025-10-28 13:49:51 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:49:51 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:49:56 [info]: Express app configured
+2025-10-28 13:49:56 [info]: Environment: development
+2025-10-28 13:49:56 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:49:57 [info]: ✅ Database connected successfully
+2025-10-28 13:49:57 [info]: ✅ Redis connected successfully
+2025-10-28 13:49:57 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:49:57 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:49:57 [info]: 🚀 Server running on port 5000
+2025-10-28 13:49:57 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:49:57 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:50:15 [info]: Express app configured
+2025-10-28 13:50:15 [info]: Environment: development
+2025-10-28 13:50:15 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:50:16 [info]: ✅ Database connected successfully
+2025-10-28 13:50:16 [info]: ✅ Redis connected successfully
+2025-10-28 13:50:17 [info]: Express app configured
+2025-10-28 13:50:17 [info]: Environment: development
+2025-10-28 13:50:17 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:50:18 [info]: ✅ Database connected successfully
+2025-10-28 13:50:18 [info]: ✅ Redis connected successfully
+2025-10-28 13:50:18 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:50:18 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:50:18 [info]: 🚀 Server running on port 5000
+2025-10-28 13:50:18 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:50:18 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:51:00 [info]: Express app configured
+2025-10-28 13:51:00 [info]: Environment: development
+2025-10-28 13:51:00 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:51:01 [info]: ✅ Database connected successfully
+2025-10-28 13:51:01 [info]: ✅ Redis connected successfully
+2025-10-28 13:51:01 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:51:01 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:51:01 [info]: 🚀 Server running on port 5000
+2025-10-28 13:51:01 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:51:01 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:51:18 [info]: Express app configured
+2025-10-28 13:51:18 [info]: Environment: development
+2025-10-28 13:51:18 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:51:19 [info]: ✅ Database connected successfully
+2025-10-28 13:51:19 [info]: ✅ Redis connected successfully
+2025-10-28 13:51:19 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:51:19 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:51:19 [info]: 🚀 Server running on port 5000
+2025-10-28 13:51:19 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:51:19 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 13:55:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:43 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:43 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:47 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:47 [info]: User logged in: brwubet
+2025-10-28 13:55:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Room created: cmhagb0mn0000vztg7gx1l86p
+2025-10-28 13:55:59 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagb0mn0000vztg7gx1l86p","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagb0mn0000vztg7gx1l86p/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagb0mn0000vztg7gx1l86p/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagb0mn0000vztg7gx1l86p/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagb0mn0000vztg7gx1l86p
+2025-10-28 13:55:59 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagb0mn0000vztg7gx1l86p","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:55:59 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:55:59 [info]: Socket connected: brwubet (uflptJkZAoDpzwLLAAAB)
+2025-10-28 13:55:59 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:55:59 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 13:55:59 [info]: Socket connected: brwubet (fx7IONm1WKl63rfzAAAD)
+2025-10-28 13:55:59 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 13:56:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:56:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:56:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:57:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:57:36 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:57:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:58:22 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 13:58:22 [info]: Socket disconnected: brwubet (client namespace disconnect)
+2025-10-28 13:58:22 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:22 [error]: Error handling disconnect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagb0mn0000vztg7gx1l86p/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:58:22 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagb0mn0000vztg7gx1l86p
+2025-10-28 13:58:26 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 13:58:26 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 13:58:26 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:26 [error]: Error handling disconnect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:26 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 13:58:57 [info]: Express app configured
+2025-10-28 13:58:57 [info]: Environment: development
+2025-10-28 13:58:57 [info]: Allowed origins: http://localhost:3000
+2025-10-28 13:58:58 [info]: ✅ Database connected successfully
+2025-10-28 13:58:58 [info]: ✅ Redis connected successfully
+2025-10-28 13:58:58 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 13:58:58 [info]: ✅ Socket.IO server initialized
+2025-10-28 13:58:58 [info]: 🚀 Server running on port 5000
+2025-10-28 13:58:58 [info]: 📡 Socket.IO ready for connections
+2025-10-28 13:58:58 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 14:09:21 [info]: Express app configured
+2025-10-28 14:09:21 [info]: Environment: development
+2025-10-28 14:09:21 [info]: Allowed origins: http://localhost:3000
+2025-10-28 14:09:22 [info]: ✅ Database connected successfully
+2025-10-28 14:09:22 [info]: ✅ Redis connected successfully
+2025-10-28 14:09:22 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-28 14:09:22 [info]: ✅ Socket.IO server initialized
+2025-10-28 14:09:22 [info]: 🚀 Server running on port 5000
+2025-10-28 14:09:22 [info]: 📡 Socket.IO ready for connections
+2025-10-28 14:09:22 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-28 14:10:30 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:31 [info]: User logged in: brwubet
+2025-10-28 14:10:31 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:31 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Room created: cmhagtu9b0000vzzo0qgwmfak
+2025-10-28 14:10:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagtu9b0000vzzo0qgwmfak","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagtu9b0000vzzo0qgwmfak/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagtu9b0000vzzo0qgwmfak/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagtu9b0000vzzo0qgwmfak/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:10:37 [info]: Socket connected: brwubet (iN2fF2y87PWwXnLNAAAB)
+2025-10-28 14:10:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagtu9b0000vzzo0qgwmfak","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:10:37 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:10:37 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:10:37 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:10:37 [info]: Socket connected: brwubet (HWaSVwWV6xvr3NdeAAAD)
+2025-10-28 14:10:37 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:10:37 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:10:37 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagtu9b0000vzzo0qgwmfak
+2025-10-28 14:10:37 [info]: User brwubet joined room cmhagtu9b0000vzzo0qgwmfak
+2025-10-28 14:12:59 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:12:59 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 14:12:59 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:12:59 [info]: Socket disconnected: brwubet (transport close)
+2025-10-28 14:12:59 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 14:12:59 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 14:13:01 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:01 [info]: User logged in: brwubet
+2025-10-28 14:13:01 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:01 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:01 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Room created: cmhagx9fw000bvzzo53p1e942
+2025-10-28 14:13:17 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagx9fw000bvzzo53p1e942","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagx9fw000bvzzo53p1e942/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagx9fw000bvzzo53p1e942/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagx9fw000bvzzo53p1e942/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagx9fw000bvzzo53p1e942
+2025-10-28 14:13:17 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagx9fw000bvzzo53p1e942","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:17 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:13:17 [info]: Socket connected: brwubet (Il4FPbWFVq6oZtWZAAAG)
+2025-10-28 14:13:17 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:13:17 [info]: Socket connected: brwubet (AkirpTGZKGcTLSmAAAAH)
+2025-10-28 14:13:17 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:13:17 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:13:17 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:13:17 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:13:17 [info]: User brwubet joined room cmhagx9fw000bvzzo53p1e942
+2025-10-28 14:13:17 [info]: User brwubet joined room cmhagx9fw000bvzzo53p1e942
+2025-10-28 14:13:24 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 14:13:24 [info]: Socket disconnected: brwubet (client namespace disconnect)
+2025-10-28 14:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagx9fw000bvzzo53p1e942/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:25 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 14:13:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:25 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagx9fw000bvzzo53p1e942
+2025-10-28 14:13:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Room created: cmhagxgrp000kvzzo1r6lb2t3
+2025-10-28 14:13:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagxgrp000kvzzo1r6lb2t3","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagxgrp000kvzzo1r6lb2t3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagxgrp000kvzzo1r6lb2t3/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagxgrp000kvzzo1r6lb2t3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagxgrp000kvzzo1r6lb2t3
+2025-10-28 14:13:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhagxgrp000kvzzo1r6lb2t3","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:26 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:13:26 [info]: Socket connected: brwubet (YqNGf6R9SAhKGKf2AAAJ)
+2025-10-28 14:13:26 [info]: Socket authenticated: brwubet (cmha6wplj0001vzhc2scuqnzh)
+2025-10-28 14:13:26 [info]: Socket connected: brwubet (3eaKK-WX2WmvNPdjAAAL)
+2025-10-28 14:13:26 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:13:26 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:13:26 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> ONLINE
+2025-10-28 14:13:26 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-28 14:13:30 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 14:13:30 [info]: Socket disconnected: brwubet (client namespace disconnect)
+2025-10-28 14:13:30 [debug]: Presence updated: cmha6wplj0001vzhc2scuqnzh -> OFFLINE
+2025-10-28 14:13:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhagxgrp000kvzzo1r6lb2t3/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:30 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:30 [info]: User cmha6wplj0001vzhc2scuqnzh left room cmhagxgrp000kvzzo1r6lb2t3
+2025-10-28 14:13:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:30 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:13:50 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:14:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:14:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:14:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:15:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:15:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:15:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:16:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:16:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:16:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:17:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:17:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:17:51 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-28 14:18:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}

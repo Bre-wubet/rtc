@@ -197,6 +197,7 @@ const Dashboard = () => {
               src={user?.avatarUrl}
               name={user?.username}
               size="sm"
+              status={user?.status || 'ONLINE'}
             />
             <span className="text-gray-700">{user?.username}</span>
             <Button variant="secondary" onClick={handleRefresh}>
@@ -294,10 +295,10 @@ const Dashboard = () => {
                 {filteredContacts.map((c) => (
                 <div key={c.id} className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex items-center space-x-3">
-                    <Avatar src={c.avatarUrl} name={c.username} size="sm" />
+                    <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
                     <div>
                       <p className="font-medium">{c.username}</p>
-                      <p className="text-xs text-gray-500">{c.status}</p>
+                      <p className="text-xs text-gray-500">{c.status?.replace('_', ' ').toLowerCase()}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">

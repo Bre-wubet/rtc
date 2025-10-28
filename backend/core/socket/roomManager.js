@@ -11,15 +11,506 @@ import SocketEvents from './events.js';
  */
 export const setupRoomHandlers = (io, socket) => {
   /**
+   * Remove a participant from a room
+   */
+  socket.on(SocketEvents.REMOVE_PARTICIPANT, async (data) => {
+    try {
+      const { roomId, userId } = data;
+      
+      if (!roomId || !userId) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room ID and user ID are required',
+        });
+      }
+      
+      // Check if room exists
+      const room = await prisma.room.findUnique({
+        where: { id: roomId },
+        include: {
+          participants: true,
+        },
+      });
+      
+      if (!room) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room not found',
+        });
+      }
+      
+      // Check if the requester is a host or the user themselves
+      const requesterParticipant = room.participants.find(
+        p => p.userId === socket.userId
+      );
+      
+      if (!requesterParticipant) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+      
+      const isHost = requesterParticipant.role === 'HOST';
+      const isSelf = socket.userId === userId;
+      
+      if (!isHost && !isSelf) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'You must be a host or removing yourself to remove a participant',
+        });
+      }
+      
+      // Check if the user to remove is a participant
+      const participantToRemove = room.participants.find(
+        p => p.userId === userId
+      );
+      
+      if (!participantToRemove) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'User is not a participant in this room',
+        });
+      }
+      
+      // Update the participant record with leftAt timestamp
+      await prisma.roomParticipant.update({
+        where: {
+          id: participantToRemove.id,
+        },
+        data: {
+          leftAt: new Date(),
+        },
+      });
+      
+      // Get user details for the notification
+      const removedUser = await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          id: true,
+          username: true,
+        },
+      });
+      
+      // Notify all participants in the room
+      io.to(roomId).emit(SocketEvents.PARTICIPANT_REMOVED, {
+        roomId,
+        removedBy: socket.user.username,
+        removedUser: {
+          id: removedUser.id,
+          username: removedUser.username,
+        },
+      });
+      
+      // Remove the user from the Socket.IO room
+      const socketsInRoom = await io.in(roomId).fetchSockets();
+      const participantSocket = socketsInRoom.find(s => s.userId === userId);
+      
+      if (participantSocket) {
+        participantSocket.leave(roomId);
+        
+        // Notify the removed participant
+        participantSocket.emit(SocketEvents.ROOM_LEFT, {
+          roomId,
+          removedBy: isSelf ? 'self' : socket.user.username,
+        });
+      }
+      
+      logger.info(`Removed participant ${removedUser.username} from room ${roomId}`);
+      
+      // Return success to the requester
+      socket.emit(SocketEvents.PARTICIPANT_REMOVED_SUCCESS, {
+        roomId,
+        userId,
+      });
+    } catch (error) {
+      logger.error('Error removing participant:', error);
+      socket.emit(SocketEvents.ROOM_ERROR, {
+        message: 'Failed to remove participant',
+        error: error.message,
+      });
+    }
+  });
+  
+  /**
+   * Update room details
+   */
+  socket.on(SocketEvents.UPDATE_ROOM, async (data) => {
+    try {
+      const { roomId, name, description, avatar } = data;
+      
+      if (!roomId) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+      
+      // Check if at least one field to update is provided
+      if (!name && !description && !avatar) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'At least one field to update is required',
+        });
+      }
+      
+      // Check if room exists
+      const room = await prisma.room.findUnique({
+        where: { id: roomId },
+        include: {
+          participants: true,
+        },
+      });
+      
+      if (!room) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room not found',
+        });
+      }
+      
+      // Check if the requester is a host
+      const requesterParticipant = room.participants.find(
+        p => p.userId === socket.userId
+      );
+      
+      if (!requesterParticipant) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+      
+      const isHost = requesterParticipant.role === 'HOST';
+      
+      if (!isHost) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Only hosts can update room details',
+        });
+      }
+      
+      // Prepare update data
+      const updateData = {};
+      if (name) updateData.name = name;
+      if (description) updateData.description = description;
+      if (avatar) updateData.avatar = avatar;
+      
+      // Update the room
+      const updatedRoom = await prisma.room.update({
+        where: { id: roomId },
+        data: updateData,
+        include: {
+          participants: {
+            include: {
+              user: {
+                select: {
+                  id: true,
+                  username: true,
+                },
+              },
+            },
+          },
+        },
+      });
+      
+      // Format the room data for response
+      const formattedRoom = {
+        id: updatedRoom.id,
+        name: updatedRoom.name,
+        description: updatedRoom.description,
+        avatar: updatedRoom.avatar,
+        type: updatedRoom.type,
+        createdAt: updatedRoom.createdAt,
+        updatedAt: updatedRoom.updatedAt,
+        participants: updatedRoom.participants.map(p => ({
+          id: p.user.id,
+          username: p.user.username,
+          role: p.role,
+          joinedAt: p.joinedAt,
+          leftAt: p.leftAt,
+        })),
+      };
+      
+      // Notify all participants in the room
+      io.to(roomId).emit(SocketEvents.ROOM_UPDATED, {
+        room: formattedRoom,
+        updatedBy: socket.user.username,
+      });
+      
+      logger.info(`Room ${roomId} updated by ${socket.user.username}`);
+      
+    } catch (error) {
+      logger.error('Error updating room:', error);
+      socket.emit(SocketEvents.ROOM_ERROR, {
+        message: 'Failed to update room',
+        error: error.message,
+      });
+    }
+  });
+  
+  /**
+   * Get room details
+   */
+  socket.on(SocketEvents.GET_ROOM_DETAILS, async (data) => {
+    try {
+      const { roomId } = data;
+      
+      if (!roomId) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room ID is required',
+        });
+      }
+      
+      // Check if room exists
+      const room = await prisma.room.findUnique({
+        where: { id: roomId },
+        include: {
+          participants: {
+            include: {
+              user: {
+                select: {
+                  id: true,
+                  username: true,
+                  avatar: true,
+                },
+              },
+            },
+          },
+          messages: {
+            orderBy: {
+              createdAt: 'desc',
+            },
+            take: 20,
+            include: {
+              sender: {
+                select: {
+                  id: true,
+                  username: true,
+                  avatar: true,
+                },
+              },
+              reads: {
+                include: {
+                  user: {
+                    select: {
+                      id: true,
+                      username: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      
+      if (!room) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room not found',
+        });
+      }
+      
+      // Check if the requester is a participant
+      const requesterParticipant = room.participants.find(
+        p => p.userId === socket.userId
+      );
+      
+      if (!requesterParticipant) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'You are not a participant in this room',
+        });
+      }
+      
+      // Format the room data for response
+      const formattedRoom = {
+        id: room.id,
+        name: room.name,
+        description: room.description,
+        avatar: room.avatar,
+        type: room.type,
+        createdAt: room.createdAt,
+        updatedAt: room.updatedAt,
+        participants: room.participants.map(p => ({
+          id: p.user.id,
+          username: p.user.username,
+          avatar: p.user.avatar,
+          role: p.role,
+          joinedAt: p.joinedAt,
+          leftAt: p.leftAt,
+        })),
+        messages: room.messages.map(m => ({
+          id: m.id,
+          content: m.content,
+          contentType: m.contentType,
+          sender: {
+            id: m.sender.id,
+            username: m.sender.username,
+            avatar: m.sender.avatar,
+          },
+          createdAt: m.createdAt,
+          updatedAt: m.updatedAt,
+          reads: m.reads.map(r => ({
+            userId: r.user.id,
+            username: r.user.username,
+            readAt: r.readAt,
+          })),
+        })),
+      };
+      
+      // Send room details to the requester
+      socket.emit(SocketEvents.ROOM_DETAILS, {
+        room: formattedRoom,
+      });
+      
+      logger.info(`Room details for ${roomId} sent to ${socket.user.username}`);
+      
+    } catch (error) {
+      logger.error('Error getting room details:', error);
+      socket.emit(SocketEvents.ROOM_ERROR, {
+        message: 'Failed to get room details',
+        error: error.message,
+      });
+    }
+  });
+  
+  /**
+   * Add participants to a room
+   */
+  socket.on(SocketEvents.ADD_PARTICIPANTS, async (data) => {
+    try {
+      const { roomId, participantIds } = data;
+      
+      if (!roomId || !participantIds || !participantIds.length) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room ID and participant IDs are required',
+        });
+      }
+      
+      // Check if room exists and user is a participant with HOST role
+      const room = await prisma.room.findUnique({
+        where: { id: roomId },
+        include: {
+          participants: {
+            where: {
+              userId: socket.userId,
+              role: 'HOST',
+            },
+          },
+        },
+      });
+      
+      if (!room) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Room not found',
+        });
+      }
+      
+      if (room.participants.length === 0) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'You must be a host to add participants',
+        });
+      }
+      
+      // Check if room is a group chat
+      if (room.type !== 'MANY_TO_MANY' && room.type !== 'ONE_TO_MANY') {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Only group chats can have participants added',
+        });
+      }
+      
+      // Add participants to the room
+      const newParticipants = [];
+      
+      for (const userId of participantIds) {
+        // Check if user is already a participant
+        const existingParticipant = await prisma.roomParticipant.findFirst({
+          where: {
+            roomId,
+            userId,
+          },
+        });
+        
+        if (!existingParticipant) {
+          const participant = await prisma.roomParticipant.create({
+            data: {
+              roomId,
+              userId,
+              role: 'MEMBER',
+            },
+            include: {
+              user: true,
+            },
+          });
+          
+          newParticipants.push(participant);
+        }
+      }
+      
+      // Notify all participants in the room
+      io.to(roomId).emit(SocketEvents.PARTICIPANTS_ADDED, {
+        roomId,
+        addedBy: socket.user.username,
+        participants: newParticipants.map(p => ({
+          id: p.user.id,
+          username: p.user.username,
+          role: p.role,
+        })),
+      });
+      
+      // Join new participants to the Socket.IO room
+      const socketsInRoom = await io.in(roomId).fetchSockets();
+      
+      for (const newParticipant of newParticipants) {
+        const participantSocket = socketsInRoom.find(
+          s => s.userId === newParticipant.userId
+        );
+        
+        if (participantSocket) {
+          participantSocket.join(roomId);
+          
+          // Notify the new participant
+          participantSocket.emit(SocketEvents.ROOM_JOINED, {
+            room,
+            addedBy: socket.user.username,
+          });
+        }
+      }
+      
+      logger.info(`Added ${newParticipants.length} participants to room ${roomId}`);
+      
+      // Return success to the requester
+      socket.emit(SocketEvents.PARTICIPANTS_ADDED_SUCCESS, {
+        roomId,
+        count: newParticipants.length,
+      });
+    } catch (error) {
+      logger.error('Error adding participants:', error);
+      socket.emit(SocketEvents.ROOM_ERROR, {
+        message: 'Failed to add participants',
+        error: error.message,
+      });
+    }
+  });
+
+  /**
    * Create a new room
    */
   socket.on(SocketEvents.CREATE_ROOM, async (data) => {
     try {
-      const { name, type, isPrivate, participantIds } = data;
+      const { name, type, isPrivate, participantIds, description, avatar } = data;
       
       if (!name || !type) {
         return socket.emit(SocketEvents.ROOM_ERROR, {
           message: 'Room name and type are required',
+        });
+      }
+      
+      // Validate room type
+      const validRoomTypes = ['ONE_TO_ONE', 'ONE_TO_MANY', 'MANY_TO_ONE', 'MANY_TO_MANY'];
+      const normalizedType = type.toUpperCase();
+      
+      if (!validRoomTypes.includes(normalizedType)) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Invalid room type. Must be one of: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, MANY_TO_MANY',
+        });
+      }
+      
+      // For group chats, ensure there are participants
+      if ((normalizedType === 'MANY_TO_MANY' || normalizedType === 'ONE_TO_MANY') && 
+          (!participantIds || participantIds.length === 0)) {
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Group chats require at least one participant besides the creator',
         });
       }
 
@@ -27,8 +518,10 @@ export const setupRoomHandlers = (io, socket) => {
       const room = await prisma.room.create({
         data: {
           name,
-          type: type.toUpperCase(),
+          type: normalizedType,
           isPrivate: isPrivate || false,
+          description,
+          avatar,
           participants: {
             create: [
               {

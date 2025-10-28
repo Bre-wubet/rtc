@@ -10,68 +10,178 @@ import SocketEvents from './events.js';
  * Setup presence handlers
  */
 export const setupPresenceHandlers = (io, socket) => {
-  /**
-   * Update user presence
-   */
-  socket.on(SocketEvents.UPDATE_PRESENCE, async (data) => {
+  // Handle disconnect to update presence
+  socket.on(SocketEvents.DISCONNECT, async () => {
     try {
-      const { status } = data;
-
-      if (!status) {
-        return socket.emit(SocketEvents.ERROR, {
-          message: 'Status is required',
-        });
-      }
-
-      // Update user status in database
-      await prisma.user.update({
-        where: { id: socket.userId },
-        data: {
-          status: status.toUpperCase(),
-          lastSeen: new Date(),
-        },
+      // Update user presence to offline
+      const presenceData = {
+        isOnline: false,
+        status: 'OFFLINE',
+      };
+      
+      await updatePresence(socket.userId, presenceData);
+      
+      // Broadcast offline status to all users
+      io.emit(SocketEvents.PRESENCE_UPDATED, {
+        userId: socket.userId,
+        username: socket.user?.username,
+        status: 'OFFLINE',
+        lastSeen: new Date(),
       });
-
-      // Update or create presence record
-      await prisma.presence.upsert({
-        where: { userId: socket.userId },
-        create: {
-          userId: socket.userId,
-          isOnline: status.toUpperCase() === 'ONLINE',
-        },
-        update: {
-          isOnline: status.toUpperCase() === 'ONLINE',
-          lastActive: new Date(),
-        },
-      });
-
-      // Get user's rooms and notify participants
-      const userRooms = await prisma.roomParticipant.findMany({
-        where: {
-          userId: socket.userId,
-          leftAt: null,
-        },
-        include: { room: true },
-      });
-
-      // Notify all rooms the user is in
-      userRooms.forEach(({ room }) => {
-        socket.to(room.id).emit(SocketEvents.USER_STATUS_CHANGED, {
-          userId: socket.userId,
-          username: socket.user.username,
-          status: status.toUpperCase(),
-        });
-      });
-
-      logger.debug(`Presence updated for ${socket.user.username}: ${status}`);
+      
+      logger.debug(`User ${socket.user?.username} disconnected and marked offline`);
     } catch (error) {
-      logger.error('Error updating presence:', error);
+      logger.error('Error updating presence on disconnect:', error);
+    }
+  });
+
+  /**
+   * Get online users
+   */
+  socket.on(SocketEvents.GET_ONLINE_USERS, async () => {
+    try {
+      // Get all online users
+      const onlineUsers = await prisma.presence.findMany({
+        where: {
+          status: {
+            in: ['ONLINE', 'AWAY', 'BUSY', 'IN_CALL', 'IDLE']
+          }
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              username: true,
+              avatar: true,
+              status: true,
+              lastSeen: true
+            }
+          }
+        }
+      });
+      
+      // Format the response
+      const formattedUsers = onlineUsers.map(presence => ({
+        userId: presence.userId,
+        username: presence.user.username,
+        avatar: presence.user.avatar,
+        status: presence.status,
+        statusMessage: presence.statusMessage,
+        lastSeen: presence.user.lastSeen,
+        device: presence.device,
+        location: presence.location
+      }));
+      
+      // Send the online users to the requesting client
+      socket.emit(SocketEvents.ONLINE_USERS, {
+        users: formattedUsers
+      });
+      
+      logger.debug(`Sent online users list to user ${socket.user.username}`);
+    } catch (error) {
+      logger.error('Error getting online users:', error);
       socket.emit(SocketEvents.ERROR, {
-        message: 'Failed to update presence',
-        error: error.message,
+        message: 'Failed to get online users'
       });
     }
   });
+
+  /**
+ * Update user presence
+ */
+socket.on(SocketEvents.UPDATE_PRESENCE, async (data) => {
+  try {
+    const { status, statusMessage, device, location } = data;
+
+    if (!status) {
+      return socket.emit(SocketEvents.ERROR, {
+        message: 'Status is required',
+      });
+    }
+
+    // Validate status
+    const validStatuses = ['ONLINE', 'OFFLINE', 'AWAY', 'BUSY', 'IN_CALL', 'IDLE', 'DO_NOT_DISTURB'];
+    const normalizedStatus = status.toUpperCase();
+    
+    if (!validStatuses.includes(normalizedStatus)) {
+      return socket.emit(SocketEvents.ERROR, {
+        message: `Invalid status: ${status}. Valid statuses are: ${validStatuses.join(', ')}`,
+      });
+    }
+    
+    // Create presence data object
+    const presenceData = {
+      isOnline: normalizedStatus !== 'OFFLINE',
+      status: normalizedStatus,
+      statusMessage,
+      device: device || socket.handshake.headers['user-agent'],
+      location
+    };
+    
+    // Update presence using the service
+    await updatePresence(socket.userId, presenceData);
+
+    // Get user's rooms and notify participants
+    const userRooms = await prisma.roomParticipant.findMany({
+      where: {
+        userId: socket.userId,
+        leftAt: null,
+      },
+      include: { room: true },
+    });
+
+    // Get user details for broadcasting
+    const user = await prisma.user.findUnique({
+      where: {
+        id: socket.userId,
+      },
+      select: {
+        id: true,
+        username: true,
+        avatar: true,
+        status: true,
+        lastSeen: true,
+        presence: true,
+      },
+    });
+
+    if (!user) {
+      return;
+    }
+
+    // Prepare presence update payload
+     const presencePayload = {
+       userId: user.id,
+       username: user.username,
+       avatar: user.avatar,
+       status: presenceData.status,
+       statusMessage: presenceData.statusMessage,
+       lastSeen: user.lastSeen,
+       device: presenceData.device,
+       location: presenceData.location
+     };
+
+    // Broadcast to all connected users
+    io.emit(SocketEvents.PRESENCE_UPDATED, presencePayload);
+
+    // Also notify all rooms the user is in with specific room event
+     userRooms.forEach(({ room }) => {
+       socket.to(room.id).emit(SocketEvents.USER_STATUS_CHANGED, {
+         userId: socket.userId,
+         username: socket.user.username,
+         status: presenceData.status,
+       });
+     });
+
+    logger.debug(`Presence updated for ${socket.user.username}: ${status}`);
+  } catch (error) {
+    logger.error('Error updating presence:', error);
+    socket.emit(SocketEvents.ERROR, {
+      message: 'Failed to update presence',
+      error: error.message,
+    });
+  }
+});
 
   /**
    * Get online users in a room

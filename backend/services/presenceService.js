@@ -8,35 +8,52 @@ import logger from '../utils/logger.js';
 /**
  * Update user presence status
  * @param {string} userId - User ID
- * @param {boolean} isOnline - Online status
+ * @param {Object} presenceData - Presence data
+ * @param {boolean} presenceData.isOnline - Online status
+ * @param {string} presenceData.status - Presence status (ONLINE, OFFLINE, AWAY, BUSY, IN_CALL, IDLE, DO_NOT_DISTURB)
+ * @param {string} presenceData.statusMessage - Custom status message
+ * @param {string} presenceData.device - Device information
+ * @param {string} presenceData.location - Location information
  */
-export const updatePresence = async (userId, isOnline) => {
+export const updatePresence = async (userId, presenceData) => {
   try {
+    const { isOnline = true, status, statusMessage, device, location } = presenceData;
+    
+    // Default status based on isOnline if not provided
+    const presenceStatus = status || (isOnline ? 'ONLINE' : 'OFFLINE');
+    
     // Update or create presence record
     await prisma.presence.upsert({
       where: { userId },
       update: {
         isOnline,
+        status: presenceStatus,
+        statusMessage,
+        device,
+        location,
         lastActive: new Date(),
       },
       create: {
         userId,
         isOnline,
+        status: presenceStatus,
+        statusMessage,
+        device,
+        location,
         lastActive: new Date(),
       },
     });
 
     // Also update user status
-    const status = isOnline ? 'ONLINE' : 'OFFLINE';
     await prisma.user.update({
       where: { id: userId },
       data: {
-        status,
+        status: presenceStatus,
         lastSeen: new Date(),
       },
     });
 
-    logger.debug(`Presence updated: ${userId} -> ${isOnline ? 'ONLINE' : 'OFFLINE'}`);
+    logger.debug(`Presence updated: ${userId} -> ${presenceStatus}`);
   } catch (error) {
     logger.error('Error updating presence:', error);
     throw error;
@@ -69,39 +86,91 @@ export const updateLastSeen = async (userId) => {
 };
 
 /**
- * Set user as busy
+ * Set user status
  * @param {string} userId - User ID
+ * @param {string} status - Status (ONLINE, OFFLINE, AWAY, BUSY, IN_CALL, IDLE, DO_NOT_DISTURB)
+ * @param {string} statusMessage - Optional status message
  */
-export const setBusy = async (userId) => {
+export const setUserStatus = async (userId, status, statusMessage = null) => {
   try {
+    // Validate status
+    const validStatuses = ['ONLINE', 'OFFLINE', 'AWAY', 'BUSY', 'IN_CALL', 'IDLE', 'DO_NOT_DISTURB'];
+    if (!validStatuses.includes(status)) {
+      throw new Error(`Invalid status: ${status}`);
+    }
+    
+    // Update user status
     await prisma.user.update({
       where: { id: userId },
-      data: { status: 'BUSY' },
+      data: { status },
+    });
+    
+    // Update presence record
+    await prisma.presence.upsert({
+      where: { userId },
+      update: {
+        status,
+        statusMessage,
+        lastActive: new Date(),
+        isOnline: status !== 'OFFLINE',
+      },
+      create: {
+        userId,
+        status,
+        statusMessage,
+        lastActive: new Date(),
+        isOnline: status !== 'OFFLINE',
+      },
     });
 
-    logger.debug(`User set as busy: ${userId}`);
+    logger.debug(`User status updated: ${userId} -> ${status}`);
   } catch (error) {
-    logger.error('Error setting user as busy:', error);
+    logger.error(`Error setting user status to ${status}:`, error);
     throw error;
   }
 };
 
 /**
+ * Set user as busy
+ * @param {string} userId - User ID
+ * @param {string} statusMessage - Optional status message
+ */
+export const setBusy = async (userId, statusMessage = null) => {
+  return setUserStatus(userId, 'BUSY', statusMessage);
+};
+
+/**
  * Set user as away
  * @param {string} userId - User ID
+ * @param {string} statusMessage - Optional status message
  */
-export const setAway = async (userId) => {
-  try {
-    await prisma.user.update({
-      where: { id: userId },
-      data: { status: 'AWAY' },
-    });
+export const setAway = async (userId, statusMessage = null) => {
+  return setUserStatus(userId, 'AWAY', statusMessage);
+};
 
-    logger.debug(`User set as away: ${userId}`);
-  } catch (error) {
-    logger.error('Error setting user as away:', error);
-    throw error;
-  }
+/**
+ * Set user as in call
+ * @param {string} userId - User ID
+ */
+export const setInCall = async (userId) => {
+  return setUserStatus(userId, 'IN_CALL', 'In a call');
+};
+
+/**
+ * Set user as idle
+ * @param {string} userId - User ID
+ */
+export const setIdle = async (userId) => {
+  return setUserStatus(userId, 'IDLE');
+};
+
+/**
+ * Set do not disturb
+ * @param {string} userId - User ID
+ * @param {string} statusMessage - Optional status message
+ */
+export const setDoNotDisturb = async (userId, statusMessage = 'Do not disturb') => {
+  return setUserStatus(userId, 'DO_NOT_DISTURB', statusMessage);
 };
 
 /**

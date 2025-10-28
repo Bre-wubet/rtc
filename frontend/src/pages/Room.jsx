@@ -8,20 +8,23 @@ import useAuthStore from '../store/useAuthStore.js';
 import { useMediaStream } from '../hooks/useMediaStream.js';
 import { useChat } from '../hooks/useChat.js';
 import useSocketStore from '../store/useSocketStore.js';
-import { SOCKET_EVENTS } from '../utils/constants.js';
+import { SOCKET_EVENTS, CALL_TYPE } from '../utils/constants.js';
 import usePeerStore from '../store/usePeerStore.js';
+import useCallStore from '../store/useCallStore.js';
 import VideoGrid from '../components/video/VideoGrid.jsx';
 import ControlsBar from '../components/video/ControlsBar.jsx';
 import ChatPanel from '../components/chat/ChatPanel.jsx';
 import VoiceCallButton from '../components/call/VoiceCallButton.jsx';
 import VideoCallButton from '../components/call/VideoCallButton.jsx';
+import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 
 const Room = () => {
   const { roomId } = useParams();
   const { user } = useAuthStore();
   const { localStream, audioOn, videoOn, toggleAudio, toggleVideo, initializeStream } = useMediaStream();
-  const { isReconnecting, connectionQuality } = usePeerStore();
+  const { isReconnecting, connectionQuality, callType } = usePeerStore();
+  const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
   const [participants, setParticipants] = useState([]);
   const { emit, on, off } = useSocketStore();
@@ -67,7 +70,7 @@ const Room = () => {
           stream: localStream,
           isMuted: !audioOn,
           videoOff: !videoOn,
-          online: true,
+          status: user.status || 'ONLINE',
         },
       ]);
     }
@@ -77,6 +80,11 @@ const Room = () => {
     sendMessage(content);
   };
 
+  // Render video call room if in a call
+  if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
+    return <VideoCallRoom />;
+  }
+  
   return (
     <div className="h-screen flex flex-col">
       {/* Room Header */}

@@ -1,10 +1,11 @@
 /**
  * Avatar Component
  * User avatar with fallback to initials
+ * Supports presence indicators for different statuses
  */
 import { clsx } from 'clsx';
 
-const Avatar = ({ src, name, size = 'md', online, className, ...props }) => {
+const Avatar = ({ src, name, size = 'md', status, className, ...props }) => {
   const sizes = {
     xs: 'w-6 h-6 text-xs',
     sm: 'w-8 h-8 text-sm',
@@ -41,13 +42,20 @@ const Avatar = ({ src, name, size = 'md', online, className, ...props }) => {
         </div>
       )}
       
-      {online !== undefined && (
+      {status && (
         <span
           className={clsx(
             'absolute bottom-0 right-0 rounded-full border-2 border-white',
-            online ? 'bg-green-500' : 'bg-gray-400',
+            {
+              'bg-green-500': status === 'ONLINE',
+              'bg-yellow-500': status === 'IDLE' || status === 'AWAY',
+              'bg-red-500': status === 'BUSY' || status === 'DO_NOT_DISTURB',
+              'bg-purple-500': status === 'IN_CALL',
+              'bg-gray-400': status === 'OFFLINE' || status === 'INVISIBLE'
+            },
             size === 'xs' ? 'w-2 h-2' : 'w-3 h-3'
           )}
+          title={status.replace('_', ' ').toLowerCase()}
         />
       )}
     </div>

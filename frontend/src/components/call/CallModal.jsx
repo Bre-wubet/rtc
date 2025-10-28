@@ -26,6 +26,7 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
           name={from?.name || from?.username}
           size="xl"
           className="mx-auto mb-4"
+          status={from?.status || 'IN_CALL'}
         />
         <h3 className="text-xl font-semibold mb-2">
           {from?.name || from?.username}

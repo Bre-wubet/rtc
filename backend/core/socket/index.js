@@ -15,6 +15,7 @@ import { updatePresence } from '../../services/presenceService.js';
 import logger from '../../utils/logger.js';
 import config from '../../config/env.js';
 import { getRedisClient } from '../../config/redis.js';
+import { SocketEvents } from './events.js';
 
 let io = null;
 
@@ -51,10 +52,30 @@ export const initializeSocketIO = async (httpServer) => {
     io.on('connection', async (socket) => {
       logger.info(`Socket connected: ${socket.user?.username} (${socket.id})`);
 
-      // Update user presence to online
+      // Update user presence to online with device information
       if (socket.userId) {
         try {
-          await updatePresence(socket.userId, true);
+          const presenceData = {
+            isOnline: true,
+            status: 'ONLINE',
+            device: socket.handshake.headers['user-agent'] || 'Unknown device',
+            // Try to get location from headers or IP
+            location: socket.handshake.headers['x-forwarded-for'] || 
+                      socket.handshake.address || 
+                      'Unknown location'
+          };
+          
+          await updatePresence(socket.userId, presenceData);
+          
+          // Broadcast to all users that this user is now online
+          io.emit(SocketEvents.PRESENCE_UPDATED, {
+            userId: socket.userId,
+            username: socket.user?.username,
+            status: 'ONLINE',
+            device: presenceData.device,
+            location: presenceData.location,
+            lastSeen: new Date()
+          });
         } catch (error) {
           logger.error('Error updating presence on connect:', error);
         }
@@ -74,7 +95,21 @@ export const initializeSocketIO = async (httpServer) => {
         
         // Update user status to offline and presence
         try {
-          await updatePresence(socket.userId, false);
+          const presenceData = {
+            isOnline: false,
+            status: 'OFFLINE',
+            lastActive: new Date()
+          };
+          
+          await updatePresence(socket.userId, presenceData);
+          
+          // Broadcast to all users that this user is now offline
+          io.emit(SocketEvents.PRESENCE_UPDATED, {
+            userId: socket.userId,
+            username: socket.user?.username,
+            status: 'OFFLINE',
+            lastSeen: new Date()
+          });
           
           // Leave all rooms
           const rooms = Array.from(socket.rooms);
@@ -89,7 +124,7 @@ export const initializeSocketIO = async (httpServer) => {
       });
 
       // Emit authenticated event
-      socket.emit('authenticated', {
+      socket.emit(SocketEvents.AUTHENTICATED, {
         userId: socket.user?.id,
         username: socket.user?.username,
       });

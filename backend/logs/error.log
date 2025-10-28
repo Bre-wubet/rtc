@@ -10,3 +10,241 @@
 2025-10-28 10:29:08 [error]: Error logging in user: Invalid credentials {"stack":"Error: Invalid credentials\n    at Object.loginUser (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authService.js:96:15)\n    at async login (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authController.js:43:20)"}
 2025-10-28 11:07:55 [error]: Error logging in user: Invalid credentials {"stack":"Error: Invalid credentials\n    at Object.loginUser (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authService.js:88:13)\n    at async login (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authController.js:43:20)"}
 2025-10-28 11:08:03 [error]: Error logging in user: Invalid credentials {"stack":"Error: Invalid credentials\n    at Object.loginUser (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authService.js:96:15)\n    at async login (file:///D:/My-Projects/WebRtc-system/backend/modules/auth/authController.js:43:20)"}
+2025-10-28 13:55:59 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.548Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.548Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:55:59 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: true,
+    status: "ONLINE",
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: true,
+    status: "ONLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    location: "::1",
+    lastActive: new Date("2025-10-28T10:55:59.565Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: true,\n    status: \"ONLINE\",\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: true,\n    status: \"ONLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n    location: \"::1\",\n    lastActive: new Date(\"2025-10-28T10:55:59.565Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:68:11)"}
+2025-10-28 13:58:22 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 13:58:22 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:22 [error]: Error handling disconnect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:22.370Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:22.370Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:26 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 13:58:26 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 13:58:26 [error]: Error handling disconnect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmha6wplj0001vzhc2scuqnzh"
+  },
+  update: {
+    isOnline: false,
+    status: "OFFLINE",
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z")
+  },
+  create: {
+    userId: "cmha6wplj0001vzhc2scuqnzh",
+    isOnline: false,
+    status: "OFFLINE",
+    ~~~~~~
+    statusMessage: undefined,
+    device: undefined,
+    location: undefined,
+    lastActive: new Date("2025-10-28T10:58:26.224Z"),
+?   id?: String
+  }
+}
+
+Unknown argument `status`. Available options are marked with ?. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\"\n  },\n  update: {\n    isOnline: false,\n    status: \"OFFLINE\",\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\")\n  },\n  create: {\n    userId: \"cmha6wplj0001vzhc2scuqnzh\",\n    isOnline: false,\n    status: \"OFFLINE\",\n    ~~~~~~\n    statusMessage: undefined,\n    device: undefined,\n    location: undefined,\n    lastActive: new Date(\"2025-10-28T10:58:26.224Z\"),\n?   id?: String\n  }\n}\n\nUnknown argument `status`. Available options are marked with ?.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:26:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:104:11)"}
+2025-10-28 14:12:59 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:12:59 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-28 14:13:24 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}
+2025-10-28 14:13:30 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Socket.ondisconnect (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:513:14)\n    at Socket._onpacket (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:442:22)\n    at D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:214:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)"}

@@ -29,10 +29,11 @@ model User {
   // Relations
   rooms           RoomParticipant[]
   messages        Message[]
+  messagesRead    MessageRead[]
   callsInitiated  Call[]           @relation("CallInitiator")
   callsReceived   Call[]           @relation("CallReceiver")
   smsLogs         SMSLog[]
-  presences   Presence[]   @relation("UserPresence")
+  presences       Presence[]       @relation("UserPresence")
 }
 
 enum UserStatus {
@@ -40,13 +41,17 @@ enum UserStatus {
   OFFLINE
   AWAY
   BUSY
+  IN_CALL
+  IDLE
 }
 
 model Room {
-  id            String             @id @default(cuid())
+  id            String            @id @default(cuid())
   name          String?
   type          RoomType           @default(ONE_TO_ONE)
   isPrivate     Boolean            @default(false)
+  description   String?
+  avatar        String?
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
 
@@ -90,13 +95,26 @@ model Message {
   content     String?
   type        MessageType  @default(TEXT)
   sentAt      DateTime     @default(now())
-  readAt      DateTime?
   senderId    String
   roomId      String
 
   // Relations
   sender      User         @relation(fields: [senderId], references: [id])
   room        Room         @relation(fields: [roomId], references: [id])
+  readBy      MessageRead[]
+}
+
+model MessageRead {
+  id          String    @id @default(cuid())
+  messageId   String
+  userId      String
+  readAt      DateTime  @default(now())
+  
+  // Relations
+  message     Message   @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([messageId, userId])
 }
 
 enum MessageType {
@@ -155,12 +173,26 @@ enum MediaType {
 }
 
 model Presence {
-  id        String     @id @default(cuid())
-  userId    String     @unique
-  isOnline  Boolean    @default(false)
-  lastActive DateTime  @default(now())
+  id            String          @id @default(cuid())
+  userId        String          @unique
+  isOnline      Boolean         @default(false)
+  status        PresenceStatus  @default(OFFLINE)
+  statusMessage String?
+  lastActive    DateTime        @default(now())
+  device        String?
+  location      String?
 
-  user      User     @relation("UserPresence", fields: [userId], references: [id])
+  user          User            @relation("UserPresence", fields: [userId], references: [id])
+}
+
+enum PresenceStatus {
+  ONLINE
+  OFFLINE
+  AWAY
+  BUSY
+  IN_CALL
+  IDLE
+  DO_NOT_DISTURB
 }
 
 model SMSLog {

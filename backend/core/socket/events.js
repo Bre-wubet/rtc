@@ -21,6 +21,16 @@ export const SocketEvents = {
   ROOM_LEFT: 'room_left',
   ROOM_ERROR: 'room_error',
   ROOM_PARTICIPANTS: 'room_participants',
+  ADD_PARTICIPANTS: 'add_participants',
+  PARTICIPANTS_ADDED: 'participants_added',
+  PARTICIPANTS_ADDED_SUCCESS: 'participants_added_success',
+  REMOVE_PARTICIPANT: 'remove_participant',
+  PARTICIPANT_REMOVED: 'participant_removed',
+  PARTICIPANT_REMOVED_SUCCESS: 'participant_removed_success',
+  UPDATE_ROOM: 'update_room',
+  ROOM_UPDATED: 'room_updated',
+  GET_ROOM_DETAILS: 'get_room_details',
+  ROOM_DETAILS: 'room_details',
   
   // Participant Events
   USER_JOINED: 'user_joined',
@@ -50,11 +60,18 @@ export const SocketEvents = {
   MESSAGE_SENT: 'message_sent',
   MESSAGE_ERROR: 'message_error',
   MESSAGE_READ: 'message_read',
+  GET_MESSAGE_HISTORY: 'get_message_history',
+  MESSAGE_HISTORY: 'message_history',
   
   // Presence
   UPDATE_PRESENCE: 'update_presence',
   PRESENCE_UPDATED: 'presence_updated',
   USER_STATUS_CHANGED: 'user_status_changed',
+  USER_TYPING: 'user_typing',
+  USER_STOPPED_TYPING: 'user_stopped_typing',
+  TYPING_INDICATOR: 'typing_indicator',
+  GET_ONLINE_USERS: 'get_online_users',
+  ONLINE_USERS: 'online_users',
   
   // Call Management
   START_CALL: 'start_call',

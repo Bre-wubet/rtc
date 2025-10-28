@@ -17,6 +17,7 @@ const ChatMessage = ({ message, isOwn = false }) => {
         src={sender?.avatarUrl}
         name={sender?.username}
         size="sm"
+        status={sender?.status}
       />
 
       <div className={clsx('flex-1', isOwn && 'flex flex-col items-end')}>
