@@ -12,9 +12,14 @@ const ControlsBar = ({
   onHangUp,
   onShareScreen,
   onMoreOptions,
+  onSwitchMic,
+  onSwitchCamera,
   className,
+  isReconnecting,
+  connectionQuality,
 }) => {
   return (
+    <>
     <div
       className={clsx(
         'flex items-center justify-center space-x-4 p-4 bg-gray-900 rounded-lg',
@@ -115,6 +120,33 @@ const ControlsBar = ({
         </svg>
       </button>
     </div>
+    {/* Device selectors */}
+    <div className={clsx('flex items-center gap-2 mt-3')}>
+      {onSwitchMic && (
+        <button
+          onClick={onSwitchMic}
+          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border"
+        >
+          Switch Mic
+        </button>
+      )}
+      {onSwitchCamera && (
+        <button
+          onClick={onSwitchCamera}
+          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border"
+        >
+          Switch Camera
+        </button>
+      )}
+      {/* Connection status */}
+      <span className={clsx('ml-auto text-xs px-2 py-1 rounded',
+        isReconnecting ? 'bg-yellow-100 text-yellow-800' :
+        connectionQuality === 'poor' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800')
+      }>
+        {isReconnecting ? 'Reconnecting…' : `Quality: ${connectionQuality}`}
+      </span>
+    </div>
+    </>
   );
 };
 

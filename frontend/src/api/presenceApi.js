@@ -10,7 +10,7 @@ export const presenceApi = {
    */
   updatePresence: async (isOnline) => {
     const response = await apiClient.patch('/presence', { isOnline });
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -18,7 +18,7 @@ export const presenceApi = {
    */
   getUserPresence: async (userId) => {
     const response = await apiClient.get(`/presence/${userId}`);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -26,7 +26,7 @@ export const presenceApi = {
    */
   getOnlineUsers: async () => {
     const response = await apiClient.get('/presence/online');
-    return response.data;
+    return response.data?.data;
   },
 };
 

@@ -24,7 +24,7 @@ const useAuthStore = create(
         set({ isLoading: true, error: null });
         try {
           const response = await authApi.login(credentials);
-          const { user, token } = response.data;
+          const { user, token, socketToken } = response || {};
           
           set({
             user,
@@ -33,8 +33,9 @@ const useAuthStore = create(
             isLoading: false,
           });
 
-          // Store token in localStorage for axios
-          localStorage.setItem('token', token);
+          // Store tokens in sessionStorage to isolate per-tab sessions
+          sessionStorage.setItem('token', token);
+          if (socketToken) sessionStorage.setItem('socketToken', socketToken);
           return { success: true, user };
         } catch (error) {
           const errorMessage = error.response?.data?.message || error.message;
@@ -50,7 +51,7 @@ const useAuthStore = create(
         set({ isLoading: true, error: null });
         try {
           const response = await authApi.register(data);
-          const { user, token } = response.data;
+          const { user, token, socketToken } = response || {};
           
           set({
             user,
@@ -59,7 +60,8 @@ const useAuthStore = create(
             isLoading: false,
           });
 
-          localStorage.setItem('token', token);
+          sessionStorage.setItem('token', token);
+          if (socketToken) sessionStorage.setItem('socketToken', socketToken);
           return { success: true, user };
         } catch (error) {
           const errorMessage = error.response?.data?.message || error.message;
@@ -72,7 +74,8 @@ const useAuthStore = create(
        * Logout user
        */
       logout: () => {
-        localStorage.removeItem('token');
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('socketToken');
         set({
           user: null,
           token: null,
@@ -131,11 +134,11 @@ const useAuthStore = create(
     }),
     {
       name: 'auth-storage',
-      storage: createJSONStorage(() => localStorage),
+      // Use sessionStorage to avoid cross-tab user collisions
+      storage: createJSONStorage(() => sessionStorage),
+      // Do not persist token/isAuthenticated to prevent one tab overriding another
       partialize: (state) => ({
         user: state.user,
-        token: state.token,
-        isAuthenticated: state.isAuthenticated,
       }),
     }
   )

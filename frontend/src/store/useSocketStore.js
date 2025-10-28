@@ -4,7 +4,7 @@
  */
 import { create } from 'zustand';
 import { io } from 'socket.io-client';
-import { API_CONFIG } from '../utils/constants.js';
+import { API_CONFIG, SOCKET_EVENTS } from '../utils/constants.js';
 
 const useSocketStore = create((set, get) => {
   let socket = null;
@@ -14,20 +14,23 @@ const useSocketStore = create((set, get) => {
       return socket;
     }
 
+    // Prefer socketToken if available
+    const authToken = sessionStorage.getItem('socketToken') || token;
+
     socket = io(API_CONFIG.BASE_URL, {
-      auth: { token },
+      auth: { token: authToken },
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
     });
 
-    socket.on('connect', () => {
+    socket.on('connect', async () => {
       set({ isConnected: true, error: null });
       console.log('Socket connected:', socket.id);
     });
 
-    socket.on('disconnect', (reason) => {
+    socket.on('disconnect', async (reason) => {
       set({ isConnected: false });
       console.log('Socket disconnected:', reason);
     });
@@ -59,6 +62,16 @@ const useSocketStore = create((set, get) => {
     }
   };
 
+  const joinRoom = (roomId) => {
+    if (!roomId) return;
+    emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+  };
+
+  const leaveRoom = (roomId) => {
+    if (!roomId) return;
+    emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
+  };
+
   const on = (event, callback) => {
     if (socket) {
       socket.on(event, callback);
@@ -84,6 +97,8 @@ const useSocketStore = create((set, get) => {
     emit,
     on,
     off,
+    joinRoom,
+    leaveRoom,
   };
 });
 

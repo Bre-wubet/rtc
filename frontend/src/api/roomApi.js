@@ -10,7 +10,7 @@ export const roomApi = {
    */
   createRoom: async (data) => {
     const response = await apiClient.post('/rooms', data);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -18,7 +18,7 @@ export const roomApi = {
    */
   getRoom: async (roomId) => {
     const response = await apiClient.get(`/rooms/${roomId}`);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -26,7 +26,7 @@ export const roomApi = {
    */
   getMyRooms: async () => {
     const response = await apiClient.get('/rooms/my');
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -34,7 +34,7 @@ export const roomApi = {
    */
   joinRoom: async (roomId) => {
     const response = await apiClient.post(`/rooms/${roomId}/join`);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -42,7 +42,7 @@ export const roomApi = {
    */
   leaveRoom: async (roomId) => {
     const response = await apiClient.post(`/rooms/${roomId}/leave`);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -50,7 +50,7 @@ export const roomApi = {
    */
   deleteRoom: async (roomId) => {
     const response = await apiClient.delete(`/rooms/${roomId}`);
-    return response.data;
+    return response.data?.data;
   },
 };
 

@@ -3,18 +3,43 @@
  * Initiates a video call
  */
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '../shared/Button.jsx';
 import usePeerStore from '../../store/usePeerStore.js';
+import useCallStore from '../../store/useCallStore.js';
+import roomApi from '../../api/roomApi.js';
 
-const VideoCallButton = ({ targetUserId, onStartCall }) => {
+const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
   const [isCalling, setIsCalling] = useState(false);
+  const navigate = useNavigate();
   const { startCall } = usePeerStore();
+  const { startCall: startCallSignal } = useCallStore();
 
   const handleClick = async () => {
     setIsCalling(true);
     startCall('VIDEO');
-    await onStartCall?.(targetUserId, 'VIDEO');
-    setIsCalling(false);
+    try {
+      let activeRoomId = roomId;
+      // If not in a room, create a 1:1 private room first
+      if (!activeRoomId && targetUserId) {
+        const room = await roomApi.createRoom({
+          name: null,
+          type: 'ONE_TO_ONE',
+          isPrivate: true,
+          participantIds: [targetUserId],
+        });
+        activeRoomId = room?.id;
+        if (activeRoomId) navigate(`/room/${activeRoomId}`);
+      }
+
+      if (activeRoomId) {
+        startCallSignal({ callType: 'VIDEO', roomId: activeRoomId, receiverId: targetUserId });
+      }
+
+      await onStartCall?.(targetUserId, 'VIDEO');
+    } finally {
+      setIsCalling(false);
+    }
   };
 
   return (

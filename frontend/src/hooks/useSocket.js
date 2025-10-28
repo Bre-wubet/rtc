@@ -8,6 +8,7 @@ import useAuthStore from '../store/useAuthStore.js';
 import usePresenceStore from '../store/usePresenceStore.js';
 import useChatStore from '../store/useChatStore.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
+import useCallStore from '../store/useCallStore.js';
 
 export const useSocket = () => {
   const {
@@ -23,6 +24,7 @@ export const useSocket = () => {
   const { token, user } = useAuthStore();
   const { setUserOnline, setUserOffline } = usePresenceStore();
   const { addMessage } = useChatStore();
+  const { setIncomingCall, clearIncomingCall, setCurrentCall, setError } = useCallStore();
 
   // Connect socket when user is authenticated
   useEffect(() => {
@@ -73,6 +75,53 @@ export const useSocket = () => {
       off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
     };
   }, [socket, on, off, addMessage]);
+
+  // Listen for call events
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleIncomingCall = (data) => {
+      setIncomingCall(data);
+    };
+
+    const handleCallStarted = ({ call }) => {
+      setCurrentCall(call);
+    };
+
+    const handleCallEnded = ({ call }) => {
+      setCurrentCall(null);
+      clearIncomingCall();
+    };
+
+    const handleCallAccepted = ({ call }) => {
+      setCurrentCall(call);
+      clearIncomingCall();
+    };
+
+    const handleCallRejected = () => {
+      clearIncomingCall();
+    };
+
+    const handleCallError = ({ message }) => {
+      setError(message);
+    };
+
+    on(SOCKET_EVENTS.INCOMING_CALL, handleIncomingCall);
+    on(SOCKET_EVENTS.CALL_STARTED, handleCallStarted);
+    on(SOCKET_EVENTS.CALL_ENDED, handleCallEnded);
+    on(SOCKET_EVENTS.CALL_ACCEPTED, handleCallAccepted);
+    on(SOCKET_EVENTS.CALL_REJECTED, handleCallRejected);
+    on(SOCKET_EVENTS.CALL_ERROR, handleCallError);
+
+    return () => {
+      off(SOCKET_EVENTS.INCOMING_CALL, handleIncomingCall);
+      off(SOCKET_EVENTS.CALL_STARTED, handleCallStarted);
+      off(SOCKET_EVENTS.CALL_ENDED, handleCallEnded);
+      off(SOCKET_EVENTS.CALL_ACCEPTED, handleCallAccepted);
+      off(SOCKET_EVENTS.CALL_REJECTED, handleCallRejected);
+      off(SOCKET_EVENTS.CALL_ERROR, handleCallError);
+    };
+  }, [socket, on, off, setIncomingCall, setCurrentCall, clearIncomingCall, setError]);
 
   // Emit message helper
   const sendMessage = useCallback(

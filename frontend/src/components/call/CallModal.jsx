@@ -5,33 +5,39 @@
 import Modal from '../shared/Modal.jsx';
 import Button from '../shared/Button.jsx';
 import Avatar from '../shared/Avatar.jsx';
+import useCallStore from '../../store/useCallStore.js';
 
 const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
+  const { incomingCall, acceptCall, rejectCall } = useCallStore();
+  const open = isOpen ?? Boolean(incomingCall);
+  const call = incomingCall?.call;
+  const from = caller || incomingCall?.from;
+
   return (
     <Modal
-      isOpen={isOpen}
-      onClose={onReject}
+      isOpen={open}
+      onClose={onReject || rejectCall}
       size="sm"
       className="z-50"
     >
       <div className="text-center p-6">
         <Avatar
-          src={caller?.avatarUrl}
-          name={caller?.name || caller?.username}
+          src={from?.avatarUrl}
+          name={from?.name || from?.username}
           size="xl"
           className="mx-auto mb-4"
         />
         <h3 className="text-xl font-semibold mb-2">
-          {caller?.name || caller?.username}
+          {from?.name || from?.username}
         </h3>
         <p className="text-gray-600 mb-6">
-          {callType === 'VIDEO' ? 'Video' : 'Voice'} Call
+          {(callType || call?.callType) === 'VIDEO' ? 'Video' : 'Voice'} Call
         </p>
         
         <div className="flex space-x-4 justify-center">
           <Button
             variant="danger"
-            onClick={onReject}
+            onClick={onReject || rejectCall}
             className="w-16 h-16 rounded-full"
           >
             <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
@@ -40,7 +46,7 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
           </Button>
           
           <Button
-            onClick={onAccept}
+            onClick={onAccept || acceptCall}
             className="w-16 h-16 rounded-full bg-green-600 hover:bg-green-700"
           >
             <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">

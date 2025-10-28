@@ -10,7 +10,7 @@ export const authApi = {
    */
   register: async (data) => {
     const response = await apiClient.post('/auth/register', data);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -18,7 +18,7 @@ export const authApi = {
    */
   login: async (credentials) => {
     const response = await apiClient.post('/auth/login', credentials);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -26,7 +26,7 @@ export const authApi = {
    */
   getMe: async () => {
     const response = await apiClient.get('/auth/me');
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -34,7 +34,7 @@ export const authApi = {
    */
   updateProfile: async (updates) => {
     const response = await apiClient.patch('/auth/profile', updates);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -42,7 +42,7 @@ export const authApi = {
    */
   changePassword: async (data) => {
     const response = await apiClient.patch('/auth/change-password', data);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -52,15 +52,15 @@ export const authApi = {
     const response = await apiClient.get('/auth/search', {
       params: { q: query, limit },
     });
-    return response.data;
+    return response.data?.data;
   },
 
   /**
    * Get online contacts
    */
   getOnlineContacts: async () => {
-    const response = await apiClient.get('/auth/online-contacts');
-    return response.data;
+    const response = await apiClient.get('/auth/contacts');
+    return response.data?.data;
   },
 };
 

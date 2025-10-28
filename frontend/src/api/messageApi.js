@@ -10,7 +10,7 @@ export const messageApi = {
    */
   sendMessage: async (data) => {
     const response = await apiClient.post('/messages', data);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -20,7 +20,7 @@ export const messageApi = {
     const response = await apiClient.get(`/messages/room/${roomId}`, {
       params: options,
     });
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -28,7 +28,7 @@ export const messageApi = {
    */
   markMessageAsRead: async (messageId) => {
     const response = await apiClient.patch(`/messages/${messageId}/read`);
-    return response.data;
+    return response.data?.data;
   },
 
   /**
@@ -36,7 +36,7 @@ export const messageApi = {
    */
   deleteMessage: async (messageId) => {
     const response = await apiClient.delete(`/messages/${messageId}`);
-    return response.data;
+    return response.data?.data;
   },
 };
 

@@ -1,0 +1,112 @@
+/**
+ * CreateRoom Page
+ * Create a new room
+ */
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Button from '../components/shared/Button.jsx';
+import roomApi from '../api/roomApi.js';
+import { ROOM_TYPE } from '../utils/constants.js';
+
+const CreateRoom = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    name: '',
+    type: ROOM_TYPE.MANY_TO_MANY,
+    isPrivate: false,
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const room = await roomApi.createRoom(formData);
+      navigate(`/room/${room.id}`);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to create room');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+      <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+        <h1 className="text-3xl font-bold text-center mb-8">Create Room</h1>
+
+        {error && (
+          <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">{error}</div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Room Name
+            </label>
+            <input
+              type="text"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              placeholder="Enter room name"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Room Type
+            </label>
+            <select
+              value={formData.type}
+              onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value={ROOM_TYPE.ONE_TO_ONE}>One-to-One</option>
+              <option value={ROOM_TYPE.ONE_TO_MANY}>One-to-Many (Broadcast)</option>
+              <option value={ROOM_TYPE.MANY_TO_ONE}>Many-to-One</option>
+              <option value={ROOM_TYPE.MANY_TO_MANY}>Many-to-Many (Conference)</option>
+            </select>
+          </div>
+
+          <div className="flex items-center">
+            <input
+              type="checkbox"
+              id="isPrivate"
+              checked={formData.isPrivate}
+              onChange={(e) => setFormData({ ...formData, isPrivate: e.target.checked })}
+              className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+            />
+            <label htmlFor="isPrivate" className="ml-2 text-sm text-gray-700">
+              Private Room
+            </label>
+          </div>
+
+          <div className="flex space-x-4">
+            <Button
+              type="submit"
+              className="flex-1"
+              isLoading={isLoading}
+            >
+              Create Room
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => navigate('/dashboard')}
+              disabled={isLoading}
+            >
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default CreateRoom;
+

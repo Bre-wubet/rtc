@@ -13,6 +13,8 @@ const usePeerStore = create((set, get) => ({
   currentRoom: null,
   isCallActive: false,
   callType: null, // 'VOICE' or 'VIDEO'
+  isReconnecting: false,
+  connectionQuality: 'good', // 'good' | 'fair' | 'poor'
 
   // Actions
   /**
@@ -83,6 +85,16 @@ const usePeerStore = create((set, get) => ({
       get().addRemoteStream(userId, stream);
     };
 
+    // Connection state handling
+    peerConnection.oniceconnectionstatechange = async () => {
+      const state = peerConnection.iceConnectionState;
+      if (state === 'disconnected' || state === 'failed') {
+        set({ isReconnecting: true, connectionQuality: 'poor' });
+      } else if (state === 'connected') {
+        set({ isReconnecting: false, connectionQuality: 'good' });
+      }
+    };
+
     get().addPeer(userId, peerConnection);
     return peerConnection;
   },
@@ -119,6 +131,8 @@ const usePeerStore = create((set, get) => ({
       localStream: null,
       remoteStreams: {},
       peers: {},
+      isReconnecting: false,
+      connectionQuality: 'good',
     });
   },
 
@@ -128,6 +142,10 @@ const usePeerStore = create((set, get) => ({
   cleanup: () => {
     get().endCall();
   },
+
+  // Internal setters
+  setConnectionQuality: (quality) => set({ connectionQuality: quality }),
+  setReconnecting: (flag) => set({ isReconnecting: flag }),
 }));
 
 export default usePeerStore;
