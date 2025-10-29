@@ -8,6 +8,7 @@ import Button from '../shared/Button.jsx';
 import usePeerStore from '../../store/usePeerStore.js';
 import useCallStore from '../../store/useCallStore.js';
 import roomApi from '../../api/roomApi.js';
+import { CALL_TYPE } from '../../utils/constants.js';
 
 const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
   const [isCalling, setIsCalling] = useState(false);
@@ -17,9 +18,12 @@ const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
 
   const handleClick = async () => {
     setIsCalling(true);
-    startCall('VIDEO');
     try {
+      // Set call type FIRST before navigation
+      startCall(CALL_TYPE.VIDEO); // Set VIDEO call type in peer store
+      
       let activeRoomId = roomId;
+      
       // If not in a room, create a 1:1 private room first
       if (!activeRoomId && targetUserId) {
         const room = await roomApi.createRoom({
@@ -29,14 +33,21 @@ const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
           participantIds: [targetUserId],
         });
         activeRoomId = room?.id;
-        if (activeRoomId) navigate(`/room/${activeRoomId}`);
       }
 
+      // Navigate to room
+      if (activeRoomId && !roomId) {
+        navigate(`/room/${activeRoomId}`);
+      }
+
+      // Start call signaling
       if (activeRoomId) {
         startCallSignal({ callType: 'VIDEO', roomId: activeRoomId, receiverId: targetUserId });
       }
 
       await onStartCall?.(targetUserId, 'VIDEO');
+    } catch (error) {
+      console.error('Video call error:', error);
     } finally {
       setIsCalling(false);
     }

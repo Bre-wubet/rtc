@@ -22,7 +22,7 @@ const VideoCallRoom = () => {
   const { sendOffer } = useWebRTC(roomId);
   const { 
     localStream, remoteStreams, 
-    isCallActive, 
+    isCallActive, callType,
     setCurrentRoom, startCall, endCall 
   } = usePeerStore();
   
@@ -48,18 +48,28 @@ const VideoCallRoom = () => {
         // Setup connections based on room type
         await RoomService.setupConnectionsByRoomType(room, user?.id, sendOffer);
         
-        // Start the call
-        startCall(CALL_TYPE.VIDEO);
+        // Determine call type from peer store or default to current call type
+        const activeCallType = callType || currentCall?.callType || CALL_TYPE.VIDEO;
+        
+        // Start the call with the correct type
+        startCall(activeCallType);
         setCurrentCall({
           roomId: room.id,
           roomType: room.type,
           participants: room.participants,
-          startTime: new Date()
+          startTime: new Date(),
+          callType: activeCallType
         });
         
-        // Enable audio and video by default
+        // Enable audio by default
         setAudio(true);
-        setVideo(true);
+        
+        // Enable video only for VIDEO calls
+        if (activeCallType === CALL_TYPE.VIDEO) {
+          setVideo(true);
+        } else {
+          setVideo(false); // Voice calls don't need video
+        }
         
         setIsJoining(false);
       } catch (err) {
@@ -122,52 +132,68 @@ const VideoCallRoom = () => {
       {/* Call information */}
       <div className="bg-gray-800 p-4 shadow-md">
         <h1 className="text-white text-xl font-semibold">
-          {joinedRoom?.name || 'Video Call'}
+          {callType === CALL_TYPE.VOICE ? 'Voice Call' : 'Video Call'}
+          {joinedRoom?.name ? ` - ${joinedRoom.name}` : ''}
         </h1>
         <p className="text-gray-400 text-sm">
           {joinedRoom?.participants?.length || 0} participants
         </p>
       </div>
 
-      {/* Video grid */}
-      <div className="flex-1 p-4 overflow-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-full">
-          {/* Local video */}
-          {localStream && (
-            <div className="relative bg-gray-800 rounded-lg overflow-hidden">
-              <video
-                className="w-full h-full object-cover"
-                autoPlay
-                playsInline
-                muted
-                ref={(video) => {
-                  if (video) video.srcObject = localStream;
-                }}
-              />
-              <div className="absolute bottom-2 left-2 bg-gray-900 bg-opacity-75 px-2 py-1 rounded text-white text-sm">
-                You (Local)
+      {/* Video grid - Only show videos for video calls */}
+      {callType === CALL_TYPE.VIDEO ? (
+        <div className="flex-1 p-4 overflow-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-full">
+            {/* Local video */}
+            {localStream && (
+              <div className="relative bg-gray-800 rounded-lg overflow-hidden">
+                <video
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  playsInline
+                  muted
+                  ref={(video) => {
+                    if (video) video.srcObject = localStream;
+                  }}
+                />
+                <div className="absolute bottom-2 left-2 bg-gray-900 bg-opacity-75 px-2 py-1 rounded text-white text-sm">
+                  You (Local)
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Remote videos */}
-          {Object.entries(remoteStreams).map(([peerId, stream]) => (
-            <div key={peerId} className="relative bg-gray-800 rounded-lg overflow-hidden">
-              <video
-                className="w-full h-full object-cover"
-                autoPlay
-                playsInline
-                ref={(video) => {
-                  if (video) video.srcObject = stream;
-                }}
-              />
-              <div className="absolute bottom-2 left-2 bg-gray-900 bg-opacity-75 px-2 py-1 rounded text-white text-sm">
-                {peerId}
+            {/* Remote videos */}
+            {Object.entries(remoteStreams).map(([peerId, stream]) => (
+              <div key={peerId} className="relative bg-gray-800 rounded-lg overflow-hidden">
+                <video
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  playsInline
+                  ref={(video) => {
+                    if (video) video.srcObject = stream;
+                  }}
+                />
+                <div className="absolute bottom-2 left-2 bg-gray-900 bg-opacity-75 px-2 py-1 rounded text-white text-sm">
+                  {peerId}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        /* Voice call interface - No video */
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+            </div>
+            <h2 className="text-white text-2xl font-semibold mb-2">Voice Call Active</h2>
+            <p className="text-gray-400">Listening for audio...</p>
+          </div>
+        </div>
+      )}
 
       {/* Call controls */}
       <div className="p-4">

@@ -142,8 +142,8 @@ const Room = () => {
           <div className="font-semibold truncate">{roomId}</div>
         </div>
         <div className="flex items-center gap-2">
-          <VoiceCallButton />
-          <VideoCallButton />
+          <VoiceCallButton roomId={roomId} />
+          <VideoCallButton roomId={roomId} />
           <button
             onClick={() => navigator.clipboard.writeText(window.location.href)}
             className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"

@@ -29,8 +29,14 @@ export const config = {
   redisPort: process.env.REDIS_PORT || 6379,
   redisPassword: process.env.REDIS_PASSWORD,
   
-  // CORS
-  allowedOrigins: process.env.ALLOWED_ORIGINS?.split(',') || ['http://localhost:3000'],
+  // CORS - Support multiple frontend ports for development
+  allowedOrigins: process.env.ALLOWED_ORIGINS?.split(',') || [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:8080',
+    'http://localhost:4000'
+  ],
   
   // TURN Server
   turnUrls: process.env.TURN_URLS?.split(',') || [],
