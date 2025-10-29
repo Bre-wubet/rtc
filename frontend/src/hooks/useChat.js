@@ -2,7 +2,7 @@
  * useChat Hook
  * Manages chat functionality
  */
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import useChatStore from '../store/useChatStore.js';
 import { useSocket } from './useSocket.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
@@ -83,14 +83,29 @@ export const useChat = (roomId) => {
     return () => {
       off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
     };
-  }, [roomId, on, off, addMessage]);
+  }, [roomId, on, off, addMessage, addMessages, getRoomMessages]);
+
+  // Track last sent message to prevent duplicates
+  const lastSentRef = useRef({ content: '', timestamp: 0 });
 
   // Send message
   const handleSendMessage = useCallback(
     (content, type = 'TEXT') => {
       if (roomId && content) {
+        const now = Date.now();
+        const lastSent = lastSentRef.current;
+        
+        // Prevent duplicate sends within 1 second
+        if (lastSent.content === content && (now - lastSent.timestamp) < 1000) {
+          console.warn('Duplicate message prevented:', content);
+          return;
+        }
+
+        // Update last sent
+        lastSentRef.current = { content, timestamp: now };
+
         // Optimistic update
-        const tempId = `local-${Date.now()}`;
+        const tempId = `local-${now}`;
         addMessage(roomId, {
           id: tempId,
           roomId,

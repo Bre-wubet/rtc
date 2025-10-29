@@ -10,12 +10,29 @@ const useSocketStore = create((set, get) => {
   let socket = null;
 
   const connect = (token) => {
-    if (socket?.connected) {
+    // If socket already exists and is connected, return it
+    if (socket && socket.connected) {
       return socket;
+    }
+
+    // If socket exists but is not connected, disconnect it first
+    if (socket && !socket.connected) {
+      try {
+        socket.disconnect();
+        socket.removeAllListeners(); // Clean up all listeners
+      } catch (error) {
+        console.error('Error cleaning up existing socket:', error);
+      }
+      socket = null;
     }
 
     // Prefer socketToken if available
     const authToken = sessionStorage.getItem('socketToken') || token;
+
+    if (!authToken) {
+      console.error('No auth token provided for socket connection');
+      return null;
+    }
 
     socket = io(API_CONFIG.BASE_URL, {
       auth: { token: authToken },

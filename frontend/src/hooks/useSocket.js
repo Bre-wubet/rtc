@@ -32,10 +32,11 @@ export const useSocket = () => {
       connect(token);
     }
 
+    // Only disconnect when component unmounts or user logs out
+    // Don't disconnect on navigation or state changes
     return () => {
-      if (isConnected) {
-        disconnect();
-      }
+      // Don't auto-disconnect - let it persist across navigation
+      // disconnect();
     };
   }, [token, user, isConnected, connect, disconnect]);
 
@@ -60,21 +61,22 @@ export const useSocket = () => {
     };
   }, [socket, on, off, setUserOnline, setUserOffline]);
 
-  // Listen for messages
-  useEffect(() => {
-    if (!socket) return;
+  // Listen for messages - REMOVED: This is now handled per-room in useChat hook
+  // Keeping this causes duplicate message handling
+  // useEffect(() => {
+  //   if (!socket) return;
 
-    const handleMessageReceived = (data) => {
-      const { message } = data;
-      addMessage(message.roomId, message);
-    };
+  //   const handleMessageReceived = (data) => {
+  //     const { message } = data;
+  //     addMessage(message.roomId, message);
+  //   };
 
-    on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
+  //   on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
 
-    return () => {
-      off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
-    };
-  }, [socket, on, off, addMessage]);
+  //   return () => {
+  //     off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
+  //   };
+  // }, [socket, on, off, addMessage]);
 
   // Listen for call events
   useEffect(() => {
