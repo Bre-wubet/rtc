@@ -5288,3 +5288,4 @@ Foreign key constraint violated on the constraint: `RoomParticipant_roomId_fkey`
 2025-10-29 19:40:03 [info]: Socket disconnected: brwubet (transport close)
 2025-10-29 19:40:03 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
 2025-10-29 19:40:03 [debug]: Presence updated: cmhbzpbpa000vvzmcp5uw4lj8 -> OFFLINE
+2025-10-29 19:45:30 [debug]: Rate limit cleanup: 1 active entries

@@ -6,5 +6,5 @@ node_modules
 
 /storage/recordings
 /storage/uploads
-/logs/combined.log
-/logs/error.log
+combined.log
+error.log
