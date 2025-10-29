@@ -97,13 +97,10 @@ export const loginUser = async (credentials) => {
       }
     }
 
-    // Update user status
+    // Touch lastSeen only. Online presence is driven by socket connect/disconnect
     await prisma.user.update({
       where: { id: user.id },
-      data: {
-        status: 'ONLINE',
-        lastSeen: new Date(),
-      },
+      data: { lastSeen: new Date() },
     });
 
     // Generate tokens
@@ -119,7 +116,7 @@ export const loginUser = async (credentials) => {
         email: user.email,
         phoneNumber: user.phoneNumber,
         avatarUrl: user.avatarUrl,
-        status: 'ONLINE',
+        status: user.status || 'OFFLINE',
       },
       token,
       socketToken,
@@ -314,26 +311,42 @@ export const getOnlineContacts = async (userId) => {
       });
     });
 
-    // Get user details
+    // Only include contacts that are actually online via Presence
     const contacts = await prisma.user.findMany({
       where: {
         id: { in: Array.from(contactIds) },
+        presences: { some: { isOnline: true } },
       },
       select: {
         id: true,
         username: true,
         email: true,
         avatarUrl: true,
-        status: true,
         lastSeen: true,
+        presences: {
+          select: { isOnline: true, status: true, statusMessage: true, lastActive: true },
+          take: 1,
+        },
       },
-      orderBy: [
-        { status: 'asc' }, // ONLINE users first
-        { lastSeen: 'desc' },
-      ],
+      orderBy: { updatedAt: 'desc' },
     });
 
-    return contacts;
+    // Map to a flatter shape and prefer presence.status
+    const normalized = contacts.map((u) => {
+      const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
+      return {
+        id: u.id,
+        username: u.username,
+        email: u.email,
+        avatarUrl: u.avatarUrl,
+        status: presence?.status || 'ONLINE',
+        lastSeen: u.lastSeen || presence?.lastActive,
+        statusMessage: presence?.statusMessage,
+        isOnline: presence?.isOnline === true,
+      };
+    });
+
+    return normalized;
   } catch (error) {
     logger.error('Error getting online contacts:', error);
     throw error;

@@ -76,6 +76,7 @@ export const initializeSocketIO = async (httpServer) => {
             userId: socket.userId,
             username: socket.user?.username,
             status: 'ONLINE',
+            isOnline: true,
             device: presenceData.device,
             location: presenceData.location,
             lastSeen: new Date()
@@ -112,6 +113,7 @@ export const initializeSocketIO = async (httpServer) => {
             userId: socket.userId,
             username: socket.user?.username,
             status: 'OFFLINE',
+            isOnline: false,
             lastSeen: new Date()
           });
           
