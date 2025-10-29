@@ -311,11 +311,15 @@ export const getOnlineContacts = async (userId) => {
       });
     });
 
-    // Only include contacts that are actually online via Presence
+    // If user has no contacts from rooms, return empty array
+    if (contactIds.size === 0) {
+      return [];
+    }
+
+    // Get all contacts first, then filter to only online ones
     const contacts = await prisma.user.findMany({
       where: {
         id: { in: Array.from(contactIds) },
-        presences: { some: { isOnline: true } },
       },
       select: {
         id: true,
@@ -331,20 +335,23 @@ export const getOnlineContacts = async (userId) => {
       orderBy: { updatedAt: 'desc' },
     });
 
-    // Map to a flatter shape and prefer presence.status
-    const normalized = contacts.map((u) => {
-      const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
-      return {
-        id: u.id,
-        username: u.username,
-        email: u.email,
-        avatarUrl: u.avatarUrl,
-        status: presence?.status || 'ONLINE',
-        lastSeen: u.lastSeen || presence?.lastActive,
-        statusMessage: presence?.statusMessage,
-        isOnline: presence?.isOnline === true,
-      };
-    });
+    // Map to a flatter shape and filter to only online contacts
+    const normalized = contacts
+      .map((u) => {
+        const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
+        const isOnline = presence?.isOnline === true;
+        return {
+          id: u.id,
+          username: u.username,
+          email: u.email,
+          avatarUrl: u.avatarUrl,
+          status: presence?.status || (isOnline ? 'ONLINE' : 'OFFLINE'),
+          lastSeen: u.lastSeen || presence?.lastActive,
+          statusMessage: presence?.statusMessage,
+          isOnline,
+        };
+      })
+      .filter((c) => c.isOnline === true); // Only return online contacts
 
     return normalized;
   } catch (error) {
