@@ -598,9 +598,7 @@ export const setupRoomHandlers = (io, socket) => {
       }
 
       // Check if user is already a participant
-      let participant = room.participants.find(
-        (p) => p.userId === socket.userId
-      );
+      let participant = room.participants.find((p) => p.userId === socket.userId);
 
       if (!participant) {
         // Add user as participant
@@ -609,15 +607,25 @@ export const setupRoomHandlers = (io, socket) => {
             userId: socket.userId,
             roomId: room.id,
             role: 'MEMBER',
+            joinedAt: new Date(),
+            leftAt: null,
           },
-          include: {
-            user: true,
-          },
+          include: { user: true },
+        });
+      } else if (participant.leftAt) {
+        // Rejoin: clear leftAt and refresh joinedAt
+        participant = await prisma.roomParticipant.update({
+          where: { id: participant.id },
+          data: { leftAt: null, joinedAt: new Date() },
+          include: { user: true },
         });
       }
 
-      // Join Socket.IO room
-      socket.join(roomId);
+      // If already in socket.io room (idempotent), skip join
+      const alreadyInRoom = socket.rooms.has(roomId);
+      if (!alreadyInRoom) {
+        socket.join(roomId);
+      }
 
       // Update room with new participant
       const updatedRoom = await prisma.room.findUnique({
@@ -637,11 +645,13 @@ export const setupRoomHandlers = (io, socket) => {
         joinedBy: socket.user,
       });
 
-      // Notify other participants
-      socket.to(roomId).emit(SocketEvents.PARTICIPANT_JOINED, {
-        participant,
-        room: updatedRoom,
-      });
+      // Notify other participants only on first socket join to avoid duplicate joins per user
+      if (!alreadyInRoom) {
+        socket.to(roomId).emit(SocketEvents.PARTICIPANT_JOINED, {
+          participant,
+          room: updatedRoom,
+        });
+      }
 
       logger.info(`User ${socket.user.username} joined room ${roomId}`);
     } catch (error) {
@@ -666,33 +676,38 @@ export const setupRoomHandlers = (io, socket) => {
         });
       }
 
-      // Update participant's leftAt timestamp
-      const participant = await prisma.roomParticipant.findFirst({
-        where: {
-          roomId,
-          userId: socket.userId,
-        },
-      });
+      // Leave this socket from the room
+      const wasInRoom = socket.rooms.has(roomId);
+      if (wasInRoom) {
+        socket.leave(roomId);
+      }
 
-      if (participant) {
-        await prisma.roomParticipant.update({
-          where: { id: participant.id },
-          data: { leftAt: new Date() },
+      // After leaving, check if the user still has any sockets in the room
+      const socketsInRoom = await io.in(roomId).fetchSockets();
+      const userStillInRoom = socketsInRoom.some((s) => s.userId === socket.userId);
+
+      if (!userStillInRoom) {
+        // Mark participant left only when user has no remaining sockets in the room
+        const participant = await prisma.roomParticipant.findFirst({
+          where: { roomId, userId: socket.userId },
+        });
+        if (participant && !participant.leftAt) {
+          await prisma.roomParticipant.update({
+            where: { id: participant.id },
+            data: { leftAt: new Date() },
+          });
+        }
+
+        // Notify others that this user left the room entirely
+        socket.to(roomId).emit(SocketEvents.PARTICIPANT_LEFT, {
+          userId: socket.userId,
+          username: socket.user.username,
+          roomId,
         });
       }
 
-      // Leave Socket.IO room
-      socket.leave(roomId);
-
-      // Notify user
+      // Notify this socket
       socket.emit(SocketEvents.ROOM_LEFT, { roomId });
-
-      // Notify other participants
-      socket.to(roomId).emit(SocketEvents.PARTICIPANT_LEFT, {
-        userId: socket.userId,
-        username: socket.user.username,
-        roomId,
-      });
 
       logger.info(`User ${socket.user.username} left room ${roomId}`);
     } catch (error) {

@@ -2,7 +2,7 @@
  * Room Page
  * Main WebRTC room interface
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import useAuthStore from '../store/useAuthStore.js';
 import { useMediaStream } from '../hooks/useMediaStream.js';
@@ -26,13 +26,21 @@ const Room = () => {
   const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
   const [participants, setParticipants] = useState([]);
+  const participantsRef = useRef([]);
+  const setParticipantsSafe = (updater) => {
+    setParticipants((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      participantsRef.current = next;
+      return next;
+    });
+  };
   const { emit, on, off } = useSocketStore();
 
   useEffect(() => {
     initializeStream();
   }, [initializeStream]);
 
-  // Ensure backend join + socket join on mount
+  // Ensure backend join + socket join on mount; hydrate participants from server payloads
   useEffect(() => {
     if (!roomId) return;
     const doJoin = async () => {
@@ -45,23 +53,73 @@ const Room = () => {
     };
     doJoin();
 
-    const handleParticipantJoined = (data) => {
-      // Placeholder to extend with remote streams via SFU
-      // We can load participants list here if sent from server
+    const upsertParticipant = (p) => {
+      setParticipantsSafe((prev) => {
+        const idx = prev.findIndex((x) => (x.id || x.userId) === (p.id || p.userId));
+        if (idx >= 0) {
+          const copy = prev.slice();
+          copy[idx] = { ...copy[idx], ...p };
+          return copy;
+        }
+        return [...prev, p];
+      });
     };
+
+    const removeParticipant = (id) => {
+      setParticipantsSafe((prev) => prev.filter((x) => (x.id || x.userId) !== id));
+    };
+
+    const handleRoomJoined = (payload) => {
+      const room = payload?.room;
+      const serverParticipants = (room?.participants || []).map((p) => ({
+        id: p.user?.id || p.id,
+        userId: p.user?.id || p.id,
+        name: p.user?.username || p.username,
+        avatarUrl: p.user?.avatarUrl || p.avatarUrl,
+      }));
+      if (serverParticipants.length) {
+        setParticipantsSafe((prev) => {
+          // preserve local stream for self if present
+          const byId = new Map(prev.map((x) => [x.userId || x.id, x]));
+          return serverParticipants.map((sp) => ({ ...byId.get(sp.userId) , ...sp }));
+        });
+      }
+    };
+
+    const handleParticipantJoined = (data) => {
+      const p = data?.participant;
+      if (!p) return;
+      upsertParticipant({
+        id: p.user?.id || p.id,
+        userId: p.user?.id || p.id,
+        name: p.user?.username || p.username,
+        avatarUrl: p.user?.avatarUrl || p.avatarUrl,
+      });
+    };
+
+    const handleParticipantLeft = (data) => {
+      const id = data?.userId;
+      if (!id) return;
+      removeParticipant(id);
+    };
+
+    on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
     on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+    on(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
 
     return () => {
       emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
       roomApi.leaveRoom(roomId).catch(() => {});
+      off(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
       off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+      off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
     };
   }, [roomId, emit, on, off]);
 
   // Add current user to participants
   useEffect(() => {
     if (localStream && user) {
-      setParticipants([
+      setParticipantsSafe([
         {
           userId: user.id,
           name: user.username,

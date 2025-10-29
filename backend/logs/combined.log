@@ -108,3 +108,1100 @@
 2025-10-29 15:02:33 [info]: 🚀 Server running on port 5000
 2025-10-29 15:02:33 [info]: 📡 Socket.IO ready for connections
 2025-10-29 15:02:33 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 15:02:34 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:02:34 [info]: Socket connected: alice (FkeamjS57uOM6l0_AAAB)
+2025-10-29 15:02:34 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:02:34 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:02:34 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:02:35 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:02:35 [info]: Socket connected: alice (zmaOrgTAEWOCQZifAAAD)
+2025-10-29 15:02:35 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:02:35 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:02:35 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:02:54 [info]: Socket disconnected: alice (transport close)
+2025-10-29 15:02:54 [info]: Socket disconnected: alice (transport close)
+2025-10-29 15:02:54 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> OFFLINE
+2025-10-29 15:02:55 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> OFFLINE
+2025-10-29 15:02:58 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:02:58 [info]: User logged in: diana
+2025-10-29 15:02:58 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:02:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:02:58 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:02:58 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:03:43 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:03:44 [info]: User logged in: bob
+2025-10-29 15:03:44 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:03:44 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:03:44 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:03:44 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:03 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:03 [info]: User logged in: alice
+2025-10-29 15:04:03 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:03 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:03 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:03 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:23 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:23 [info]: User logged in: diana
+2025-10-29 15:04:24 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:24 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:24 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:24 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Room created: cmhby7gli0008vz4kip628gi0
+2025-10-29 15:04:52 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhby7gli0008vz4kip628gi0","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7gli0008vz4kip628gi0/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7gli0008vz4kip628gi0/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7gli0008vz4kip628gi0/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:04:52 [info]: Socket connected: diana (ADHUZsuR9efs7cYWAAAG)
+2025-10-29 15:04:52 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:04:52 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhby7gli0008vz4kip628gi0","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:52 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhby7gli0008vz4kip628gi0
+2025-10-29 15:04:52 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:04:52 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:04:53 [info]: User diana joined room cmhby7gli0008vz4kip628gi0
+2025-10-29 15:04:53 [info]: User diana joined room cmhby7gli0008vz4kip628gi0
+2025-10-29 15:04:59 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:59 [info]: Room created: cmhby7lz8000dvz4kvth066n1
+2025-10-29 15:04:59 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhby7lz8000dvz4kvth066n1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7lz8000dvz4kvth066n1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7lz8000dvz4kvth066n1/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:04:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7lz8000dvz4kvth066n1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:00 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhby7lz8000dvz4kvth066n1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:00 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:05:00 [info]: Socket connected: alice (m5Yqkmo0tAd9R0H9AAAJ)
+2025-10-29 15:05:00 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:05:00 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhby7lz8000dvz4kvth066n1
+2025-10-29 15:05:00 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:05:00 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:05:05 [info]: User diana left room cmhby7gli0008vz4kip628gi0
+2025-10-29 15:05:05 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7gli0008vz4kip628gi0/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:05 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:05 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:05 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhby7gli0008vz4kip628gi0
+2025-10-29 15:05:05 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:05 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:16 [info]: User alice left room cmhby7lz8000dvz4kvth066n1
+2025-10-29 15:05:16 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhby7lz8000dvz4kvth066n1/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:16 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:16 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhby7lz8000dvz4kvth066n1
+2025-10-29 15:05:16 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:16 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:05:17 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:06:15 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:06:15 [info]: User logged in: bob
+2025-10-29 15:06:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:06:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:06:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:06:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:12 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:13 [info]: User logged in: eve
+2025-10-29 15:08:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Room created: cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:30 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyc4re000ivz4kmnyxi7lp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyc4re000ivz4kmnyxi7lp/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyc4re000ivz4kmnyxi7lp/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyc4re000ivz4kmnyxi7lp/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyc4re000ivz4kmnyxi7lp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:30 [info]: Socket authenticated: eve (cmhamnj2y0003vzxke37ryy6s)
+2025-10-29 15:08:30 [info]: Socket connected: eve (izzvGf1QI9c9SWMtAAAM)
+2025-10-29 15:08:30 [debug]: User eve joined personal room: user:cmhamnj2y0003vzxke37ryy6s
+2025-10-29 15:08:30 [info]: User cmhamnj2y0003vzxke37ryy6s left room cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:30 [debug]: Presence updated: cmhamnj2y0003vzxke37ryy6s -> ONLINE
+2025-10-29 15:08:30 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:08:31 [info]: User eve joined room cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:31 [info]: User eve joined room cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:47 [info]: User eve left room cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:47 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyc4re000ivz4kmnyxi7lp/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:47 [info]: User cmhamnj2y0003vzxke37ryy6s left room cmhbyc4re000ivz4kmnyxi7lp
+2025-10-29 15:08:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:48 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:56 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:08:56 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:32 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:32 [info]: User logged in: charlie
+2025-10-29 15:09:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:32 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:32 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:09:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:08 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:08 [info]: Room created: cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:09 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbye8i6000nvz4kqnrqfybo","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:09 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbye8i6000nvz4kqnrqfybo/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:09 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbye8i6000nvz4kqnrqfybo/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:09 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbye8i6000nvz4kqnrqfybo/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:09 [info]: Socket authenticated: charlie (cmhamnj2j0002vzxkmwv0k1a5)
+2025-10-29 15:10:09 [info]: Socket connected: charlie (rkmDIGt7Gle63cJvAAAP)
+2025-10-29 15:10:09 [debug]: User charlie joined personal room: user:cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:10:09 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:09 [debug]: Presence updated: cmhamnj2j0002vzxkmwv0k1a5 -> ONLINE
+2025-10-29 15:10:09 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:10:09 [info]: User charlie joined room cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:09 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbye8i6000nvz4kqnrqfybo","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:09 [info]: User charlie joined room cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:11 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbye8i6000nvz4kqnrqfybo/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:11 [info]: User charlie left room cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:11 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbye8i6000nvz4kqnrqfybo
+2025-10-29 15:10:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:12 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:18 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:18 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:23 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:23 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:29 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:29 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:34 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:34 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:49 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:10:49 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: User eve left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:01 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: User cmhamnj2y0003vzxke37ryy6s left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:01 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:01 [info]: User eve joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:01 [info]: User eve joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:08 [debug]: User eve is typing in room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:09 [debug]: Message sent by eve in room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:13 [info]: User eve left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:13 [info]: User cmhamnj2y0003vzxke37ryy6s left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 15:11:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:14 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:19 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:11:19 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:30 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 15:12:37 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: Room created: cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:12:37 [info]: Call started: cmhbyhf2k000yvz4kmiare9vk
+2025-10-29 15:12:37 [info]: Push notification to cmhamnj2y0004vzxkh4w0mzbs: {"type":"incoming_call","title":"Incoming Call","body":"charlie is calling","data":{"callId":"cmhbyhf2k000yvz4kmiare9vk","callerName":"charlie","callType":"VOICE"}}
+2025-10-29 15:12:37 [info]: SMS notification to cmhamnj2y0004vzxkh4w0mzbs: You have an incoming call from charlie
+2025-10-29 15:12:37 [info]: Incoming call notification sent to cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:12:37 [info]: Call started: cmhbyhf2k000yvz4kmiare9vk by charlie
+2025-10-29 15:12:37 [info]: Starting recording for call cmhbyhf2k000yvz4kmiare9vk
+2025-10-29 15:12:37 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:12:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyhf22000uvz4kxnfm9ij7","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: Media stream created: cmhbyhf470010vz4kaziwxsf4
+2025-10-29 15:12:37 [info]: Recording started: rec_cmhbyhf2k000yvz4kmiare9vk_1761739957437 for call cmhbyhf2k000yvz4kmiare9vk
+2025-10-29 15:12:37 [debug]: Recording started for call cmhbyhf2k000yvz4kmiare9vk: rec_cmhbyhf2k000yvz4kmiare9vk_1761739957437
+2025-10-29 15:12:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyhf22000uvz4kxnfm9ij7","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:37 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:12:37 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:12:37 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:12:50 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: Room created: cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:12:50 [info]: Call started: cmhbyhp810015vz4k1hdgiusw
+2025-10-29 15:12:50 [info]: Push notification to cmhamnj2j0002vzxkmwv0k1a5: {"type":"incoming_call","title":"Incoming Call","body":"diana is calling","data":{"callId":"cmhbyhp810015vz4k1hdgiusw","callerName":"diana","callType":"VOICE"}}
+2025-10-29 15:12:50 [info]: SMS notification to cmhamnj2j0002vzxkmwv0k1a5: You have an incoming call from diana
+2025-10-29 15:12:50 [info]: Incoming call notification sent to cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:12:50 [info]: Call started: cmhbyhp810015vz4k1hdgiusw by diana
+2025-10-29 15:12:50 [info]: Starting recording for call cmhbyhp810015vz4k1hdgiusw
+2025-10-29 15:12:50 [info]: User diana left room cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:12:50 [info]: Media stream created: cmhbyhp8v0017vz4kk2nouzmj
+2025-10-29 15:12:50 [info]: Recording started: rec_cmhbyhp810015vz4k1hdgiusw_1761739970572 for call cmhbyhp810015vz4k1hdgiusw
+2025-10-29 15:12:50 [debug]: Recording started for call cmhbyhp810015vz4k1hdgiusw: rec_cmhbyhp810015vz4k1hdgiusw_1761739970572
+2025-10-29 15:12:50 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyhp750011vz4kftrb0hzr","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyhp750011vz4kftrb0hzr","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:12:50 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:12:50 [info]: User diana joined room cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:12:50 [info]: User diana joined room cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:13:20 [info]: Call status updated: cmhbyhp810015vz4k1hdgiusw -> ONGOING
+2025-10-29 15:13:20 [info]: Call accepted: cmhbyhp810015vz4k1hdgiusw by charlie
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:20 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:21 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:22 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:23 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:24 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie joined room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:25 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:26 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:27 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:27 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:28 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:13:54 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhf22000uvz4kxnfm9ij7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:54 [info]: User charlie left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:54 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:54 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:54 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyhf22000uvz4kxnfm9ij7
+2025-10-29 15:13:54 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:54 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:55 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Room created: cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:13:57 [info]: Call started: cmhbyj4xv001cvz4klgn3f7g5
+2025-10-29 15:13:57 [info]: Push notification to cmhamnj2y0004vzxkh4w0mzbs: {"type":"incoming_call","title":"Incoming Call","body":"charlie is calling","data":{"callId":"cmhbyj4xv001cvz4klgn3f7g5","callerName":"charlie","callType":"VOICE"}}
+2025-10-29 15:13:57 [info]: SMS notification to cmhamnj2y0004vzxkh4w0mzbs: You have an incoming call from charlie
+2025-10-29 15:13:57 [info]: Incoming call notification sent to cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:13:57 [info]: Call started: cmhbyj4xv001cvz4klgn3f7g5 by charlie
+2025-10-29 15:13:57 [info]: Starting recording for call cmhbyj4xv001cvz4klgn3f7g5
+2025-10-29 15:13:57 [info]: Media stream created: cmhbyj4z9001evz4ksa79opm7
+2025-10-29 15:13:57 [info]: Recording started: rec_cmhbyj4xv001cvz4klgn3f7g5_1761740037605 for call cmhbyj4xv001cvz4klgn3f7g5
+2025-10-29 15:13:57 [debug]: Recording started for call cmhbyj4xv001cvz4klgn3f7g5: rec_cmhbyj4xv001cvz4klgn3f7g5_1761740037605
+2025-10-29 15:13:57 [info]: User charlie left room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:13:57 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyj4wy0018vz4k1e8t3b2w","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyj4wy0018vz4k1e8t3b2w/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyj4wy0018vz4k1e8t3b2w/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyj4wy0018vz4k1e8t3b2w/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbyj4wy0018vz4k1e8t3b2w","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:13:57 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:13:57 [info]: User charlie joined room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:13:57 [info]: User charlie joined room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:14:04 [info]: Call status updated: cmhbyj4xv001cvz4klgn3f7g5 -> ONGOING
+2025-10-29 15:14:04 [info]: Call accepted: cmhbyj4xv001cvz4klgn3f7g5 by diana
+2025-10-29 15:14:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:04 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:04 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:04 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:04 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:14 [info]: User diana left room cmhbyhp750011vz4kftrb0hzr
+2025-10-29 15:14:14 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyhp750011vz4kftrb0hzr/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:14 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:14 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:14 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:14 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:14 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:14 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:14 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:14 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:14 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:15 [warn]: Rate limit exceeded for IP: ::1
+2025-10-29 15:14:34 [info]: Express app configured
+2025-10-29 15:14:34 [info]: Environment: development
+2025-10-29 15:14:34 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 15:14:35 [info]: ✅ Database connected successfully
+2025-10-29 15:14:36 [info]: ✅ Redis connected successfully
+2025-10-29 15:14:36 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 15:14:36 [info]: ✅ Socket.IO server initialized
+2025-10-29 15:14:36 [info]: 🚀 Server running on port 5000
+2025-10-29 15:14:36 [info]: 📡 Socket.IO ready for connections
+2025-10-29 15:14:36 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 15:14:36 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:14:36 [info]: Socket connected: alice (5lTm7UpGchgDMnIPAAAC)
+2025-10-29 15:14:36 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:14:36 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:14:36 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:14:36 [info]: Socket authenticated: eve (cmhamnj2y0003vzxke37ryy6s)
+2025-10-29 15:14:36 [info]: Socket connected: eve (WtR-XQyW0Mqaq1GoAAAD)
+2025-10-29 15:14:36 [debug]: User eve joined personal room: user:cmhamnj2y0003vzxke37ryy6s
+2025-10-29 15:14:36 [debug]: Presence updated: cmhamnj2y0003vzxke37ryy6s -> ONLINE
+2025-10-29 15:14:36 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:14:37 [info]: Socket authenticated: charlie (cmhamnj2j0002vzxkmwv0k1a5)
+2025-10-29 15:14:37 [info]: Socket connected: charlie (XoYU08FkzGaYwNEzAAAF)
+2025-10-29 15:14:37 [debug]: User charlie joined personal room: user:cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:14:37 [debug]: Presence updated: cmhamnj2j0002vzxkmwv0k1a5 -> ONLINE
+2025-10-29 15:14:37 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:14:38 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:14:38 [info]: Socket connected: diana (j3ExCcNIM8qfsw_IAAAH)
+2025-10-29 15:14:38 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:14:38 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:14:38 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:14:56 [info]: Socket disconnected: diana (transport close)
+2025-10-29 15:14:56 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> OFFLINE
+2025-10-29 15:14:58 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:58 [info]: User logged in: diana
+2025-10-29 15:14:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:14:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Room created: cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykk8o000avzrkcnm6as3m/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbykk8o000avzrkcnm6as3m","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykk8o000avzrkcnm6as3m/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykk8o000avzrkcnm6as3m/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:15:04 [info]: Socket connected: diana (rAJ4IodWP4ubnmT4AAAK)
+2025-10-29 15:15:04 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:15:04 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbykk8o000avzrkcnm6as3m","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:04 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:15:04 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:15:04 [info]: User diana joined room cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:04 [info]: User diana joined room cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:04 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:10 [info]: User charlie left room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:15:10 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbyj4wy0018vz4k1e8t3b2w/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:10 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:10 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbyj4wy0018vz4k1e8t3b2w
+2025-10-29 15:15:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:10 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:12 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:12 [info]: Room created: cmhbykr34000fvzrkf53iky99
+2025-10-29 15:15:12 [info]: Call started: cmhbykr3t000jvzrk6afb5odb
+2025-10-29 15:15:12 [info]: Push notification to cmhamnj2y0004vzxkh4w0mzbs: {"type":"incoming_call","title":"Incoming Call","body":"charlie is calling","data":{"callId":"cmhbykr3t000jvzrk6afb5odb","callerName":"charlie","callType":"VOICE"}}
+2025-10-29 15:15:12 [info]: SMS notification to cmhamnj2y0004vzxkh4w0mzbs: You have an incoming call from charlie
+2025-10-29 15:15:12 [info]: Incoming call notification sent to cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:15:12 [info]: Call started: cmhbykr3t000jvzrk6afb5odb by charlie
+2025-10-29 15:15:12 [info]: Starting recording for call cmhbykr3t000jvzrk6afb5odb
+2025-10-29 15:15:12 [info]: User charlie left room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:15:13 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbykr34000fvzrkf53iky99","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:13 [info]: Media stream created: cmhbykr4s000lvzrkwn98mihl
+2025-10-29 15:15:13 [info]: Recording started: rec_cmhbykr3t000jvzrk6afb5odb_1761740112984 for call cmhbykr3t000jvzrk6afb5odb
+2025-10-29 15:15:13 [debug]: Recording started for call cmhbykr3t000jvzrk6afb5odb: rec_cmhbykr3t000jvzrk6afb5odb_1761740112984
+2025-10-29 15:15:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykr34000fvzrkf53iky99/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykr34000fvzrkf53iky99/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykr34000fvzrkf53iky99/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:13 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbykr34000fvzrkf53iky99","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:13 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:15:13 [info]: User charlie joined room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:15:13 [info]: User charlie joined room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:15:17 [info]: Call status updated: cmhbykr3t000jvzrk6afb5odb -> CANCELLED
+2025-10-29 15:15:17 [info]: Call rejected: cmhbykr3t000jvzrk6afb5odb by diana
+2025-10-29 15:15:20 [info]: User diana left room cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykk8o000avzrkcnm6as3m/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:20 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:20 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:20 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhbykk8o000avzrkcnm6as3m
+2025-10-29 15:15:20 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:20 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:15:21 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:19:18 [info]: Express app configured
+2025-10-29 15:19:18 [info]: Environment: development
+2025-10-29 15:19:18 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 15:19:21 [info]: ✅ Database connected successfully
+2025-10-29 15:19:21 [info]: ✅ Redis connected successfully
+2025-10-29 15:19:21 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 15:19:21 [info]: ✅ Socket.IO server initialized
+2025-10-29 15:19:21 [info]: 🚀 Server running on port 5000
+2025-10-29 15:19:21 [info]: 📡 Socket.IO ready for connections
+2025-10-29 15:19:21 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 15:19:22 [info]: Socket authenticated: eve (cmhamnj2y0003vzxke37ryy6s)
+2025-10-29 15:19:22 [info]: Socket connected: eve (IVtXVLs0jLUhSXMvAAAC)
+2025-10-29 15:19:22 [debug]: User eve joined personal room: user:cmhamnj2y0003vzxke37ryy6s
+2025-10-29 15:19:22 [debug]: Presence updated: cmhamnj2y0003vzxke37ryy6s -> ONLINE
+2025-10-29 15:19:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:22 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:19:22 [info]: Socket connected: alice (ROe2dL62oPX1B3cwAAAD)
+2025-10-29 15:19:22 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:19:22 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:19:22 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:23 [info]: Socket authenticated: charlie (cmhamnj2j0002vzxkmwv0k1a5)
+2025-10-29 15:19:23 [info]: Socket connected: charlie (otJmxUP_jKLKlHpOAAAG)
+2025-10-29 15:19:23 [debug]: User charlie joined personal room: user:cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:19:23 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:19:23 [info]: Socket connected: diana (7QYK6uG3fm8lkzosAAAH)
+2025-10-29 15:19:23 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:19:23 [debug]: Presence updated: cmhamnj2j0002vzxkmwv0k1a5 -> ONLINE
+2025-10-29 15:19:23 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:23 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:19:23 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:33 [info]: Express app configured
+2025-10-29 15:19:33 [info]: Environment: development
+2025-10-29 15:19:33 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 15:19:35 [info]: ✅ Database connected successfully
+2025-10-29 15:19:35 [info]: ✅ Redis connected successfully
+2025-10-29 15:19:35 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 15:19:35 [info]: ✅ Socket.IO server initialized
+2025-10-29 15:19:35 [info]: 🚀 Server running on port 5000
+2025-10-29 15:19:35 [info]: 📡 Socket.IO ready for connections
+2025-10-29 15:19:35 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 15:19:35 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:19:35 [info]: Socket connected: diana (R0pGKfL69Jn6ukMzAAAC)
+2025-10-29 15:19:35 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:19:35 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:19:36 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:36 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:19:36 [info]: Socket connected: alice (r2Iyy-PM-tNEHtkVAAAD)
+2025-10-29 15:19:36 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:19:36 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:19:36 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:36 [info]: Socket authenticated: charlie (cmhamnj2j0002vzxkmwv0k1a5)
+2025-10-29 15:19:36 [info]: Socket connected: charlie (hZ6KNxe6uEGB-BDgAAAF)
+2025-10-29 15:19:36 [debug]: User charlie joined personal room: user:cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:19:36 [debug]: Presence updated: cmhamnj2j0002vzxkmwv0k1a5 -> ONLINE
+2025-10-29 15:19:36 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:19:37 [info]: Socket authenticated: eve (cmhamnj2y0003vzxke37ryy6s)
+2025-10-29 15:19:37 [info]: Socket connected: eve (jpfZ4pr_cwB1t4PoAAAH)
+2025-10-29 15:19:37 [debug]: User eve joined personal room: user:cmhamnj2y0003vzxke37ryy6s
+2025-10-29 15:19:37 [debug]: Presence updated: cmhamnj2y0003vzxke37ryy6s -> ONLINE
+2025-10-29 15:19:37 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:20:47 [info]: Express app configured
+2025-10-29 15:20:47 [info]: Environment: development
+2025-10-29 15:20:47 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 15:20:49 [info]: ✅ Database connected successfully
+2025-10-29 15:20:49 [info]: ✅ Redis connected successfully
+2025-10-29 15:20:49 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 15:20:49 [info]: ✅ Socket.IO server initialized
+2025-10-29 15:20:49 [info]: 🚀 Server running on port 5000
+2025-10-29 15:20:49 [info]: 📡 Socket.IO ready for connections
+2025-10-29 15:20:49 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 15:20:49 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 15:20:49 [info]: Socket connected: alice (jgJgqFaaraJG0XixAAAC)
+2025-10-29 15:20:49 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 15:20:49 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 15:20:49 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:20:49 [info]: Socket authenticated: charlie (cmhamnj2j0002vzxkmwv0k1a5)
+2025-10-29 15:20:49 [info]: Socket connected: charlie (ElhhKtO0EN2jxVheAAAD)
+2025-10-29 15:20:49 [debug]: User charlie joined personal room: user:cmhamnj2j0002vzxkmwv0k1a5
+2025-10-29 15:20:49 [debug]: Presence updated: cmhamnj2j0002vzxkmwv0k1a5 -> ONLINE
+2025-10-29 15:20:49 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:20:50 [info]: Socket authenticated: diana (cmhamnj2y0004vzxkh4w0mzbs)
+2025-10-29 15:20:50 [info]: Socket connected: diana (QV8F3iN9l--ZWqZrAAAF)
+2025-10-29 15:20:50 [debug]: User diana joined personal room: user:cmhamnj2y0004vzxkh4w0mzbs
+2025-10-29 15:20:50 [debug]: Presence updated: cmhamnj2y0004vzxkh4w0mzbs -> ONLINE
+2025-10-29 15:20:50 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:20:51 [info]: Socket authenticated: eve (cmhamnj2y0003vzxke37ryy6s)
+2025-10-29 15:20:51 [info]: Socket connected: eve (WZjX_ywmTjlvdfkiAAAH)
+2025-10-29 15:20:51 [debug]: User eve joined personal room: user:cmhamnj2y0003vzxke37ryy6s
+2025-10-29 15:20:51 [debug]: Presence updated: cmhamnj2y0003vzxke37ryy6s -> ONLINE
+2025-10-29 15:20:51 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 15:20:55 [info]: User charlie left room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:20:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykr34000fvzrkf53iky99/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:20:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbykr34000fvzrkf53iky99/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:20:55 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbykr34000fvzrkf53iky99","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 15:20:55 [info]: User charlie joined room cmhbykr34000fvzrkf53iky99
+2025-10-29 15:20:56 [info]: User cmhamnj2j0002vzxkmwv0k1a5 left room cmhbykr34000fvzrkf53iky99
