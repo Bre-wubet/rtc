@@ -8,26 +8,44 @@ import logger from '../utils/logger.js';
 /**
  * Update user presence status
  * @param {string} userId - User ID
- * @param {boolean} isOnline - Online status
+ * @param {Object|boolean} presenceUpdate - Presence data or legacy boolean
+ *        When object: { isOnline, status, statusMessage, device, location, lastActive }
  */
-export const updatePresence = async (userId, isOnline) => {
+export const updatePresence = async (userId, presenceUpdate) => {
   try {
+    const isObjectPayload = typeof presenceUpdate === 'object' && presenceUpdate !== null;
+    const isOnline = isObjectPayload ? Boolean(presenceUpdate.isOnline) : Boolean(presenceUpdate);
+    const status = isObjectPayload
+      ? (presenceUpdate.status || (isOnline ? 'ONLINE' : 'OFFLINE'))
+      : (isOnline ? 'ONLINE' : 'OFFLINE');
+    const statusMessage = isObjectPayload ? presenceUpdate.statusMessage : undefined;
+    const device = isObjectPayload ? presenceUpdate.device : undefined;
+    const location = isObjectPayload ? presenceUpdate.location : undefined;
+    const lastActive = isObjectPayload && presenceUpdate.lastActive ? new Date(presenceUpdate.lastActive) : new Date();
+
     // Update or create presence record
     await prisma.presence.upsert({
       where: { userId },
       update: {
         isOnline,
-        lastActive: new Date(),
+        status,
+        statusMessage,
+        device,
+        location,
+        lastActive,
       },
       create: {
         userId,
         isOnline,
-        lastActive: new Date(),
+        status,
+        statusMessage,
+        device,
+        location,
+        lastActive,
       },
     });
 
     // Also update user status
-    const status = isOnline ? 'ONLINE' : 'OFFLINE';
     await prisma.user.update({
       where: { id: userId },
       data: {
@@ -36,7 +54,7 @@ export const updatePresence = async (userId, isOnline) => {
       },
     });
 
-    logger.debug(`Presence updated: ${userId} -> ${isOnline ? 'ONLINE' : 'OFFLINE'}`);
+    logger.debug(`Presence updated: ${userId} -> ${status}`);
   } catch (error) {
     logger.error('Error updating presence:', error);
     throw error;

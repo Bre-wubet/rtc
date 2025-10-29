@@ -48,6 +48,7 @@ export const SOCKET_EVENTS = {
   
   // Presence
   PRESENCE_UPDATE: 'presence_update',
+  PRESENCE_UPDATED: 'presence_updated',
   USER_STATUS_CHANGED: 'user_status_changed',
   
   // Screen Share

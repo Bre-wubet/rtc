@@ -14,8 +14,7 @@ import useCallStore from '../store/useCallStore.js';
 import VideoGrid from '../components/video/VideoGrid.jsx';
 import ControlsBar from '../components/video/ControlsBar.jsx';
 import ChatPanel from '../components/chat/ChatPanel.jsx';
-import VoiceCallButton from '../components/call/VoiceCallButton.jsx';
-import VideoCallButton from '../components/call/VideoCallButton.jsx';
+
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 
@@ -86,13 +85,11 @@ const Room = () => {
   }
   
   return (
-    <div className="h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Room Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
         <div className="font-semibold">Room: {roomId}</div>
         <div className="flex items-center gap-2">
-          <VoiceCallButton />
-          <VideoCallButton />
           <button
             onClick={() => navigator.clipboard.writeText(window.location.href)}
             className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"

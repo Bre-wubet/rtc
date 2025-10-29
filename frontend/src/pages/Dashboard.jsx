@@ -219,7 +219,7 @@ const Dashboard = () => {
   }), [rooms, contacts]);
 
   return (
-    <AppLayout title="Dashboard">
+    <AppLayout title="Let's Communicate">
       {/* Header row with connection + actions */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
@@ -245,8 +245,75 @@ const Dashboard = () => {
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+         {/* Contacts */}
+        <div className="lg:col-span-1">
+          <SectionCard
+            title={showAllContacts ? 'Contacts (from your rooms)' : 'Contacts'}
+            action={
+              <label className="flex items-center gap-2 text-xs">
+                <input
+                  type="checkbox"
+                  checked={showAllContacts}
+                  onChange={(e) => setShowAllContacts(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                Show all
+              </label>
+            }
+          >
+            <div className="mb-3 relative">
+              <input
+                type="text"
+                value={contactsQuery}
+                onChange={(e) => setContactsQuery(e.target.value)}
+                placeholder="Search contacts..."
+                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded"
+              />
+              <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            </div>
+            {contactsError && (
+              <div className="mb-3 text-sm text-red-600">{contactsError}</div>
+            )}
+            {isLoadingContacts ? (
+              <div className="space-y-2">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-12 bg-gray-100 rounded animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              filteredContacts && filteredContacts.length > 0 ? (
+                <div className="space-y-2">
+                  {filteredContacts.map((c) => (
+                    <div key={c.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3 min-w-0">
+                        <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{c.username}</p>
+                          <p className="text-xs text-gray-500 truncate">{(c.status || 'offline').replace('_', ' ').toLowerCase()}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <VoiceCallButton targetUserId={c.id} />
+                        <VideoCallButton targetUserId={c.id} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState
+                  title={contactsQuery ? 'No matches found' : 'No online contacts'}
+                  subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
+                  action={
+                    <Button variant="secondary" onClick={handleRefresh}>Refresh</Button>
+                  }
+                />
+              )
+            )}
+          </SectionCard>
+        </div>
         {/* Rooms (span 2 cols) */}
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-1">
           <SectionCard title="Your Rooms" action={
             <div className="hidden md:flex items-center gap-2">
               <Button variant="secondary" onClick={() => navigate('/rooms')}>Browse</Button>
@@ -310,75 +377,8 @@ const Dashboard = () => {
           </SectionCard>
         </div>
 
-        {/* Contacts */}
-        <div className="lg:col-span-1">
-          <SectionCard
-            title={showAllContacts ? 'Contacts (from your rooms)' : 'Online Contacts'}
-            action={
-              <label className="flex items-center gap-2 text-xs">
-                <input
-                  type="checkbox"
-                  checked={showAllContacts}
-                  onChange={(e) => setShowAllContacts(e.target.checked)}
-                  className="w-4 h-4"
-                />
-                Show all
-              </label>
-            }
-          >
-            <div className="mb-3 relative">
-              <input
-                type="text"
-                value={contactsQuery}
-                onChange={(e) => setContactsQuery(e.target.value)}
-                placeholder="Search contacts..."
-                className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded"
-              />
-              <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
-            </div>
-            {contactsError && (
-              <div className="mb-3 text-sm text-red-600">{contactsError}</div>
-            )}
-            {isLoadingContacts ? (
-              <div className="space-y-2">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-12 bg-gray-100 rounded animate-pulse" />
-                ))}
-              </div>
-            ) : (
-              filteredContacts && filteredContacts.length > 0 ? (
-                <div className="space-y-2">
-                  {filteredContacts.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
-                      <div className="flex items-center space-x-3 min-w-0">
-                        <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
-                        <div className="min-w-0">
-                          <p className="font-medium truncate">{c.username}</p>
-                          <p className="text-xs text-gray-500 truncate">{(c.status || 'offline').replace('_', ' ').toLowerCase()}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <VoiceCallButton targetUserId={c.id} />
-                        <VideoCallButton targetUserId={c.id} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <EmptyState
-                  title={contactsQuery ? 'No matches found' : 'No online contacts'}
-                  subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
-                  action={
-                    <Button variant="secondary" onClick={handleRefresh}>Refresh</Button>
-                  }
-                />
-              )
-            )}
-          </SectionCard>
-        </div>
-
         {/* Quick Actions */}
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-3 bottom-0 w-full">
           <SectionCard title="Quick Actions">
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
               <Button onClick={() => navigate('/create-room')} className="justify-start">

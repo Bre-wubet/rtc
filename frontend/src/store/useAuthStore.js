@@ -5,6 +5,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import authApi from '../api/authApi.js';
+import useSocketStore from './useSocketStore.js';
+import usePresenceStore from './usePresenceStore.js';
 
 const useAuthStore = create(
   persist(
@@ -74,6 +76,16 @@ const useAuthStore = create(
        * Logout user
        */
       logout: () => {
+        try {
+          const disconnect = useSocketStore.getState().disconnect;
+          if (typeof disconnect === 'function') disconnect();
+        } catch (_) {}
+
+        try {
+          const clearPresence = usePresenceStore.getState().clear;
+          if (typeof clearPresence === 'function') clearPresence();
+        } catch (_) {}
+
         sessionStorage.removeItem('token');
         sessionStorage.removeItem('socketToken');
         set({

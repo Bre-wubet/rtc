@@ -5,6 +5,7 @@
 import { useEffect } from 'react';
 import usePresenceStore from '../store/usePresenceStore.js';
 import { useSocket } from './useSocket.js';
+import { SOCKET_EVENTS } from '../utils/constants.js';
 
 export const usePresence = () => {
   const {
@@ -21,7 +22,7 @@ export const usePresence = () => {
   // Listen for presence updates
   useEffect(() => {
     const handlePresenceUpdated = (data) => {
-      const { userId, isOnline, status } = data;
+      const { userId, isOnline, status, lastSeen, statusMessage } = data || {};
 
       if (isOnline !== undefined) {
         if (isOnline) {
@@ -34,12 +35,21 @@ export const usePresence = () => {
       if (status) {
         updateUserStatus(userId, status);
       }
+
+      if (lastSeen) {
+        // optional: update last seen if provided
+        usePresenceStore.getState().updateLastSeen(userId, lastSeen);
+      }
+
+      if (statusMessage) {
+        usePresenceStore.getState().setUserStatusMessage(userId, statusMessage);
+      }
     };
 
-    on('presence_updated', handlePresenceUpdated);
+    on(SOCKET_EVENTS.PRESENCE_UPDATED, handlePresenceUpdated);
 
     return () => {
-      off('presence_updated', handlePresenceUpdated);
+      off(SOCKET_EVENTS.PRESENCE_UPDATED, handlePresenceUpdated);
     };
   }, [on, off, setUserOnline, setUserOffline, updateUserStatus]);
 

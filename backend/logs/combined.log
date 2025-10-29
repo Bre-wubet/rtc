@@ -6815,3 +6815,387 @@ Unknown argument `status`. Available options are marked with ?. {"name":"PrismaC
 2025-10-29 12:46:38 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
 2025-10-29 12:46:38 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
 2025-10-29 12:46:38 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 13:50:08 [info]: Express app configured
+2025-10-29 13:50:08 [info]: Environment: development
+2025-10-29 13:50:08 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 13:50:09 [info]: ✅ Database connected successfully
+2025-10-29 13:50:09 [info]: ✅ Redis connected successfully
+2025-10-29 13:50:09 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 13:50:09 [info]: ✅ Socket.IO server initialized
+2025-10-29 13:50:09 [info]: 🚀 Server running on port 5000
+2025-10-29 13:50:09 [info]: 📡 Socket.IO ready for connections
+2025-10-29 13:50:09 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 13:51:08 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 13:51:08 [info]: User logged in: alice
+2025-10-29 13:51:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 13:51:08 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 13:51:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 13:51:08 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:00:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:01:02 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:02 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:11 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:11 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:01:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:05:56 [info]: Incoming request {"method":"GET","url":"/api/auth/search?q=b&limit=20","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:10:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:15:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:15:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:43 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:44 [info]: User logged in: alice
+2025-10-29 14:19:44 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:44 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:44 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:44 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Room created: cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:19:51 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwlk9x0000vzm0ejl580f4","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwlk9x0000vzm0ejl580f4/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwlk9x0000vzm0ejl580f4/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwlk9x0000vzm0ejl580f4/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwlk9x0000vzm0ejl580f4","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:19:51 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 14:19:51 [info]: Socket connected: alice (V1MarAlpMljWdSPyAAAC)
+2025-10-29 14:19:51 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 14:19:51 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:19:51 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    lastActive: new Date("2025-10-29T11:19:51.771Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:19:51.771Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    lastActive: new Date(\"2025-10-29T11:19:51.771Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:19:51.771Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:72:11)"}
+2025-10-29 14:19:51 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    lastActive: new Date("2025-10-29T11:19:51.771Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:19:51.771Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    lastActive: new Date(\"2025-10-29T11:19:51.771Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:19:51.771Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:72:11)"}
+2025-10-29 14:19:51 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 14:19:51 [info]: User alice joined room cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:19:51 [info]: User alice joined room cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:20:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:20:09 [info]: User alice left room cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:20:09 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwlk9x0000vzm0ejl580f4/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:20:09 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:20:09 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:20:09 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwlk9x0000vzm0ejl580f4
+2025-10-29 14:20:09 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:20:09 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:20:10 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Room created: cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:20 [info]: Call started: cmhbwngvt0009vzm0wiqqrgo8
+2025-10-29 14:21:20 [info]: Push notification to cmhamnj2e0001vzxkvc2k4mmi: {"type":"incoming_call","title":"Incoming Call","body":"alice is calling","data":{"callId":"cmhbwngvt0009vzm0wiqqrgo8","callerName":"alice","callType":"VIDEO"}}
+2025-10-29 14:21:20 [info]: SMS notification to cmhamnj2e0001vzxkvc2k4mmi: You have an incoming call from alice
+2025-10-29 14:21:20 [info]: Incoming call notification sent to cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 14:21:20 [info]: Call started: cmhbwngvt0009vzm0wiqqrgo8 by alice
+2025-10-29 14:21:20 [info]: Starting recording for call cmhbwngvt0009vzm0wiqqrgo8
+2025-10-29 14:21:20 [info]: User alice left room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:20 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwnguo0005vzm084afmcjm","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Media stream created: cmhbwngxy000bvzm091wipwho
+2025-10-29 14:21:20 [info]: Recording started: rec_cmhbwngvt0009vzm0wiqqrgo8_1761736880512 for call cmhbwngvt0009vzm0wiqqrgo8
+2025-10-29 14:21:20 [debug]: Recording started for call cmhbwngvt0009vzm0wiqqrgo8: rec_cmhbwngvt0009vzm0wiqqrgo8_1761736880512
+2025-10-29 14:21:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnguo0005vzm084afmcjm/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnguo0005vzm084afmcjm/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnguo0005vzm084afmcjm/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwnguo0005vzm084afmcjm","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:20 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:20 [info]: User alice joined room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:20 [info]: User alice joined room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnguo0005vzm084afmcjm/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:24 [info]: User alice left room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:24 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:24 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:24 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwnguo0005vzm084afmcjm
+2025-10-29 14:21:24 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:24 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Room created: cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:40 [info]: User alice left room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:40 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwnwf0000cvzm0ojstvukq","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnwf0000cvzm0ojstvukq/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnwf0000cvzm0ojstvukq/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnwf0000cvzm0ojstvukq/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbwnwf0000cvzm0ojstvukq","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:40 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:40 [info]: User alice joined room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:40 [info]: User alice joined room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:44 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbwnwf0000cvzm0ojstvukq/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:44 [info]: User alice left room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:44 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbwnwf0000cvzm0ojstvukq
+2025-10-29 14:21:48 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:48 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:48 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:48 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:52 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:21:52 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:22:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:22:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:22:13 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:22:13 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:43 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:43 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:47 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:24:47 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:30:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:31:42 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:42 [info]: Room created: cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:31:42 [info]: Call started: cmhbx0t0h000jvzm0ulnley7z
+2025-10-29 14:31:42 [info]: Push notification to cmhamnj2e0001vzxkvc2k4mmi: {"type":"incoming_call","title":"Incoming Call","body":"alice is calling","data":{"callId":"cmhbx0t0h000jvzm0ulnley7z","callerName":"alice","callType":"VOICE"}}
+2025-10-29 14:31:42 [info]: SMS notification to cmhamnj2e0001vzxkvc2k4mmi: You have an incoming call from alice
+2025-10-29 14:31:42 [info]: Incoming call notification sent to cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 14:31:42 [info]: Call started: cmhbx0t0h000jvzm0ulnley7z by alice
+2025-10-29 14:31:42 [info]: Starting recording for call cmhbx0t0h000jvzm0ulnley7z
+2025-10-29 14:31:42 [info]: Media stream created: cmhbx0t1x000lvzm07iozvlpw
+2025-10-29 14:31:42 [info]: Recording started: rec_cmhbx0t0h000jvzm0ulnley7z_1761737502737 for call cmhbx0t0h000jvzm0ulnley7z
+2025-10-29 14:31:42 [debug]: Recording started for call cmhbx0t0h000jvzm0ulnley7z: rec_cmhbx0t0h000jvzm0ulnley7z_1761737502737
+2025-10-29 14:31:42 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbx0szb000fvzm0tbz27vm2","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:42 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbx0szb000fvzm0tbz27vm2/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:42 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbx0szb000fvzm0tbz27vm2/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:42 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbx0szb000fvzm0tbz27vm2/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:42 [info]: User alice joined room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:31:42 [info]: User alice left room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:31:43 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbx0szb000fvzm0tbz27vm2","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:31:43 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:31:43 [info]: User alice joined room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:32:00 [info]: User alice left room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:32:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbx0szb000fvzm0tbz27vm2/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:32:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:32:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:32:00 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbx0szb000fvzm0tbz27vm2
+2025-10-29 14:32:00 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:32:00 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:32:01 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:36:31 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:36:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:36:31 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:36:31 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:30 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:30 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:49 [info]: Socket disconnected: alice (transport close)
+2025-10-29 14:37:49 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: false,
+      status: "OFFLINE",
+      lastActive: new Date("2025-10-29T11:37:49.943Z")
+    },
+    lastActive: new Date("2025-10-29T11:37:49.943Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: false,
+      status: "OFFLINE",
+      lastActive: new Date("2025-10-29T11:37:49.943Z")
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:37:49.943Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: false,\n      status: \"OFFLINE\",\n      lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n    },\n    lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: false,\n      status: \"OFFLINE\",\n      lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:108:11)"}
+2025-10-29 14:37:49 [error]: Error handling disconnect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: false,
+      status: "OFFLINE",
+      lastActive: new Date("2025-10-29T11:37:49.943Z")
+    },
+    lastActive: new Date("2025-10-29T11:37:49.943Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: false,
+      status: "OFFLINE",
+      lastActive: new Date("2025-10-29T11:37:49.943Z")
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:37:49.943Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: false,\n      status: \"OFFLINE\",\n      lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n    },\n    lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: false,\n      status: \"OFFLINE\",\n      lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:37:49.943Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:108:11)"}
+2025-10-29 14:37:57 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:57 [info]: User logged in: alice
+2025-10-29 14:37:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:37:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:40:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:43:36 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:36 [info]: Room created: cmhbxg42l000ovzm01tg6yxgb
+2025-10-29 14:43:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbxg42l000ovzm01tg6yxgb","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbxg42l000ovzm01tg6yxgb/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbxg42l000ovzm01tg6yxgb/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbxg42l000ovzm01tg6yxgb","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:37 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbxg42l000ovzm01tg6yxgb/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:43:37 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbxg42l000ovzm01tg6yxgb
+2025-10-29 14:43:37 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 14:43:37 [info]: Socket connected: alice (koZlga7VOdTXjyAdAAAF)
+2025-10-29 14:43:37 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 14:43:37 [error]: Error updating presence: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    lastActive: new Date("2025-10-29T11:43:37.389Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:43:37.389Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    lastActive: new Date(\"2025-10-29T11:43:37.389Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:43:37.389Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:72:11)"}
+2025-10-29 14:43:37 [error]: Error updating presence on connect: 
+Invalid `prisma.presence.upsert()` invocation:
+
+{
+  where: {
+    userId: "cmhamnizm0000vzxk434ek2rd"
+  },
+  update: {
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    lastActive: new Date("2025-10-29T11:43:37.389Z")
+  },
+  create: {
+    userId: "cmhamnizm0000vzxk434ek2rd",
+    isOnline: {
+      isOnline: true,
+      status: "ONLINE",
+      device: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+      location: "::1"
+    },
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    lastActive: new Date("2025-10-29T11:43:37.389Z")
+  }
+}
+
+Argument `isOnline`: Invalid value provided. Expected Boolean, provided Object. {"name":"PrismaClientValidationError","clientVersion":"6.18.0","stack":"PrismaClientValidationError: \nInvalid `prisma.presence.upsert()` invocation:\n\n{\n  where: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\"\n  },\n  update: {\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    lastActive: new Date(\"2025-10-29T11:43:37.389Z\")\n  },\n  create: {\n    userId: \"cmhamnizm0000vzxk434ek2rd\",\n    isOnline: {\n      isOnline: true,\n      status: \"ONLINE\",\n      device: \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\",\n      location: \"::1\"\n    },\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    lastActive: new Date(\"2025-10-29T11:43:37.389Z\")\n  }\n}\n\nArgument `isOnline`: Invalid value provided. Expected Boolean, provided Object.\n    at Nn (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:32:1363)\n    at ei.handleRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6911)\n    at ei.handleAndLogRequestError (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6593)\n    at ei.request (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:124:6300)\n    at async a (D:\\My-Projects\\WebRtc-system\\backend\\generated\\prisma\\runtime\\library.js:133:9551)\n    at async updatePresence (file:///D:/My-Projects/WebRtc-system/backend/services/presenceService.js:16:5)\n    at async Namespace.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/index.js:72:11)"}
+2025-10-29 14:43:37 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 14:43:37 [info]: User alice joined room cmhbxg42l000ovzm01tg6yxgb
+2025-10-29 14:50:08 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 14:53:22 [info]: Express app configured
+2025-10-29 14:53:22 [info]: Environment: development
+2025-10-29 14:53:22 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 14:53:25 [info]: ✅ Database connected successfully
+2025-10-29 14:53:25 [info]: ✅ Redis connected successfully
+2025-10-29 14:53:25 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 14:53:25 [info]: ✅ Socket.IO server initialized
+2025-10-29 14:53:25 [info]: 🚀 Server running on port 5000
+2025-10-29 14:53:25 [info]: 📡 Socket.IO ready for connections
+2025-10-29 14:53:25 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 14:53:25 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 14:53:25 [info]: Socket connected: alice (ldBoAcZ60kqGWvSjAAAB)
+2025-10-29 14:53:25 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 14:53:25 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 14:53:25 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 14:53:50 [info]: User alice left room cmhbxg42l000ovzm01tg6yxgb
+2025-10-29 14:53:51 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbxg42l000ovzm01tg6yxgb/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 14:53:51 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbxg42l000ovzm01tg6yxgb
+2025-10-29 14:54:58 [info]: Express app configured
+2025-10-29 14:54:58 [info]: Environment: development
+2025-10-29 14:54:58 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 14:55:00 [info]: ✅ Database connected successfully
+2025-10-29 14:55:00 [info]: ✅ Redis connected successfully
+2025-10-29 14:55:00 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 14:55:00 [info]: ✅ Socket.IO server initialized
+2025-10-29 14:55:00 [info]: 🚀 Server running on port 5000
+2025-10-29 14:55:00 [info]: 📡 Socket.IO ready for connections
+2025-10-29 14:55:00 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 14:55:01 [info]: Socket authenticated: alice (cmhamnizm0000vzxk434ek2rd)
+2025-10-29 14:55:01 [info]: Socket connected: alice (zb8HANhVFPMiLgJcAAAB)
+2025-10-29 14:55:01 [debug]: User alice joined personal room: user:cmhamnizm0000vzxk434ek2rd
+2025-10-29 14:55:01 [debug]: Presence updated: cmhamnizm0000vzxk434ek2rd -> ONLINE
+2025-10-29 14:55:01 [debug]: SFU handlers skipped - Mediasoup not enabled
