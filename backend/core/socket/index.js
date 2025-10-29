@@ -52,8 +52,12 @@ export const initializeSocketIO = async (httpServer) => {
     io.on('connection', async (socket) => {
       logger.info(`Socket connected: ${socket.user?.username} (${socket.id})`);
 
-      // Update user presence to online with device information
+      // Join user's personal room for direct messaging/calling
       if (socket.userId) {
+        const userRoom = `user:${socket.userId}`;
+        socket.join(userRoom);
+        logger.debug(`User ${socket.user.username} joined personal room: ${userRoom}`);
+        
         try {
           const presenceData = {
             isOnline: true,

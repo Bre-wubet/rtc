@@ -35,7 +35,9 @@ export const setupCallHandlers = (io, socket) => {
 
       // Notify receiver if specified
       if (receiverId) {
-        socket.to(receiverId).emit(SocketEvents.INCOMING_CALL, {
+        // Emit to specific user's personal room (user joins this on connect)
+        const userRoom = `user:${receiverId}`;
+        io.to(userRoom).emit(SocketEvents.INCOMING_CALL, {
           call,
           from: socket.user,
         });
@@ -51,7 +53,7 @@ export const setupCallHandlers = (io, socket) => {
         }
       } else {
         // Broadcast to room
-        socket.to(roomId).emit(SocketEvents.INCOMING_CALL, {
+        io.to(roomId).emit(SocketEvents.INCOMING_CALL, {
           call,
           from: socket.user,
         });
