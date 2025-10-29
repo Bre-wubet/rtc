@@ -17,6 +17,7 @@ import ChatPanel from '../components/chat/ChatPanel.jsx';
 
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
+import AppLayout from '../components/layout/AppLayout.jsx';
 
 const Room = () => {
   const { roomId } = useParams();
@@ -143,6 +144,7 @@ const Room = () => {
   }
   
   return (
+    <AppLayout>
     <div className="min-h-screen flex flex-col">
       {/* Room Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
@@ -183,6 +185,7 @@ const Room = () => {
         />
       </div>
     </div>
+  </AppLayout>
   );
 };
 

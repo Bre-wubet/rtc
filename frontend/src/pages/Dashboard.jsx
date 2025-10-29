@@ -181,6 +181,23 @@ const Dashboard = () => {
     }
   };
 
+  const handleDeleteRoom = async (roomId) => {
+    if (!roomId) return;
+    const ok = window.confirm('Delete this room? This action cannot be undone.');
+    if (!ok) return;
+    try {
+      await roomApi.deleteRoom(roomId);
+      // Refresh rooms list after deletion
+      const list = await roomApi.getMyRooms();
+      setRooms(list || []);
+    } catch (error) {
+      const msg = error?.response?.data?.message || error?.message || 'Failed to delete room';
+      console.error('Error deleting room:', msg);
+      setRoomsError(msg);
+      alert(msg);
+    }
+  };
+
   // Debounced user search (server-side) to include offline contacts
   useEffect(() => {
     if (!contactsQuery) {
@@ -344,19 +361,24 @@ const Dashboard = () => {
                           <p className="font-medium truncate">{room.name || 'Untitled Room'}</p>
                           <p className="text-xs text-gray-500">{room.type}</p>
                         </div>
-                        <Button size="sm" onClick={() => handleJoinRoom(room.id)}>Join</Button>
+                        <div className="flex items-center gap-2">
+                          <Button size="sm" onClick={() => handleJoinRoom(room.id)}>Join</Button>
+                          {(room.participants || []).some(p => (p.user?.id || p.id) === user?.id && p.role === 'HOST') && (
+                            <Button size="sm" variant="danger" onClick={() => handleDeleteRoom(room.id)}>Delete</Button>
+                          )}
+                        </div>
                       </div>
                       {Array.isArray(room.participants) && room.participants.length > 0 ? (
                         <div className="flex -space-x-2 mt-1">
-                          {room.participants.slice(0, 5).map((p, idx) => {
+                          {room.participants.filter(p => !p.leftAt).slice(0, 5).map((p, idx) => {
                             const userId = p.user?.id || p.id;
                             const uniqueKey = `${room.id}-${userId}-${idx}`;
                             return (
                               <Avatar key={uniqueKey} src={(p.user?.avatarUrl || p.avatarUrl)} name={(p.user?.username || p.username)} size="xs" status={(p.user?.status || p.status)} />
                             );
                           })}
-                          {room.participants.length > 5 && (
-                            <div className="w-6 h-6 rounded-full bg-gray-100 text-xs flex items-center justify-center border">+{room.participants.length - 5}</div>
+                          {room.participants.filter(p => !p.leftAt).length > 5 && (
+                            <div className="w-6 h-6 rounded-full bg-gray-100 text-xs flex items-center justify-center border">+{room.participants.filter(p => !p.leftAt).length - 5}</div>
                           )}
                         </div>
                       ) : (

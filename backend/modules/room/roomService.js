@@ -71,12 +71,7 @@ export const getUserRooms = async (userId) => {
   try {
     const rooms = await prisma.room.findMany({
       where: {
-        participants: {
-          some: {
-            userId,
-            leftAt: null,
-          },
-        },
+        participants: { some: { userId } },
       },
       include: {
         participants: {
@@ -171,9 +166,29 @@ export const deleteRoom = async (roomId, userId) => {
       throw new Error('Only room host can delete the room');
     }
 
-    // Delete room (cascade will handle participants and messages)
-    await prisma.room.delete({
-      where: { id: roomId },
+    // Manually cascade delete dependent data to satisfy FK constraints
+    await prisma.$transaction(async (tx) => {
+      // Delete media streams related to calls in this room
+      const calls = await tx.call.findMany({
+        where: { roomId },
+        select: { id: true },
+      });
+      const callIds = calls.map((c) => c.id);
+      if (callIds.length > 0) {
+        await tx.mediaStream.deleteMany({ where: { callId: { in: callIds } } });
+      }
+
+      // Delete calls in this room
+      await tx.call.deleteMany({ where: { roomId } });
+
+      // Delete messages in this room (MessageRead will cascade from Message)
+      await tx.message.deleteMany({ where: { roomId } });
+
+      // Delete participants in this room
+      await tx.roomParticipant.deleteMany({ where: { roomId } });
+
+      // Finally delete the room
+      await tx.room.delete({ where: { id: roomId } });
     });
 
     logger.info(`Room deleted: ${roomId}`);
