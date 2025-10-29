@@ -26,22 +26,40 @@ const useSocketStore = create((set, get) => {
     });
 
     socket.on('connect', async () => {
-      set({ isConnected: true, error: null });
-      console.log('Socket connected:', socket.id);
+      try {
+        set({ isConnected: true, error: null });
+        console.log('Socket connected:', socket?.id || 'unknown');
+      } catch (error) {
+        console.error('Error in socket connect handler:', error);
+      }
     });
 
     socket.on('disconnect', async (reason) => {
-      set({ isConnected: false });
-      console.log('Socket disconnected:', reason);
+      try {
+        set({ isConnected: false });
+        console.log('Socket disconnected:', reason);
+      } catch (error) {
+        console.error('Error in socket disconnect handler:', error);
+      }
     });
 
     socket.on('connect_error', (error) => {
-      set({ error: error.message, isConnected: false });
-      console.error('Socket connection error:', error);
+      try {
+        set({ error: error?.message || 'Connection failed', isConnected: false });
+        console.error('Socket connection error:', error);
+      } catch (err) {
+        console.error('Error in socket connect_error handler:', err);
+      }
     });
 
     socket.on('authenticated', (data) => {
-      set({ userId: data.userId });
+      try {
+        if (data?.userId) {
+          set({ userId: data.userId });
+        }
+      } catch (error) {
+        console.error('Error in socket authenticated handler:', error);
+      }
     });
 
     set({ socket });
@@ -49,15 +67,19 @@ const useSocketStore = create((set, get) => {
   };
 
   const disconnect = () => {
-    if (socket) {
-      socket.disconnect();
+    if (socket && socket.connected) {
+      try {
+        socket.disconnect();
+      } catch (error) {
+        console.error('Error disconnecting socket:', error);
+      }
       socket = null;
       set({ socket: null, isConnected: false });
     }
   };
 
   const emit = (event, data) => {
-    if (socket?.connected) {
+    if (socket && socket.connected) {
       socket.emit(event, data);
     }
   };
@@ -73,13 +95,13 @@ const useSocketStore = create((set, get) => {
   };
 
   const on = (event, callback) => {
-    if (socket) {
+    if (socket && socket.connected) {
       socket.on(event, callback);
     }
   };
 
   const off = (event, callback) => {
-    if (socket) {
+    if (socket && socket.connected) {
       socket.off(event, callback);
     }
   };

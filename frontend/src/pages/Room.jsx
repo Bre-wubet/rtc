@@ -89,7 +89,17 @@ const Room = () => {
   useEffect(() => {
     if (localStream && user) {
       setParticipants(prev => {
-        const others = (prev || []).filter(p => (p.user?.id || p.userId) !== user.id);
+        const userId = user.id;
+        // Filter out duplicates of current user and other users
+        const uniqueMap = new Map();
+        const others = (prev || []).filter(p => {
+          const pUserId = p.user?.id || p.userId;
+          if (pUserId === userId) return false;
+          if (uniqueMap.has(pUserId)) return false;
+          uniqueMap.set(pUserId, true);
+          return true;
+        });
+        
         return [
           ...others,
           {

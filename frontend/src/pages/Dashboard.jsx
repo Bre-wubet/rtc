@@ -234,7 +234,7 @@ const Dashboard = () => {
       </div>
 
       {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Rooms (span 2 cols) */}
         <div className="lg:col-span-2">
           <SectionCard title="Your Rooms" action={
@@ -246,17 +246,20 @@ const Dashboard = () => {
               <div className="mb-3 text-sm text-red-600">{roomsError}</div>
             )}
             {isLoadingRooms ? (
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 xl:grid-cols-2 gap-4">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="h-28 rounded-lg bg-gray-100 animate-pulse" />
                 ))}
               </div>
             ) : (
               rooms && rooms.length > 0 ? (
-                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                  {rooms.map((room) => (
+                <div className="grid sm:grid-cols-2 xl:grid-cols-2 gap-4">
+                  {rooms.map((room, roomIdx) => {
+                    // Create a unique key that includes room data to prevent duplicates
+                    const uniqueKey = `room-${room.id}-${roomIdx}`;
+                    return (
                     <div
-                      key={room.id}
+                      key={uniqueKey}
                       className="p-4 border rounded-lg hover:shadow-sm transition flex flex-col gap-2"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -268,9 +271,13 @@ const Dashboard = () => {
                       </div>
                       {Array.isArray(room.participants) && room.participants.length > 0 ? (
                         <div className="flex -space-x-2 mt-1">
-                          {room.participants.slice(0, 5).map((p, idx) => (
-                            <Avatar key={idx} src={(p.user?.avatarUrl || p.avatarUrl)} name={(p.user?.username || p.username)} size="xs" status={(p.user?.status || p.status)} />
-                          ))}
+                          {room.participants.slice(0, 5).map((p, idx) => {
+                            const userId = p.user?.id || p.id;
+                            const uniqueKey = `${room.id}-${userId}-${idx}`;
+                            return (
+                              <Avatar key={uniqueKey} src={(p.user?.avatarUrl || p.avatarUrl)} name={(p.user?.username || p.username)} size="xs" status={(p.user?.status || p.status)} />
+                            );
+                          })}
                           {room.participants.length > 5 && (
                             <div className="w-6 h-6 rounded-full bg-gray-100 text-xs flex items-center justify-center border">+{room.participants.length - 5}</div>
                           )}
@@ -279,7 +286,8 @@ const Dashboard = () => {
                         <p className="text-xs text-gray-400">No participants yet</p>
                       )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <EmptyState

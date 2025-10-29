@@ -30,13 +30,18 @@ const VideoGrid = ({ participants = [], className, onTileClick }) => {
         className
       )}
     >
-      {participants.map((participant, index) => (
-        <VideoTile
-          key={participant?.user?.id || participant.userId || participant.id || `p-${index}`}
-          participant={participant}
-          onClick={onTileClick}
-        />
-      ))}
+      {participants.map((participant, index) => {
+        // Generate a truly unique key to prevent duplicates
+        const userId = participant?.user?.id || participant.userId || participant.id;
+        const uniqueKey = userId ? `user-${userId}` : `participant-${index}`;
+        return (
+          <VideoTile
+            key={uniqueKey}
+            participant={participant}
+            onClick={onTileClick}
+          />
+        );
+      })}
     </div>
   );
 };

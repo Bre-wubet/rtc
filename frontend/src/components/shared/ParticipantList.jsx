@@ -58,9 +58,11 @@ const ParticipantList = ({ participants = [], roomId }) => {
       </div>
       
       <div className="divide-y max-h-96 overflow-y-auto">
-        {participants.map((participant) => {
+        {participants.map((participant, idx) => {
           const user = participant.user || participant;
           const userId = user.id;
+          // Create unique key combining user ID and index to prevent duplicates
+          const uniqueKey = userId ? `user-${userId}` : `participant-${idx}`;
           const status = getUserStatus(userId);
           const statusMessage = getUserStatusMessage(userId);
           const lastSeen = getLastSeen(userId);
@@ -68,7 +70,7 @@ const ParticipantList = ({ participants = [], roomId }) => {
           
           return (
             <div
-              key={userId}
+              key={uniqueKey}
               className="p-3 hover:bg-gray-50 transition-colors"
             >
               <div className="flex items-start gap-3">
