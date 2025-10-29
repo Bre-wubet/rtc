@@ -95,20 +95,21 @@ const Dashboard = () => {
     // return () => clearInterval(interval);
   }, []);
 
-  // When no online contacts, suggest users to invite
+  // Always load suggested users (for display when no contacts)
   useEffect(() => {
     const loadSuggestions = async () => {
       if (isLoadingContacts) return;
-      if ((contacts || []).length > 0) {
-        setSuggested([]);
-        return;
-      }
       setIsLoadingSuggested(true);
       try {
         // Load a large set to approximate "all" users; backend limits apply
         const list = await authApi.searchUsers('', 100);
         const filtered = (list || [])
-          .filter((u) => u?.id && u.id !== user?.id);
+          .filter((u) => u?.id && u.id !== user?.id)
+          .map((u) => ({
+            ...u,
+            status: 'OFFLINE', // Suggested users are offline by default
+            isSuggested: true, // Flag to show invite button
+          }));
         setSuggested(filtered);
       } catch (e) {
         console.error('Error loading suggested users:', e);
@@ -118,7 +119,7 @@ const Dashboard = () => {
       }
     };
     loadSuggestions();
-  }, [contacts, isLoadingContacts, user?.id]);
+  }, [isLoadingContacts, user?.id]);
 
   // Keep rooms reactive to socket changes
   useEffect(() => {
@@ -236,7 +237,13 @@ const Dashboard = () => {
     return list;
   }, [rooms, user?.id]);
 
-  const contactsSource = showAllContacts ? derivedContactsFromRooms : contacts;
+  // When no contacts, use suggested users (all users) as the contacts list
+  const contactsSource = useMemo(() => {
+    if (showAllContacts) {
+      return derivedContactsFromRooms.length > 0 ? derivedContactsFromRooms : suggested;
+    }
+    return contacts.length > 0 ? contacts : suggested;
+  }, [showAllContacts, derivedContactsFromRooms, contacts, suggested]);
 
   const filteredContacts = contactsQuery
     ? (searchResults.length
@@ -425,48 +432,35 @@ const Dashboard = () => {
                         <Avatar src={c.avatarUrl} name={c.username} size="sm" status={c.status} />
                         <div className="min-w-0">
                           <p className="font-medium truncate">{c.username}</p>
-                          <p className="text-xs text-gray-500 truncate">{(c.status || 'offline').replace('_', ' ').toLowerCase()}</p>
+                          <p className="text-xs text-gray-500 truncate">
+                            {c.isSuggested ? (c.email || 'Not in any rooms') : ((c.status || 'offline').replace('_', ' ').toLowerCase())}
+                          </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <VoiceCallButton targetUserId={c.id} />
-                        <VideoCallButton targetUserId={c.id} />
+                        {c.isSuggested ? (
+                          <Button size="sm" onClick={() => handleInvite(c.id, c.username)}>Invite</Button>
+                        ) : (
+                          <>
+                            <VoiceCallButton targetUserId={c.id} />
+                            <VideoCallButton targetUserId={c.id} />
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}
+                  {isLoadingSuggested && contacts.length === 0 && (
+                    <div className="text-center py-2">
+                      <span className="text-xs text-gray-500">Loading users...</span>
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <EmptyState
-                    title={contactsQuery ? 'No matches found' : 'No online contacts'}
-                    subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
-                    action={<Button variant="secondary" onClick={handleRefresh}>Refresh</Button>}
-                  />
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-sm font-semibold text-gray-900">People you can invite</h3>
-                      {isLoadingSuggested && <span className="text-xs text-gray-500">Loading…</span>}
-                    </div>
-                    {suggested && suggested.length > 0 ? (
-                      <div className="grid sm:grid-cols-2 gap-2">
-                        {suggested.map((u) => (
-                          <div key={u.id} className="flex items-center justify-between p-3 border rounded-lg">
-                            <div className="flex items-center gap-3 min-w-0">
-                              <Avatar src={u.avatarUrl} name={u.username} size="sm" />
-                              <div className="min-w-0">
-                                <p className="font-medium truncate">{u.username}</p>
-                                <p className="text-xs text-gray-500 truncate">{u.email || ''}</p>
-                              </div>
-                            </div>
-                            <Button size="sm" onClick={() => handleInvite(u.id, u.username)}>Invite</Button>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-gray-500">No users available to invite.</p>
-                    )}
-                  </div>
-                </div>
+                <EmptyState
+                  title={contactsQuery ? 'No matches found' : isLoadingSuggested ? 'Loading users...' : 'No users found'}
+                  subtitle={contactsQuery ? 'Try a different search term.' : isLoadingSuggested ? 'Please wait while we load users.' : 'Unable to load users at this time.'}
+                  action={<Button variant="secondary" onClick={handleRefresh}>Refresh</Button>}
+                />
               )
             )}
           </SectionCard>
