@@ -31,6 +31,8 @@ export const SocketEvents = {
   ROOM_UPDATED: 'room_updated',
   GET_ROOM_DETAILS: 'get_room_details',
   ROOM_DETAILS: 'room_details',
+  ROOM_INVITATION: 'room_invitation',
+  ROOM_INVITATION_ACCEPTED: 'room_invitation_accepted',
   
   // Participant Events
   USER_JOINED: 'user_joined',

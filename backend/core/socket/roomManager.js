@@ -437,7 +437,7 @@ export const setupRoomHandlers = (io, socket) => {
         }
       }
       
-      // Notify all participants in the room
+      // Notify existing participants in the room
       io.to(roomId).emit(SocketEvents.PARTICIPANTS_ADDED, {
         roomId,
         addedBy: socket.user.username,
@@ -448,23 +448,22 @@ export const setupRoomHandlers = (io, socket) => {
         })),
       });
       
-      // Join new participants to the Socket.IO room
-      const socketsInRoom = await io.in(roomId).fetchSockets();
+      // Send invitation notifications to newly added participants
+      const roomData = await prisma.room.findUnique({
+        where: { id: roomId },
+        select: { id: true, name: true, type: true, description: true },
+      });
       
       for (const newParticipant of newParticipants) {
-        const participantSocket = socketsInRoom.find(
-          s => s.userId === newParticipant.userId
-        );
-        
-        if (participantSocket) {
-          participantSocket.join(roomId);
-          
-          // Notify the new participant
-          participantSocket.emit(SocketEvents.ROOM_JOINED, {
-            room,
-            addedBy: socket.user.username,
-          });
-        }
+        const userRoom = `user:${newParticipant.userId}`;
+        io.to(userRoom).emit(SocketEvents.ROOM_INVITATION, {
+          room: roomData,
+          invitedBy: {
+            id: socket.user.id,
+            username: socket.user.username,
+            avatarUrl: socket.user.avatarUrl,
+          },
+        });
       }
       
       logger.info(`Added ${newParticipants.length} participants to room ${roomId}`);
@@ -548,13 +547,30 @@ export const setupRoomHandlers = (io, socket) => {
       // Join Socket.IO room
       socket.join(room.id);
 
-      // Notify all participants
-      io.to(room.id).emit(SocketEvents.ROOM_JOINED, {
-        room,
-        joinedBy: socket.user,
-      });
-
+      // Notify creator
       socket.emit(SocketEvents.CREATE_ROOM, { room });
+
+      // Send invitation notifications to invited participants (not the creator)
+      if (participantIds && participantIds.length > 0) {
+        for (const invitedUserId of participantIds) {
+          if (invitedUserId !== socket.userId) {
+            const userRoom = `user:${invitedUserId}`;
+            io.to(userRoom).emit(SocketEvents.ROOM_INVITATION, {
+              room: {
+                id: room.id,
+                name: room.name,
+                type: room.type,
+                description: room.description,
+              },
+              invitedBy: {
+                id: socket.user.id,
+                username: socket.user.username,
+                avatarUrl: socket.user.avatarUrl,
+              },
+            });
+          }
+        }
+      }
 
       logger.info(`Room created: ${room.id} by ${socket.user.username}`);
     } catch (error) {
@@ -647,10 +663,27 @@ export const setupRoomHandlers = (io, socket) => {
 
       // Notify other participants only on first socket join to avoid duplicate joins per user
       if (!alreadyInRoom) {
+        // Notify all participants that someone joined
         socket.to(roomId).emit(SocketEvents.PARTICIPANT_JOINED, {
           participant,
           room: updatedRoom,
         });
+
+        // Check if this was accepting an invitation (user was invited but hadn't joined yet)
+        // Notify room creator/host if this was an invite acceptance
+        const hostParticipant = updatedRoom.participants.find(p => p.role === 'HOST');
+        if (hostParticipant && hostParticipant.userId !== socket.userId) {
+          const hostRoom = `user:${hostParticipant.userId}`;
+          io.to(hostRoom).emit(SocketEvents.ROOM_INVITATION_ACCEPTED, {
+            roomId,
+            room: updatedRoom,
+            acceptedBy: {
+              id: socket.user.id,
+              username: socket.user.username,
+              avatarUrl: socket.user.avatarUrl,
+            },
+          });
+        }
       }
 
       logger.info(`User ${socket.user.username} joined room ${roomId}`);

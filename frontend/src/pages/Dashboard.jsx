@@ -46,14 +46,17 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const [rooms, setRooms] = useState([]);
   const [contacts, setContacts] = useState([]);
+  const [suggested, setSuggested] = useState([]);
   const [showAllContacts, setShowAllContacts] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [isLoadingRooms, setIsLoadingRooms] = useState(false);
   const [isLoadingContacts, setIsLoadingContacts] = useState(false);
+  const [isLoadingSuggested, setIsLoadingSuggested] = useState(false);
   const [roomsError, setRoomsError] = useState(null);
   const [contactsError, setContactsError] = useState(null);
   const [contactsQuery, setContactsQuery] = useState('');
+  const [pendingInvitations, setPendingInvitations] = useState([]);
 
   useEffect(() => {
     const loadRooms = async () => {
@@ -92,6 +95,31 @@ const Dashboard = () => {
     // return () => clearInterval(interval);
   }, []);
 
+  // When no online contacts, suggest users to invite
+  useEffect(() => {
+    const loadSuggestions = async () => {
+      if (isLoadingContacts) return;
+      if ((contacts || []).length > 0) {
+        setSuggested([]);
+        return;
+      }
+      setIsLoadingSuggested(true);
+      try {
+        // Load a large set to approximate "all" users; backend limits apply
+        const list = await authApi.searchUsers('', 100);
+        const filtered = (list || [])
+          .filter((u) => u?.id && u.id !== user?.id);
+        setSuggested(filtered);
+      } catch (e) {
+        console.error('Error loading suggested users:', e);
+        setSuggested([]);
+      } finally {
+        setIsLoadingSuggested(false);
+      }
+    };
+    loadSuggestions();
+  }, [contacts, isLoadingContacts, user?.id]);
+
   // Keep rooms reactive to socket changes
   useEffect(() => {
     let timeoutId;
@@ -122,6 +150,52 @@ const Dashboard = () => {
       off(SOCKET_EVENTS.PARTICIPANT_LEFT, debouncedRefresh);
     };
   }, [on, off]);
+
+  // Listen for room invitations
+  useEffect(() => {
+    if (!isConnected) return;
+
+    const handleRoomInvitation = (data) => {
+      const { room, invitedBy } = data || {};
+      if (!room?.id) return;
+      
+      setPendingInvitations((prev) => {
+        // Avoid duplicates
+        if (prev.some((inv) => inv.room.id === room.id)) return prev;
+        return [...prev, { room, invitedBy, timestamp: new Date() }];
+      });
+    };
+
+    const handleInvitationAccepted = (data) => {
+      // If we invited someone and they accepted, remove from pending (if we track sent invites)
+      // For now, just refresh rooms
+      roomApi.getMyRooms().then((list) => setRooms(list || [])).catch(() => {});
+    };
+
+    on(SOCKET_EVENTS.ROOM_INVITATION, handleRoomInvitation);
+    on(SOCKET_EVENTS.ROOM_INVITATION_ACCEPTED, handleInvitationAccepted);
+
+    return () => {
+      off(SOCKET_EVENTS.ROOM_INVITATION, handleRoomInvitation);
+      off(SOCKET_EVENTS.ROOM_INVITATION_ACCEPTED, handleInvitationAccepted);
+    };
+  }, [isConnected, on, off]);
+
+  const handleAcceptInvitation = async (invitation) => {
+    try {
+      const { room } = invitation;
+      await roomApi.joinRoom(room.id);
+      navigate(`/room/${room.id}`);
+      setPendingInvitations((prev) => prev.filter((inv) => inv.room.id !== room.id));
+    } catch (error) {
+      console.error('Error accepting invitation:', error);
+      alert('Failed to join room');
+    }
+  };
+
+  const handleDeclineInvitation = (invitation) => {
+    setPendingInvitations((prev) => prev.filter((inv) => inv.room.id !== invitation.room.id));
+  };
 
   const handleRefresh = async () => {
     setIsLoadingRooms(true);
@@ -178,6 +252,23 @@ const Dashboard = () => {
       navigate(`/room/${roomId}`);
     } catch (error) {
       console.error('Error joining room:', error);
+    }
+  };
+
+  const handleInvite = async (targetUserId, username) => {
+    try {
+      const room = await roomApi.createRoom({
+        name: username ? `${user?.username || 'Me'} + ${username}` : undefined,
+        type: 'ONE_TO_ONE',
+        participantIds: [targetUserId],
+      });
+      if (room?.id) {
+        navigate(`/room/${room.id}`);
+      } else if (room) {
+        navigate(`/room/${room}`);
+      }
+    } catch (error) {
+      console.error('Error inviting user:', error);
     }
   };
 
@@ -260,6 +351,33 @@ const Dashboard = () => {
         </div>
       </div>
 
+      {/* Pending Invitations */}
+      {pendingInvitations.length > 0 && (
+        <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h3 className="text-sm font-semibold text-blue-900 mb-2">Pending Room Invitations</h3>
+          <div className="space-y-2">
+            {pendingInvitations.map((invitation, idx) => (
+              <div key={invitation.room.id || idx} className="flex items-center justify-between p-3 bg-white rounded-lg border border-blue-200">
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900">{invitation.room.name || 'Untitled Room'}</p>
+                  <p className="text-xs text-gray-600">
+                    Invited by {invitation.invitedBy?.username || 'Unknown'}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button size="sm" onClick={() => handleAcceptInvitation(invitation)}>
+                    Accept
+                  </Button>
+                  <Button size="sm" variant="secondary" onClick={() => handleDeclineInvitation(invitation)}>
+                    Decline
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -318,13 +436,37 @@ const Dashboard = () => {
                   ))}
                 </div>
               ) : (
-                <EmptyState
-                  title={contactsQuery ? 'No matches found' : 'No online contacts'}
-                  subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
-                  action={
-                    <Button variant="secondary" onClick={handleRefresh}>Refresh</Button>
-                  }
-                />
+                <div className="space-y-3">
+                  <EmptyState
+                    title={contactsQuery ? 'No matches found' : 'No online contacts'}
+                    subtitle={contactsQuery ? 'Try a different search term.' : 'Invite teammates to collaborate in real-time.'}
+                    action={<Button variant="secondary" onClick={handleRefresh}>Refresh</Button>}
+                  />
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="text-sm font-semibold text-gray-900">People you can invite</h3>
+                      {isLoadingSuggested && <span className="text-xs text-gray-500">Loading…</span>}
+                    </div>
+                    {suggested && suggested.length > 0 ? (
+                      <div className="grid sm:grid-cols-2 gap-2">
+                        {suggested.map((u) => (
+                          <div key={u.id} className="flex items-center justify-between p-3 border rounded-lg">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <Avatar src={u.avatarUrl} name={u.username} size="sm" />
+                              <div className="min-w-0">
+                                <p className="font-medium truncate">{u.username}</p>
+                                <p className="text-xs text-gray-500 truncate">{u.email || ''}</p>
+                              </div>
+                            </div>
+                            <Button size="sm" onClick={() => handleInvite(u.id, u.username)}>Invite</Button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-gray-500">No users available to invite.</p>
+                    )}
+                  </div>
+                </div>
               )
             )}
           </SectionCard>

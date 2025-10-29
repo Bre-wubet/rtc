@@ -234,23 +234,23 @@ export const searchUsers = async (query, options = {}) => {
   try {
     const { limit = 20, excludeUserId } = options;
 
-    const where = {
-      AND: [
-        {
-          OR: [
-            { username: { contains: query, mode: 'insensitive' } },
-            { email: { contains: query, mode: 'insensitive' } },
-          ],
-        },
-      ],
-    };
+    const where = {};
 
+    // If query is provided and not empty, filter by username or email
+    if (query && query.trim()) {
+      where.OR = [
+        { username: { contains: query, mode: 'insensitive' } },
+        { email: { contains: query, mode: 'insensitive' } },
+      ];
+    }
+
+    // Exclude specific user if provided
     if (excludeUserId) {
       where.id = { not: excludeUserId };
     }
 
     const users = await prisma.user.findMany({
-      where,
+      where: Object.keys(where).length > 0 ? where : undefined,
       select: {
         id: true,
         username: true,

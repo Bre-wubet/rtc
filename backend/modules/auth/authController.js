@@ -103,11 +103,7 @@ export const changePassword = async (req, res) => {
  */
 export const searchUsers = async (req, res) => {
   try {
-    const { q } = req.query;
-
-    if (!q) {
-      return sendError(res, 'Search query is required', 400);
-    }
+    const { q = '' } = req.query;
 
     const users = await authService.searchUsers(q, {
       limit: parseInt(req.query.limit) || 20,

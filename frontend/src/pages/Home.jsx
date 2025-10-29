@@ -4,11 +4,10 @@
  */
 import { Link } from 'react-router-dom';
 import Button from '../components/shared/Button.jsx';
-import AppLayout from '../components/layout/AppLayout.jsx';
 
 const Home = () => {
   return (
-    <AppLayout hideSidebar title="Welcome">
+    <>
       <div className="min-h-[60vh] bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
         <div className="text-center text-white px-4">
           <h1 className="text-5xl font-bold mb-4">WebRTC System</h1>
@@ -23,8 +22,8 @@ const Home = () => {
           </div>
         </div>
       </div>
-    </AppLayout>
-  );
+    </>
+  )
 };
 
 export default Home;

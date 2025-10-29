@@ -58,6 +58,10 @@ export const SOCKET_EVENTS = {
   // Participants
   PARTICIPANT_JOINED: 'participant_joined',
   PARTICIPANT_LEFT: 'participant_left',
+  
+  // Room Invitations
+  ROOM_INVITATION: 'room_invitation',
+  ROOM_INVITATION_ACCEPTED: 'room_invitation_accepted',
 };
 
 // Room Types
