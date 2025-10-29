@@ -42,7 +42,7 @@ const EmptyState = ({ title, subtitle, action }) => (
 
 const Dashboard = () => {
   const { user, logout } = useAuthStore();
-  const { isConnected, on, off } = useSocketStore();
+  const { isConnected, on, off, emit } = useSocketStore();
   const navigate = useNavigate();
   const [rooms, setRooms] = useState([]);
   const [contacts, setContacts] = useState([]);
@@ -107,8 +107,7 @@ const Dashboard = () => {
           .filter((u) => u?.id && u.id !== user?.id)
           .map((u) => ({
             ...u,
-            status: 'OFFLINE', // Suggested users are offline by default
-            isSuggested: true, // Flag to show invite button
+            status: u.status || 'OFFLINE', // Preserve status from backend, default to OFFLINE
           }));
         setSuggested(filtered);
       } catch (e) {
@@ -185,12 +184,28 @@ const Dashboard = () => {
   const handleAcceptInvitation = async (invitation) => {
     try {
       const { room } = invitation;
+      if (!room?.id) {
+        alert('Invalid room invitation');
+        return;
+      }
+
+      // Join via REST API
       await roomApi.joinRoom(room.id);
-      navigate(`/room/${room.id}`);
+
+      // Emit socket join event to join the socket.io room
+      if (isConnected && emit) {
+        emit(SOCKET_EVENTS.JOIN_ROOM, { roomId: room.id });
+      }
+
+      // Remove from pending invitations
       setPendingInvitations((prev) => prev.filter((inv) => inv.room.id !== room.id));
+
+      // Navigate to the room
+      navigate(`/room/${room.id}`);
     } catch (error) {
       console.error('Error accepting invitation:', error);
-      alert('Failed to join room');
+      const errorMsg = error?.response?.data?.message || error?.message || 'Failed to join room';
+      alert(errorMsg);
     }
   };
 
@@ -237,13 +252,35 @@ const Dashboard = () => {
     return list;
   }, [rooms, user?.id]);
 
-  // When no contacts, use suggested users (all users) as the contacts list
+  // Merge contacts and all users, prioritizing contacts
   const contactsSource = useMemo(() => {
+    const allUsers = new Map();
+    
+    // Add all suggested users (all registered users)
+    suggested.forEach((u) => {
+      if (u?.id && u.id !== user?.id) {
+        allUsers.set(u.id, { ...u, isContact: false });
+      }
+    });
+    
+    // Override with actual contacts (mark as contacts)
+    contacts.forEach((c) => {
+      if (c?.id) {
+        allUsers.set(c.id, { ...c, isContact: true });
+      }
+    });
+    
+    // Override with derived contacts from rooms if showAllContacts is enabled
     if (showAllContacts) {
-      return derivedContactsFromRooms.length > 0 ? derivedContactsFromRooms : suggested;
+      derivedContactsFromRooms.forEach((c) => {
+        if (c?.id) {
+          allUsers.set(c.id, { ...c, isContact: true });
+        }
+      });
     }
-    return contacts.length > 0 ? contacts : suggested;
-  }, [showAllContacts, derivedContactsFromRooms, contacts, suggested]);
+    
+    return Array.from(allUsers.values());
+  }, [showAllContacts, derivedContactsFromRooms, contacts, suggested, user?.id]);
 
   const filteredContacts = contactsQuery
     ? (searchResults.length
@@ -329,9 +366,9 @@ const Dashboard = () => {
   // Stats
   const stats = useMemo(() => ({
     rooms: rooms?.length || 0,
-    contacts: contacts?.length || 0,
-    online: (contacts || []).filter(c => (c.status || '').toUpperCase() !== 'OFFLINE').length,
-  }), [rooms, contacts]);
+    contacts: contactsSource?.length || 0,
+    online: (contactsSource || []).filter(c => (c.status || '').toUpperCase() === 'ONLINE').length,
+  }), [rooms, contactsSource]);
 
   return (
     <AppLayout title="Let's Communicate">
@@ -348,7 +385,7 @@ const Dashboard = () => {
           </span>
           <div className="hidden md:flex items-center gap-2">
             <StatPill label="Rooms" value={stats.rooms} />
-            <StatPill label="Contacts" value={stats.contacts} color="bg-purple-50 text-purple-700" />
+            <StatPill label="Users" value={stats.contacts} color="bg-purple-50 text-purple-700" />
             <StatPill label="Active" value={stats.online} color="bg-green-50 text-green-700" />
           </div>
         </div>
@@ -391,7 +428,7 @@ const Dashboard = () => {
          {/* Contacts */}
         <div className="lg:col-span-1">
           <SectionCard
-            title={showAllContacts ? 'Contacts (from your rooms)' : 'Contacts'}
+            title={showAllContacts ? 'Users (from your rooms)' : 'All Users'}
             action={
               <label className="flex items-center gap-2 text-xs">
                 <input
@@ -409,7 +446,7 @@ const Dashboard = () => {
                 type="text"
                 value={contactsQuery}
                 onChange={(e) => setContactsQuery(e.target.value)}
-                placeholder="Search contacts..."
+                placeholder="Search users..."
                 className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded"
               />
               <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
@@ -417,7 +454,7 @@ const Dashboard = () => {
             {contactsError && (
               <div className="mb-3 text-sm text-red-600">{contactsError}</div>
             )}
-            {isLoadingContacts ? (
+            {(isLoadingContacts || isLoadingSuggested) ? (
               <div className="space-y-2">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="h-12 bg-gray-100 rounded animate-pulse" />
@@ -433,27 +470,18 @@ const Dashboard = () => {
                         <div className="min-w-0">
                           <p className="font-medium truncate">{c.username}</p>
                           <p className="text-xs text-gray-500 truncate">
-                            {c.isSuggested ? (c.email || 'Not in any rooms') : ((c.status || 'offline').replace('_', ' ').toLowerCase())}
+                            {c.isContact 
+                              ? ((c.status || 'offline').replace('_', ' ').toLowerCase()) 
+                              : (c.email || c.status || 'offline')}
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        {c.isSuggested ? (
-                          <Button size="sm" onClick={() => handleInvite(c.id, c.username)}>Invite</Button>
-                        ) : (
-                          <>
-                            <VoiceCallButton targetUserId={c.id} />
-                            <VideoCallButton targetUserId={c.id} />
-                          </>
-                        )}
+                        <VoiceCallButton targetUserId={c.id} />
+                        <VideoCallButton targetUserId={c.id} />
                       </div>
                     </div>
                   ))}
-                  {isLoadingSuggested && contacts.length === 0 && (
-                    <div className="text-center py-2">
-                      <span className="text-xs text-gray-500">Loading users...</span>
-                    </div>
-                  )}
                 </div>
               ) : (
                 <EmptyState

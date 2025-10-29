@@ -104,6 +104,13 @@ export const joinRoom = async (roomId, userId) => {
     });
 
     if (existingParticipant) {
+      // If participant exists but has leftAt set, clear it (rejoining)
+      if (existingParticipant.leftAt) {
+        await prisma.roomParticipant.update({
+          where: { id: existingParticipant.id },
+          data: { leftAt: null, joinedAt: new Date() },
+        });
+      }
       return getRoomById(roomId);
     }
 
