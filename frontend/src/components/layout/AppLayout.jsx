@@ -5,7 +5,7 @@
 import Header from './Header.jsx';
 import CallModal from '../call/CallModal.jsx';
 
-const AppLayout = ({ children, hideSidebar = false, fullBleed = false, title }) => {
+const AppLayout = ({ children, fullBleed = false, title }) => {
   return (
     <div className="min-h-screen bg-gray-50 flex">
       <div className="flex-1 flex flex-col min-w-0">
