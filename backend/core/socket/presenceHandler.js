@@ -5,35 +5,13 @@
 import prisma from '../../config/db.js';
 import logger from '../../utils/logger.js';
 import SocketEvents from './events.js';
+import { updatePresence } from '../../services/presenceService.js';
 
 /**
  * Setup presence handlers
  */
 export const setupPresenceHandlers = (io, socket) => {
-  // Handle disconnect to update presence
-  socket.on(SocketEvents.DISCONNECT, async () => {
-    try {
-      // Update user presence to offline
-      const presenceData = {
-        isOnline: false,
-        status: 'OFFLINE',
-      };
-      
-      await updatePresence(socket.userId, presenceData);
-      
-      // Broadcast offline status to all users
-      io.emit(SocketEvents.PRESENCE_UPDATED, {
-        userId: socket.userId,
-        username: socket.user?.username,
-        status: 'OFFLINE',
-        lastSeen: new Date(),
-      });
-      
-      logger.debug(`User ${socket.user?.username} disconnected and marked offline`);
-    } catch (error) {
-      logger.error('Error updating presence on disconnect:', error);
-    }
-  });
+  // Note: connect/disconnect presence updates are centrally handled in core/socket/index.js
 
   /**
    * Get online users
@@ -186,6 +164,7 @@ socket.on(SocketEvents.UPDATE_PRESENCE, async (data) => {
   /**
    * Get online users in a room
    */
+  // Deprecated alias; prefer SocketEvents.GET_ONLINE_USERS
   socket.on('get_online_users', async (data) => {
     try {
       const { roomId } = data;

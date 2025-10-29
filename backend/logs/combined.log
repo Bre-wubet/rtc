@@ -6443,3 +6443,375 @@ Unknown argument `status`. Available options are marked with ?. {"name":"PrismaC
 2025-10-29 06:52:16 [debug]: Message sent by bob in room cmhbgln3z000evz84185742d2
 2025-10-29 06:52:21 [debug]: User alice is typing in room cmhbgls0u000lvz84egig478m
 2025-10-29 06:52:27 [debug]: Message sent by alice in room cmhbgls0u000lvz84egig478m
+2025-10-29 06:55:31 [debug]: User alice is typing in room cmhbgls0u000lvz84egig478m
+2025-10-29 06:55:33 [debug]: Message sent by alice in room cmhbgls0u000lvz84egig478m
+2025-10-29 06:56:01 [debug]: User alice is typing in room cmhbgls0u000lvz84egig478m
+2025-10-29 06:56:03 [debug]: Message sent by alice in room cmhbgls0u000lvz84egig478m
+2025-10-29 06:56:16 [debug]: User bob is typing in room cmhbgln3z000evz84185742d2
+2025-10-29 06:56:19 [debug]: Message sent by bob in room cmhbgln3z000evz84185742d2
+2025-10-29 06:56:47 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-29 06:56:47 [info]: Socket disconnected: bob (transport close)
+2025-10-29 06:56:47 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-29 06:56:47 [info]: Socket disconnected: bob (transport close)
+2025-10-29 06:56:47 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-29 06:56:47 [info]: Socket disconnected: bob (transport close)
+2025-10-29 06:56:47 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-29 06:56:47 [info]: Socket disconnected: bob (transport close)
+2025-10-29 06:56:47 [error]: Error updating presence on disconnect: updatePresence is not defined {"stack":"ReferenceError: updatePresence is not defined\n    at Socket.<anonymous> (file:///D:/My-Projects/WebRtc-system/backend/core/socket/presenceHandler.js:22:7)\n    at Socket.emit (node:events:536:35)\n    at Socket.emitReserved (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\typed-events.js:56:22)\n    at Socket._onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\socket.js:554:14)\n    at Client.onclose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\socket.io\\dist\\client.js:247:20)\n    at Socket.emit (node:events:536:35)\n    at Socket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\socket.js:320:18)\n    at Object.onceWrapper (node:events:638:28)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.onClose (D:\\My-Projects\\WebRtc-system\\backend\\node_modules\\engine.io\\build\\transport.js:114:14)"}
+2025-10-29 06:56:47 [info]: Socket disconnected: bob (transport close)
+2025-10-29 06:56:47 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> OFFLINE
+2025-10-29 06:56:48 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> OFFLINE
+2025-10-29 06:56:48 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> OFFLINE
+2025-10-29 06:56:48 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> OFFLINE
+2025-10-29 06:56:48 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> OFFLINE
+2025-10-29 06:56:57 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:56:57 [info]: User logged in: bob
+2025-10-29 06:56:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:56:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:56:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:56:57 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Room created: cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:57:08 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgs83d001cvz84jnvigxtw/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgs83d001cvz84jnvigxtw/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgs83d001cvz84jnvigxtw/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: User cmhamnj2e0001vzxkvc2k4mmi left room cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:57:08 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 06:57:08 [info]: Socket connected: bob (1xBsvhpk9xjcpuZQAAAQ)
+2025-10-29 06:57:08 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 06:57:08 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 06:57:08 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 06:57:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbgs83d001cvz84jnvigxtw/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbgs83d001cvz84jnvigxtw/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:14 [debug]: User bob is typing in room cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:57:18 [debug]: Message sent by bob in room cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:57:28 [info]: User alice left room cmhbgls0u000lvz84egig478m
+2025-10-29 06:57:28 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgls0u000lvz84egig478m/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:28 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:28 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:28 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbgls0u000lvz84egig478m
+2025-10-29 06:57:28 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:28 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:29 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: Room created: cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:32 [info]: Call started: cmhbgsqsl001nvz84won9nv3o
+2025-10-29 06:57:32 [info]: Push notification to cmhamnj2e0001vzxkvc2k4mmi: {"type":"incoming_call","title":"Incoming Call","body":"alice is calling","data":{"callId":"cmhbgsqsl001nvz84won9nv3o","callerName":"alice","callType":"VOICE"}}
+2025-10-29 06:57:32 [info]: SMS notification to cmhamnj2e0001vzxkvc2k4mmi: You have an incoming call from alice
+2025-10-29 06:57:32 [info]: Incoming call notification sent to cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 06:57:32 [info]: Call started: cmhbgsqsl001nvz84won9nv3o by alice
+2025-10-29 06:57:32 [info]: Starting recording for call cmhbgsqsl001nvz84won9nv3o
+2025-10-29 06:57:32 [info]: Media stream created: cmhbgsqts001pvz84qn62593g
+2025-10-29 06:57:32 [info]: Recording started: rec_cmhbgsqsl001nvz84won9nv3o_1761710252750 for call cmhbgsqsl001nvz84won9nv3o
+2025-10-29 06:57:32 [debug]: Recording started for call cmhbgsqsl001nvz84won9nv3o: rec_cmhbgsqsl001nvz84won9nv3o_1761710252750
+2025-10-29 06:57:32 [info]: User alice left room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:32 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:32 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:33 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:33 [info]: User alice joined room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:33 [info]: User alice joined room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:57:35 [info]: Call status updated: cmhbgsqsl001nvz84won9nv3o -> CANCELLED
+2025-10-29 06:57:35 [info]: Call rejected: cmhbgsqsl001nvz84won9nv3o by bob
+2025-10-29 06:57:38 [debug]: User alice is typing in room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:57:39 [debug]: Message sent by alice in room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:58:48 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:58:48 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:59:02 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:59:02 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:59:33 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:59:33 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 06:59:45 [debug]: User bob is typing in room cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:59:47 [debug]: Message sent by bob in room cmhbgs83d001cvz84jnvigxtw
+2025-10-29 06:59:54 [debug]: User alice is typing in room cmhbgsqra001jvz845gy126dp
+2025-10-29 06:59:57 [debug]: Message sent by alice in room cmhbgsqra001jvz845gy126dp
+2025-10-29 07:01:23 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 07:04:27 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:04:28 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:04:51 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgsqra001jvz845gy126dp","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:04:51 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbgs83d001cvz84jnvigxtw","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:32 [info]: User alice left room cmhbgsqra001jvz845gy126dp
+2025-10-29 07:05:32 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbgsqra001jvz845gy126dp/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:32 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:32 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbgsqra001jvz845gy126dp
+2025-10-29 07:05:32 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:32 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:37 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:05:37 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: User alice left room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000cvzxkk7ic7de7","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000cvzxkk7ic7de7","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:08 [info]: User alice joined room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:08 [info]: User alice joined room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:08 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:09 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:25 [info]: User alice left room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000cvzxkk7ic7de7/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:25 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhamnj3f000cvzxkk7ic7de7
+2025-10-29 07:09:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:29 [info]: User alice left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:29 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:29 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:29 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:30 [info]: User alice joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:30 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:30 [info]: User alice joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:33 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:33 [info]: User alice left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:33 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 07:09:33 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:35 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Room created: cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:09:57 [info]: Call started: cmhbh8p9a0020vz84p8kous1u
+2025-10-29 07:09:57 [info]: Push notification to cmhamnj2e0001vzxkvc2k4mmi: {"type":"incoming_call","title":"Incoming Call","body":"alice is calling","data":{"callId":"cmhbh8p9a0020vz84p8kous1u","callerName":"alice","callType":"VOICE"}}
+2025-10-29 07:09:57 [info]: SMS notification to cmhamnj2e0001vzxkvc2k4mmi: You have an incoming call from alice
+2025-10-29 07:09:57 [info]: Incoming call notification sent to cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 07:09:57 [info]: Call started: cmhbh8p9a0020vz84p8kous1u by alice
+2025-10-29 07:09:57 [info]: Starting recording for call cmhbh8p9a0020vz84p8kous1u
+2025-10-29 07:09:57 [info]: User alice left room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:09:57 [info]: Media stream created: cmhbh8pce0022vz840696l3xm
+2025-10-29 07:09:57 [info]: Recording started: rec_cmhbh8p9a0020vz84p8kous1u_1761710997313 for call cmhbh8p9a0020vz84p8kous1u
+2025-10-29 07:09:57 [debug]: Recording started for call cmhbh8p9a0020vz84p8kous1u: rec_cmhbh8p9a0020vz84p8kous1u_1761710997313
+2025-10-29 07:09:57 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbh8p7y001wvz848xtm1d3a","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:09:57 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhbh8p7y001wvz848xtm1d3a","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:09:57 [info]: User alice joined room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:09:57 [info]: User alice joined room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:09:57 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:05 [info]: User alice left room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:10:05 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhbh8p7y001wvz848xtm1d3a/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:06 [info]: User cmhamnizm0000vzxk434ek2rd left room cmhbh8p7y001wvz848xtm1d3a
+2025-10-29 07:10:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:10:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 07:11:23 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 12:30:44 [info]: Express app configured
+2025-10-29 12:30:44 [info]: Environment: development
+2025-10-29 12:30:44 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:30:46 [info]: ✅ Database connected successfully
+2025-10-29 12:30:46 [info]: ✅ Redis connected successfully
+2025-10-29 12:30:46 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:30:46 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:30:46 [info]: 🚀 Server running on port 5000
+2025-10-29 12:30:46 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:30:46 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:31:58 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:31:59 [info]: User logged in: diana
+2025-10-29 12:31:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:31:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:31:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:31:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:25 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:25 [info]: User logged in: bob
+2025-10-29 12:32:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:25 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:25 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:32:35 [info]: Socket connected: bob (upBjnYURtEX8SKKLAAAC)
+2025-10-29 12:32:35 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:32:35 [info]: User cmhamnj2e0001vzxkvc2k4mmi left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:32:35 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:32:35 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:32:35 [info]: Incoming request {"method":"GET","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/participants","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:32:35 [info]: User bob joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:32:45 [debug]: User bob is typing in room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:32:47 [debug]: Message sent by bob in room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:32:58 [info]: Call started: cmhbss45n0005vze0dp2lcj5n
+2025-10-29 12:32:58 [info]: Call started: cmhbss45n0005vze0dp2lcj5n by bob
+2025-10-29 12:32:58 [info]: Starting recording for call cmhbss45n0005vze0dp2lcj5n
+2025-10-29 12:32:58 [info]: Media stream created: cmhbss46j0007vze092vv50r3
+2025-10-29 12:32:58 [info]: Recording started: rec_cmhbss45n0005vze0dp2lcj5n_1761730378791 for call cmhbss45n0005vze0dp2lcj5n
+2025-10-29 12:32:58 [debug]: Recording started for call cmhbss45n0005vze0dp2lcj5n: rec_cmhbss45n0005vze0dp2lcj5n_1761730378791
+2025-10-29 12:33:01 [info]: Call status updated: cmhbss45n0005vze0dp2lcj5n -> CANCELLED
+2025-10-29 12:33:01 [info]: Call rejected: cmhbss45n0005vze0dp2lcj5n by bob
+2025-10-29 12:34:06 [info]: User bob left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:34:06 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhamnj3f000evzxk6zvkckoi/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:34:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:34:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:34:06 [info]: User cmhamnj2e0001vzxkvc2k4mmi left room cmhamnj3f000evzxk6zvkckoi
+2025-10-29 12:34:06 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:34:06 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:34:07 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-29 12:40:44 [debug]: Rate limit cleanup: 1 active entries
+2025-10-29 12:44:39 [info]: Express app configured
+2025-10-29 12:44:39 [info]: Environment: development
+2025-10-29 12:44:39 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:44:42 [info]: ✅ Database connected successfully
+2025-10-29 12:44:42 [info]: ✅ Redis connected successfully
+2025-10-29 12:44:42 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:44:42 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:44:42 [info]: 🚀 Server running on port 5000
+2025-10-29 12:44:42 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:44:42 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:44:46 [info]: Express app configured
+2025-10-29 12:44:46 [info]: Environment: development
+2025-10-29 12:44:46 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:44:49 [info]: ✅ Database connected successfully
+2025-10-29 12:44:49 [info]: ✅ Redis connected successfully
+2025-10-29 12:44:49 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:44:49 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:44:49 [info]: 🚀 Server running on port 5000
+2025-10-29 12:44:49 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:44:49 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:44:51 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:44:51 [info]: Socket connected: bob (gAhV7gGr3CbcQ9wBAAAB)
+2025-10-29 12:44:51 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:44:51 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:44:51 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:44:57 [info]: Express app configured
+2025-10-29 12:44:57 [info]: Environment: development
+2025-10-29 12:44:57 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:45:01 [info]: ✅ Database connected successfully
+2025-10-29 12:45:01 [info]: ✅ Redis connected successfully
+2025-10-29 12:45:01 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:45:01 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:45:01 [info]: 🚀 Server running on port 5000
+2025-10-29 12:45:01 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:45:01 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:45:03 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:45:03 [info]: Socket connected: bob (6pNd2uBCjq7pGN3rAAAB)
+2025-10-29 12:45:03 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:45:03 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:45:03 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:45:21 [info]: Express app configured
+2025-10-29 12:45:21 [info]: Environment: development
+2025-10-29 12:45:21 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:45:24 [info]: ✅ Database connected successfully
+2025-10-29 12:45:24 [info]: ✅ Redis connected successfully
+2025-10-29 12:45:24 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:45:24 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:45:24 [info]: 🚀 Server running on port 5000
+2025-10-29 12:45:24 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:45:24 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:45:26 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:45:26 [info]: Socket connected: bob (1iN3wDCGtg4u_xw7AAAB)
+2025-10-29 12:45:26 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:45:26 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:45:26 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:45:32 [info]: Express app configured
+2025-10-29 12:45:32 [info]: Environment: development
+2025-10-29 12:45:32 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:45:35 [info]: ✅ Database connected successfully
+2025-10-29 12:45:35 [info]: ✅ Redis connected successfully
+2025-10-29 12:45:35 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:45:35 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:45:35 [info]: 🚀 Server running on port 5000
+2025-10-29 12:45:35 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:45:35 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:45:38 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:45:38 [info]: Socket connected: bob (USrJitu5lT9VvL2jAAAB)
+2025-10-29 12:45:38 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:45:38 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:45:38 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:45:46 [info]: Express app configured
+2025-10-29 12:45:46 [info]: Environment: development
+2025-10-29 12:45:46 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:45:49 [info]: ✅ Database connected successfully
+2025-10-29 12:45:49 [info]: ✅ Redis connected successfully
+2025-10-29 12:45:49 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:45:49 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:45:49 [info]: 🚀 Server running on port 5000
+2025-10-29 12:45:49 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:45:49 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:45:50 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:45:50 [info]: Socket connected: bob (znwC_tukpqzcP9DxAAAB)
+2025-10-29 12:45:50 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:45:50 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:45:50 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:45:53 [info]: Express app configured
+2025-10-29 12:45:53 [info]: Environment: development
+2025-10-29 12:45:53 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:45:56 [info]: ✅ Database connected successfully
+2025-10-29 12:45:56 [info]: ✅ Redis connected successfully
+2025-10-29 12:45:56 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:45:56 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:45:56 [info]: 🚀 Server running on port 5000
+2025-10-29 12:45:56 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:45:56 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:45:58 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:45:58 [info]: Socket connected: bob (jXgfFuWdn9cQjTq2AAAB)
+2025-10-29 12:45:58 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:45:58 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:45:58 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:46:15 [info]: Express app configured
+2025-10-29 12:46:15 [info]: Environment: development
+2025-10-29 12:46:15 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:46:18 [info]: ✅ Database connected successfully
+2025-10-29 12:46:18 [info]: ✅ Redis connected successfully
+2025-10-29 12:46:18 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:46:18 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:46:18 [info]: 🚀 Server running on port 5000
+2025-10-29 12:46:18 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:46:18 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:46:18 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:46:18 [info]: Socket connected: bob (ZTaUV3ZmcPv9ITgaAAAB)
+2025-10-29 12:46:18 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:46:18 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:46:18 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:46:24 [info]: Express app configured
+2025-10-29 12:46:24 [info]: Environment: development
+2025-10-29 12:46:24 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:46:27 [info]: ✅ Database connected successfully
+2025-10-29 12:46:27 [info]: ✅ Redis connected successfully
+2025-10-29 12:46:27 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:46:27 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:46:27 [info]: 🚀 Server running on port 5000
+2025-10-29 12:46:27 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:46:27 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:46:27 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:46:27 [info]: Socket connected: bob (PtwBlIaSRlMxDn4rAAAB)
+2025-10-29 12:46:27 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:46:27 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:46:27 [debug]: SFU handlers skipped - Mediasoup not enabled
+2025-10-29 12:46:34 [info]: Express app configured
+2025-10-29 12:46:34 [info]: Environment: development
+2025-10-29 12:46:34 [info]: Allowed origins: http://localhost:3000, http://localhost:5173, http://localhost:5174, http://localhost:8080, http://localhost:4000
+2025-10-29 12:46:36 [info]: ✅ Database connected successfully
+2025-10-29 12:46:36 [info]: ✅ Redis connected successfully
+2025-10-29 12:46:36 [info]: ✅ Redis adapter configured for Socket.IO
+2025-10-29 12:46:36 [info]: ✅ Socket.IO server initialized
+2025-10-29 12:46:36 [info]: 🚀 Server running on port 5000
+2025-10-29 12:46:36 [info]: 📡 Socket.IO ready for connections
+2025-10-29 12:46:36 [info]: 🔗 Health check: http://localhost:5000/health
+2025-10-29 12:46:38 [info]: Socket authenticated: bob (cmhamnj2e0001vzxkvc2k4mmi)
+2025-10-29 12:46:38 [info]: Socket connected: bob (sugX559_bVigeGaLAAAB)
+2025-10-29 12:46:38 [debug]: User bob joined personal room: user:cmhamnj2e0001vzxkvc2k4mmi
+2025-10-29 12:46:38 [debug]: Presence updated: cmhamnj2e0001vzxkvc2k4mmi -> ONLINE
+2025-10-29 12:46:38 [debug]: SFU handlers skipped - Mediasoup not enabled

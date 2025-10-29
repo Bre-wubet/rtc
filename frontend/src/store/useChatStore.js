@@ -32,14 +32,17 @@ const useChatStore = create(
        * Add message
        */
       addMessage: (roomId, message) => {
+        console.log('[useChatStore] Adding message - roomId:', roomId, 'message:', message);
         set((state) => {
           const roomMessages = state.messages[roomId] || [];
-          return {
+          const updated = {
             messages: {
               ...state.messages,
               [roomId]: [...roomMessages, message],
             },
           };
+          console.log('[useChatStore] Updated messages for room:', roomId, 'count:', updated.messages[roomId]?.length);
+          return updated;
         });
 
         // Increase unread count if not in this room

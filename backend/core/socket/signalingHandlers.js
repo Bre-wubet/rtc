@@ -25,7 +25,8 @@ export const setupSignalingHandlers = (io, socket) => {
 
       // If target is specified, send to specific user
       if (targetUserId) {
-        socket.to(targetUserId).emit(SocketEvents.OFFER, {
+        const targetRoom = `user:${targetUserId}`;
+        io.to(targetRoom).emit(SocketEvents.OFFER, {
           from: socket.userId,
           username: socket.user.username,
           offer,
@@ -66,7 +67,8 @@ export const setupSignalingHandlers = (io, socket) => {
 
       // If target is specified, send to specific user
       if (targetUserId) {
-        socket.to(targetUserId).emit(SocketEvents.ANSWER, {
+        const targetRoom = `user:${targetUserId}`;
+        io.to(targetRoom).emit(SocketEvents.ANSWER, {
           from: socket.userId,
           username: socket.user.username,
           answer,
@@ -107,7 +109,8 @@ export const setupSignalingHandlers = (io, socket) => {
 
       // If target is specified, send to specific user
       if (targetUserId) {
-        socket.to(targetUserId).emit(SocketEvents.ICE_CANDIDATE, {
+        const targetRoom = `user:${targetUserId}`;
+        io.to(targetRoom).emit(SocketEvents.ICE_CANDIDATE, {
           from: socket.userId,
           username: socket.user.username,
           candidate,

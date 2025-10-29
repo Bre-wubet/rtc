@@ -13,6 +13,11 @@ const ChatPanel = ({ roomId, onSendMessage, onSendMedia, typingUsers = [] }) => 
   const messages = getRoomMessages(roomId);
   const messagesEndRef = useRef(null);
 
+  // Debug logging
+  useEffect(() => {
+    console.log('[ChatPanel] Messages for room:', roomId, 'count:', messages.length, messages);
+  }, [messages, roomId]);
+
   // Auto-scroll to bottom
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

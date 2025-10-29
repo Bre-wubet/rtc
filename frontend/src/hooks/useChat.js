@@ -55,8 +55,13 @@ export const useChat = (roomId) => {
   useEffect(() => {
     if (!socket) return; // attach only when socket is ready
     const handleNewMessage = (data) => {
+      console.log('[useChat] MESSAGE_RECEIVED event:', data);
       const { message } = data;
-      if (!message || message.roomId !== roomId) return;
+      if (!message || message.roomId !== roomId) {
+        console.log('[useChat] Message filtered - message:', !!message, 'roomId match:', message?.roomId === roomId);
+        return;
+      }
+      console.log('[useChat] Processing message for room:', roomId, message);
 
       // Normalize message sentAt date
       if (message.sentAt && typeof message.sentAt === 'string') {
@@ -91,12 +96,15 @@ export const useChat = (roomId) => {
         return;
       }
 
+      console.log('[useChat] Adding message to store:', message);
       addMessage(roomId, message);
     };
 
+    console.log('[useChat] Registering MESSAGE_RECEIVED listener for room:', roomId);
     on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
 
     return () => {
+      console.log('[useChat] Unregistering MESSAGE_RECEIVED listener for room:', roomId);
       off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
     };
   }, [socket, roomId, on, off, addMessage, addMessages, getRoomMessages]);

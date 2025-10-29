@@ -143,7 +143,8 @@ export const setupCallHandlers = (io, socket) => {
 
       // Notify caller
       if (call.initiatorId) {
-        socket.to(call.initiatorId).emit(SocketEvents.CALL_REJECTED, {
+        const callerRoom = `user:${call.initiatorId}`;
+        io.to(callerRoom).emit(SocketEvents.CALL_REJECTED, {
           call,
           rejectedBy: socket.user.username,
         });
