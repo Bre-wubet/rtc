@@ -129,13 +129,13 @@ const useSocketStore = create((set, get) => {
   };
 
   const on = (event, callback) => {
-    if (socket && socket.connected) {
+    if (socket) {
       socket.on(event, callback);
     }
   };
 
   const off = (event, callback) => {
-    if (socket && socket.connected) {
+    if (socket) {
       socket.off(event, callback);
     }
   };

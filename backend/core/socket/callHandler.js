@@ -52,7 +52,7 @@ export const setupCallHandlers = (io, socket) => {
           logger.error('Error sending call notification:', error);
         }
       } else {
-        // Broadcast to room
+        // Broadcast to room (exclude caller)
         io.to(roomId).emit(SocketEvents.INCOMING_CALL, {
           call,
           from: socket.user,

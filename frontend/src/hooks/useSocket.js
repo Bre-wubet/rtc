@@ -7,6 +7,7 @@ import useSocketStore from '../store/useSocketStore.js';
 import useAuthStore from '../store/useAuthStore.js';
 import usePresenceStore from '../store/usePresenceStore.js';
 import useChatStore from '../store/useChatStore.js';
+import useNotificationStore from '../store/useNotificationStore.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
 import useCallStore from '../store/useCallStore.js';
 
@@ -24,6 +25,7 @@ export const useSocket = () => {
   const { token, user } = useAuthStore();
   const { setUserOnline, setUserOffline } = usePresenceStore();
   const { addMessage } = useChatStore();
+  const { notifyNewMessage } = useNotificationStore();
   const { setIncomingCall, clearIncomingCall, setCurrentCall, setError } = useCallStore();
 
   // Connect socket when user is authenticated
@@ -61,22 +63,22 @@ export const useSocket = () => {
     };
   }, [socket, on, off, setUserOnline, setUserOffline]);
 
-  // Listen for messages - REMOVED: This is now handled per-room in useChat hook
-  // Keeping this causes duplicate message handling
-  // useEffect(() => {
-  //   if (!socket) return;
+  // Global message notifications (do NOT add to store to avoid duplicates).
+  useEffect(() => {
+    if (!socket) return;
 
-  //   const handleMessageReceived = (data) => {
-  //     const { message } = data;
-  //     addMessage(message.roomId, message);
-  //   };
+    const handleMessageNotify = (data) => {
+      const { message } = data || {};
+      if (!message) return;
+      // Fire a lightweight notification; room-local state is handled in useChat
+      notifyNewMessage(message.sender || { username: 'Unknown' }, message, message.roomId);
+    };
 
-  //   on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
-
-  //   return () => {
-  //     off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageReceived);
-  //   };
-  // }, [socket, on, off, addMessage]);
+    on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageNotify);
+    return () => {
+      off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageNotify);
+    };
+  }, [socket, on, off, notifyNewMessage]);
 
   // Listen for call events
   useEffect(() => {

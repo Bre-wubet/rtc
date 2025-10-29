@@ -20,7 +20,7 @@ export const useChat = (roomId) => {
     markAsRead,
     setTypingUsers,
   } = useChatStore();
-  const { sendMessage, on, off } = useSocket();
+  const { socket, sendMessage, on, off } = useSocket();
   const { user } = useAuthStore();
 
   // Set active room when roomId changes
@@ -53,6 +53,7 @@ export const useChat = (roomId) => {
 
   // Listen for new messages
   useEffect(() => {
+    if (!socket) return; // attach only when socket is ready
     const handleNewMessage = (data) => {
       const { message } = data;
       if (message.roomId !== roomId) return;
@@ -83,7 +84,7 @@ export const useChat = (roomId) => {
     return () => {
       off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
     };
-  }, [roomId, on, off, addMessage, addMessages, getRoomMessages]);
+  }, [socket, roomId, on, off, addMessage, addMessages, getRoomMessages]);
 
   // Track last sent message to prevent duplicates
   const lastSentRef = useRef({ content: '', timestamp: 0 });

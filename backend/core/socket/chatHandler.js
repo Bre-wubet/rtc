@@ -164,12 +164,33 @@ export const setupChatHandlers = (io, socket) => {
         },
       });
 
-      // Broadcast to room
+      // Broadcast to everyone currently in the Socket.IO room
       io.to(roomId).emit(SocketEvents.MESSAGE_RECEIVED, {
         message,
         from: socket.userId,
         username: socket.user.username,
       });
+
+      // Additionally, deliver to all room participants via their personal rooms
+      // so users not currently joined to the Socket.IO room (e.g., on another page)
+      // still receive the message event/notification.
+      try {
+        const participants = await prisma.roomParticipant.findMany({
+          where: { roomId },
+          select: { userId: true },
+        });
+        for (const p of participants) {
+          if (p.userId === socket.userId) continue; // skip sender
+          const userRoom = `user:${p.userId}`;
+          io.to(userRoom).emit(SocketEvents.MESSAGE_RECEIVED, {
+            message,
+            from: socket.userId,
+            username: socket.user.username,
+          });
+        }
+      } catch (e) {
+        logger.warn('Could not fan-out message to participant personal rooms:', e.message);
+      }
 
       // Confirm to sender
       socket.emit(SocketEvents.MESSAGE_SENT, {
