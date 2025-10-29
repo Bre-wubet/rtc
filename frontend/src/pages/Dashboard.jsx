@@ -87,12 +87,15 @@ const Dashboard = () => {
     loadRooms();
     loadContacts();
 
-    const interval = setInterval(loadContacts, 20000);
-    return () => clearInterval(interval);
+    // Increase refresh interval to reduce rate limiting issues
+    // const interval = setInterval(loadContacts, 20000);
+    // return () => clearInterval(interval);
   }, []);
 
   // Keep rooms reactive to socket changes
   useEffect(() => {
+    let timeoutId;
+    
     const refreshRooms = async () => {
       try {
         const list = await roomApi.getMyRooms();
@@ -100,16 +103,23 @@ const Dashboard = () => {
       } catch {}
     };
 
-    on(SOCKET_EVENTS.ROOM_JOINED, refreshRooms);
-    on(SOCKET_EVENTS.ROOM_LEFT, refreshRooms);
-    on(SOCKET_EVENTS.PARTICIPANT_JOINED, refreshRooms);
-    on(SOCKET_EVENTS.PARTICIPANT_LEFT, refreshRooms);
+    // Debounce socket event handlers to prevent rapid-fire API calls
+    const debouncedRefresh = () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(refreshRooms, 1000); // Wait 1s before refreshing
+    };
+
+    on(SOCKET_EVENTS.ROOM_JOINED, debouncedRefresh);
+    on(SOCKET_EVENTS.ROOM_LEFT, debouncedRefresh);
+    on(SOCKET_EVENTS.PARTICIPANT_JOINED, debouncedRefresh);
+    on(SOCKET_EVENTS.PARTICIPANT_LEFT, debouncedRefresh);
 
     return () => {
-      off(SOCKET_EVENTS.ROOM_JOINED, refreshRooms);
-      off(SOCKET_EVENTS.ROOM_LEFT, refreshRooms);
-      off(SOCKET_EVENTS.PARTICIPANT_JOINED, refreshRooms);
-      off(SOCKET_EVENTS.PARTICIPANT_LEFT, refreshRooms);
+      if (timeoutId) clearTimeout(timeoutId);
+      off(SOCKET_EVENTS.ROOM_JOINED, debouncedRefresh);
+      off(SOCKET_EVENTS.ROOM_LEFT, debouncedRefresh);
+      off(SOCKET_EVENTS.PARTICIPANT_JOINED, debouncedRefresh);
+      off(SOCKET_EVENTS.PARTICIPANT_LEFT, debouncedRefresh);
     };
   }, [on, off]);
 

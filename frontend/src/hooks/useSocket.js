@@ -98,7 +98,10 @@ export const useSocket = () => {
     };
 
     const handleCallAccepted = ({ call }) => {
-      setCurrentCall(call);
+      // Update current call if provided, otherwise keep existing
+      if (call) {
+        setCurrentCall(call);
+      }
       clearIncomingCall();
     };
 

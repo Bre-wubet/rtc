@@ -56,9 +56,9 @@ export const config = {
   // Recording
   recordingsPath: process.env.RECORDINGS_PATH || './storage/recordings',
   
-  // Rate Limiting
-  rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'), // 15 minutes
-  rateLimitMaxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100'),
+  // Rate Limiting - More lenient for development
+  rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '60000'), // 1 minute  
+  rateLimitMaxRequests: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '200'), // Allow more requests
 };
 
 // Validate required variables

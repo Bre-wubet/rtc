@@ -16,6 +16,8 @@ import ControlsBar from '../components/video/ControlsBar.jsx';
 import ChatPanel from '../components/chat/ChatPanel.jsx';
 import VoiceCallButton from '../components/call/VoiceCallButton.jsx';
 import VideoCallButton from '../components/call/VideoCallButton.jsx';
+import ConnectionQualityIndicator from '../components/call/ConnectionQualityIndicator.jsx';
+import DeviceSelector from '../components/call/DeviceSelector.jsx';
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 import AppLayout from '../components/layout/AppLayout.jsx';
@@ -30,6 +32,8 @@ const Room = () => {
   const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
   const [participants, setParticipants] = useState([]);
+  const [participantsError, setParticipantsError] = useState(null);
+  const [showDevices, setShowDevices] = useState(false);
   const [typingUsers, setTypingUsers] = useState([]);
   const { emit, on, off } = useSocketStore();
 
@@ -41,6 +45,7 @@ const Room = () => {
   useEffect(() => {
     if (!roomId) return;
     const doJoin = async () => {
+      setParticipantsError(null);
       try {
         await roomApi.joinRoom(roomId);
       } catch (e) {
@@ -50,7 +55,9 @@ const Room = () => {
       try {
         const list = await roomApi.getParticipants(roomId);
         setParticipants(list || []);
-      } catch {}
+      } catch (err) {
+        setParticipantsError('Failed to load participants');
+      }
     };
     doJoin();
 
@@ -136,14 +143,25 @@ const Room = () => {
     <AppLayout fullBleed title={`Room ${roomId}`}>
     <div className="h-[calc(100vh-56px)] flex flex-col">
       {/* Room Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
+      <div className="relative flex items-center justify-between px-4 py-3 border-b bg-white">
         <div className="min-w-0">
           <div className="text-sm text-gray-500">Room</div>
           <div className="font-semibold truncate">{roomId}</div>
+          <div className="mt-1 text-xs text-gray-500">
+            {Array.isArray(participants) ? participants.length : 0} participant{(participants?.length || 0) === 1 ? '' : 's'}
+          </div>
         </div>
         <div className="flex items-center gap-2">
+          <ConnectionQualityIndicator quality={connectionQuality} isReconnecting={isReconnecting} />
           <VoiceCallButton roomId={roomId} />
           <VideoCallButton roomId={roomId} />
+          <button
+            onClick={() => setShowDevices(v => !v)}
+            className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"
+            title="Device settings"
+          >
+            Devices
+          </button>
           <button
             onClick={() => navigator.clipboard.writeText(window.location.href)}
             className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"
@@ -152,11 +170,37 @@ const Room = () => {
             Copy Link
           </button>
         </div>
+
+        {showDevices && (
+          <div className="absolute right-4 top-full mt-2 z-20">
+            <DeviceSelector
+              onDeviceChange={() => {/* handled inside store consumers */}}
+              onClose={() => setShowDevices(false)}
+            />
+          </div>
+        )}
       </div>
       {/* Main Content */}
       <div className="flex-1 flex">
         {/* Video Grid */}
         <div className="flex-1 p-4">
+          {participantsError ? (
+            <div className="text-sm text-red-600 mb-2 flex items-center justify-between">
+              <span>{participantsError}</span>
+              <button
+                className="text-xs px-2 py-1 border rounded hover:bg-gray-50"
+                onClick={async () => {
+                  setParticipantsError(null);
+                  try {
+                    const list = await roomApi.getParticipants(roomId);
+                    setParticipants(list || []);
+                  } catch (e) {
+                    setParticipantsError('Failed to load participants');
+                  }
+                }}
+              >Retry</button>
+            </div>
+          ) : null}
           <VideoGrid participants={participants} />
         </div>
 

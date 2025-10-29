@@ -56,7 +56,14 @@ export const useChat = (roomId) => {
     if (!socket) return; // attach only when socket is ready
     const handleNewMessage = (data) => {
       const { message } = data;
-      if (message.roomId !== roomId) return;
+      if (!message || message.roomId !== roomId) return;
+
+      // Normalize message sentAt date
+      if (message.sentAt && typeof message.sentAt === 'string') {
+        message.sentAt = message.sentAt;
+      } else if (message.createdAt) {
+        message.sentAt = message.createdAt;
+      }
 
       // Deduplicate against latest optimistic message
       const existing = getRoomMessages(roomId);
@@ -66,7 +73,15 @@ export const useChat = (roomId) => {
         last.senderId === message.senderId &&
         last.content === message.content &&
         // within 2s window
-        Math.abs(new Date(message.sentAt) - new Date(last.sentAt)) < 2000
+        (() => {
+          try {
+            const lastTime = last.sentAt ? new Date(last.sentAt).getTime() : 0;
+            const msgTime = message.sentAt ? new Date(message.sentAt).getTime() : 0;
+            return Math.abs(msgTime - lastTime) < 2000;
+          } catch (e) {
+            return false;
+          }
+        })()
       ) {
         // Replace last optimistic with server message
         addMessages(

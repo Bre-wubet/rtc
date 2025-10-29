@@ -28,8 +28,18 @@ const useCallStore = create((set, get) => ({
 
   acceptCall: () => {
     const { emit } = useSocketStore.getState();
-    const callId = get().incomingCall?.call?.id;
+    const incomingCall = get().incomingCall;
+    const callId = incomingCall?.call?.id;
     if (!callId) return;
+    
+    // Set current call immediately so UI can navigate
+    const acceptedCall = {
+      ...incomingCall.call,
+      status: 'ONGOING',
+    };
+    set({ currentCall: acceptedCall, incomingCall: null, isRinging: false });
+    
+    // Emit acceptance to server
     emit(SOCKET_EVENTS.ACCEPT_CALL, { callId });
   },
 
@@ -37,6 +47,11 @@ const useCallStore = create((set, get) => ({
     const { emit } = useSocketStore.getState();
     const callId = get().incomingCall?.call?.id;
     if (!callId) return;
+    
+    // Clear incoming call immediately
+    set({ incomingCall: null, isRinging: false });
+    
+    // Emit rejection to server
     emit(SOCKET_EVENTS.REJECT_CALL, { callId });
   },
 

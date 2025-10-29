@@ -164,9 +164,17 @@ export const setupChatHandlers = (io, socket) => {
         },
       });
 
+      // Format message with proper date serialization
+      const formattedMessage = {
+        ...message,
+        sentAt: message.sentAt ? new Date(message.sentAt).toISOString() : new Date().toISOString(),
+        createdAt: message.createdAt ? new Date(message.createdAt).toISOString() : message.sentAt,
+        senderId: message.senderId || socket.userId,
+      };
+
       // Broadcast to everyone currently in the Socket.IO room
       io.to(roomId).emit(SocketEvents.MESSAGE_RECEIVED, {
-        message,
+        message: formattedMessage,
         from: socket.userId,
         username: socket.user.username,
       });
@@ -183,7 +191,7 @@ export const setupChatHandlers = (io, socket) => {
           if (p.userId === socket.userId) continue; // skip sender
           const userRoom = `user:${p.userId}`;
           io.to(userRoom).emit(SocketEvents.MESSAGE_RECEIVED, {
-            message,
+            message: formattedMessage,
             from: socket.userId,
             username: socket.user.username,
           });
