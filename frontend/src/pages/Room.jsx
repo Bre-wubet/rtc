@@ -212,7 +212,7 @@ const Room = () => {
   
   return (
     <AppLayout fullBleed>
-      <div className="min-h-screen flex flex-col">
+      <div className="h-full flex flex-col overflow-hidden">
         {/* Top Bar */}
         <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70">
           <div className="font-semibold truncate">Room: {room?.name || roomId}</div>
@@ -243,7 +243,7 @@ const Room = () => {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col md:flex-row min-h-0">
+        <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
           {/* Video Area */}
           <div className="flex-1 p-2 sm:p-4 min-h-0">
             <div className="h-full w-full rounded-xl bg-gray-950/2">
@@ -260,7 +260,7 @@ const Room = () => {
             }
           >
             {/* Room Details and Participants */}
-            <div className="overflow-y-auto border-b">
+            <div className="border-b">
               {room && <RoomDetailsPanel room={room} />}
               {participants.length > 0 && <ParticipantsList participants={participants} roomId={roomId} />}
             </div>
