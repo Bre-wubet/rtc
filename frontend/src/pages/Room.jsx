@@ -255,8 +255,8 @@ const Room = () => {
           <div
             className={
               isChatOpen
-                ? 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none flex flex-col'
-                : 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none hidden md:flex md:flex-col'
+                ? 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none flex flex-col min-h-0'
+                : 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none hidden md:flex md:flex-col min-h-0'
             }
           >
             {/* Room Details and Participants */}
@@ -266,7 +266,7 @@ const Room = () => {
             </div>
             
             {/* Chat Panel */}
-            <div className="flex-1 overflow-hidden flex flex-col">
+            <div className="flex-1 overflow-hidden flex flex-col min-h-0">
               <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} />
             </div>
           </div>
