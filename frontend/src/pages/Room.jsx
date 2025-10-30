@@ -212,7 +212,7 @@ const Room = () => {
   
   return (
     <AppLayout fullBleed>
-      <div className="h-full flex flex-col overflow-hidden">
+      <div className="h-full flex flex-col">
         {/* Top Bar */}
         <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70">
           <div className="font-semibold truncate">Room: {room?.name || roomId}</div>
@@ -245,9 +245,21 @@ const Room = () => {
         {/* Main Content */}
         <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
           {/* Video Area */}
-          <div className="flex-1 p-2 sm:p-4 min-h-0">
-            <div className="h-full w-full rounded-xl bg-gray-950/2">
+          <div className="flex-1 p-2 sm:p-4 min-h-0 flex flex-col">
+            <div className="flex-1 h-full w-full rounded-xl bg-gray-950/2">
               <VideoGrid participants={participants} className="" />
+            </div>
+            {/* Controls aligned under video grid on md+ */}
+            <div className="hidden md:block pt-3">
+              <ControlsBar
+                audioOn={audioOn}
+                videoOn={videoOn}
+                onToggleAudio={toggleAudio}
+                onToggleVideo={toggleVideo}
+                onHangUp={() => window.history.back()}
+                isReconnecting={isReconnecting}
+                connectionQuality={connectionQuality}
+              />
             </div>
           </div>
 
@@ -272,19 +284,17 @@ const Room = () => {
           </div>
         </div>
 
-        {/* Controls - sticky on mobile */}
-        <div className="border-t bg-white p-3 sm:p-4 md:sticky md:bottom-0">
-          <div className="max-w-5xl mx-auto">
-            <ControlsBar
-              audioOn={audioOn}
-              videoOn={videoOn}
-              onToggleAudio={toggleAudio}
-              onToggleVideo={toggleVideo}
-              onHangUp={() => window.history.back()}
-              isReconnecting={isReconnecting}
-              connectionQuality={connectionQuality}
-            />
-          </div>
+        {/* Controls - sticky on mobile only */}
+        <div className="md:hidden border-t bg-white p-3 sm:p-4 sticky bottom-0">
+          <ControlsBar
+            audioOn={audioOn}
+            videoOn={videoOn}
+            onToggleAudio={toggleAudio}
+            onToggleVideo={toggleVideo}
+            onHangUp={() => window.history.back()}
+            isReconnecting={isReconnecting}
+            connectionQuality={connectionQuality}
+          />
         </div>
       </div>
       <InviteParticipantsModal

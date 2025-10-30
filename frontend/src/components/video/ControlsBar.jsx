@@ -22,7 +22,8 @@ const ControlsBar = ({
     <>
     <div
       className={clsx(
-        'flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-900 rounded-xl shadow-sm',
+        'mx-auto w-auto max-w-[90vw] grid grid-flow-col auto-cols-max place-items-center gap-3 sm:gap-4 p-2.5 sm:p-3.5 rounded-2xl border border-white/10 bg-gray-900/80 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-gray-900/60',
+        'md:max-w-[70vw] lg:max-w-[60vw]',
         className
       )}
     >
@@ -30,10 +31,10 @@ const ControlsBar = ({
       <button
         onClick={onToggleAudio}
         className={clsx(
-          'w-12 h-12 rounded-full flex items-center justify-center transition-colors',
+          'w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-transparent',
           audioOn
-            ? 'bg-white hover:bg-gray-200'
-            : 'bg-red-600 hover:bg-red-700'
+            ? 'bg-white hover:bg-gray-200 active:scale-95'
+            : 'bg-red-600 hover:bg-red-700 active:scale-95'
         )}
       >
         {audioOn ? (
@@ -60,10 +61,10 @@ const ControlsBar = ({
       <button
         onClick={onToggleVideo}
         className={clsx(
-          'w-12 h-12 rounded-full flex items-center justify-center transition-colors',
+          'w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-transparent',
           videoOn
-            ? 'bg-white hover:bg-gray-200'
-            : 'bg-red-600 hover:bg-red-700'
+            ? 'bg-white hover:bg-gray-200 active:scale-95'
+            : 'bg-red-600 hover:bg-red-700 active:scale-95'
         )}
       >
         {videoOn ? (
@@ -85,7 +86,7 @@ const ControlsBar = ({
       {onShareScreen && (
         <button
           onClick={onShareScreen}
-          className="w-12 h-12 rounded-full bg-white hover:bg-gray-200 flex items-center justify-center transition-colors"
+          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-gray-200 active:scale-95 flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400"
         >
           <svg className="w-6 h-6 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
             <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
@@ -102,7 +103,7 @@ const ControlsBar = ({
       {onMoreOptions && (
         <button
           onClick={onMoreOptions}
-          className="w-12 h-12 rounded-full bg-white hover:bg-gray-200 flex items-center justify-center transition-colors"
+          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-gray-200 active:scale-95 flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-400"
         >
           <svg className="w-6 h-6 text-gray-900" fill="currentColor" viewBox="0 0 20 20">
             <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
@@ -113,7 +114,7 @@ const ControlsBar = ({
       {/* Hang Up */}
       <button
         onClick={onHangUp}
-        className="w-12 h-12 rounded-full bg-red-600 hover:bg-red-700 flex items-center justify-center transition-colors"
+        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-red-600 hover:bg-red-700 active:scale-95 flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-300"
       >
         <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
           <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -121,12 +122,12 @@ const ControlsBar = ({
       </button>
     </div>
     {/* Device selectors */}
-    <div className={clsx('flex items-center gap-2 mt-3 px-1')}
+    <div className={clsx('mx-auto w-auto max-w-[90vw] md:max-w-[70vw] lg:max-w-[60vw] flex items-center gap-2 mt-3 px-1 pt-3 border-t border-white/10 text-gray-300')}
     >
       {onSwitchMic && (
         <button
           onClick={onSwitchMic}
-          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border"
+          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border border-gray-200 text-gray-900"
         >
           Switch Mic
         </button>
@@ -134,7 +135,7 @@ const ControlsBar = ({
       {onSwitchCamera && (
         <button
           onClick={onSwitchCamera}
-          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border"
+          className="px-3 py-1.5 text-xs bg-white hover:bg-gray-100 rounded border border-gray-200 text-gray-900"
         >
           Switch Camera
         </button>

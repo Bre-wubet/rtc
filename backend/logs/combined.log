@@ -1122,3 +1122,66 @@ Foreign key constraint violated on the constraint: `RoomParticipant_roomId_fkey`
 2025-10-30 06:07:37 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhamnj3f000evzxk6zvkckoi","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
 2025-10-30 06:07:37 [info]: User Brie joined room cmhamnj3f000evzxk6zvkckoi
 2025-10-30 06:07:37 [info]: User Brie joined room cmhamnj3f000evzxk6zvkckoi
+2025-10-30 06:09:37 [debug]: Rate limit cleanup: 1 active entries
+2025-10-30 06:19:37 [debug]: Rate limit cleanup: 1 active entries
+2025-10-30 06:29:37 [debug]: Rate limit cleanup: 1 active entries
+2025-10-30 06:39:37 [debug]: Rate limit cleanup: 1 active entries
+2025-10-30 06:44:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc6yvpc0006vzncrz8euhwo/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:00 [info]: User brwubet left room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc6yvpc0006vzncrz8euhwo/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:00 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhc6yvpc0006vzncrz8euhwo","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc6yvpc0006vzncrz8euhwo/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc6yvpc0006vzncrz8euhwo/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:00 [info]: User cmhbzpbpa000vvzmcp5uw4lj8 left room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:01 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhc6yvpc0006vzncrz8euhwo","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:01 [info]: User brwubet joined room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:01 [info]: User brwubet joined room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:07 [debug]: User brwubet is typing in room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:09 [debug]: Message sent by brwubet in room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:20 [info]: User brwubet left room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:20 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc6yvpc0006vzncrz8euhwo/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/auth/search?q=&limit=100","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: User cmhbzpbpa000vvzmcp5uw4lj8 left room cmhc6yvpc0006vzncrz8euhwo
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/auth/search?q=&limit=100","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:20 [info]: Incoming request {"method":"GET","url":"/api/auth/search?q=&limit=100","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:21 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:25 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc8xpxy0022vzhcqabel673/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc8xpxy0022vzhcqabel673/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc8xpxy0022vzhcqabel673/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhc8xpxy0022vzhcqabel673","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhc8xpxy0022vzhcqabel673/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: User brwubet left room cmhc8xpxy0022vzhcqabel673
+2025-10-30 06:44:26 [info]: User cmhbzpbpa000vvzmcp5uw4lj8 left room cmhc8xpxy0022vzhcqabel673
+2025-10-30 06:44:26 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhc8xpxy0022vzhcqabel673","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:26 [info]: User brwubet joined room cmhc8xpxy0022vzhcqabel673
+2025-10-30 06:44:26 [info]: User brwubet joined room cmhc8xpxy0022vzhcqabel673
+2025-10-30 06:44:43 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: Room created: cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:43 [info]: Call started: cmhcvs3o6001gvz748pjicls7
+2025-10-30 06:44:43 [info]: Push notification to cmhbzpbpa000vvzmcp5uw4lj8: {"type":"incoming_call","title":"Incoming Call","body":"diana is calling","data":{"callId":"cmhcvs3o6001gvz748pjicls7","callerName":"diana","callType":"VOICE"}}
+2025-10-30 06:44:43 [info]: SMS notification to cmhbzpbpa000vvzmcp5uw4lj8: You have an incoming call from diana
+2025-10-30 06:44:43 [info]: Incoming call notification sent to cmhbzpbpa000vvzmcp5uw4lj8
+2025-10-30 06:44:43 [info]: Call started: cmhcvs3o6001gvz748pjicls7 by diana
+2025-10-30 06:44:43 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhcvs3nx001cvz74zj148cc1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: Starting recording for call cmhcvs3o6001gvz748pjicls7
+2025-10-30 06:44:43 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhcvs3nx001cvz74zj148cc1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: Media stream created: cmhcvs3p0001ivz74cyfvxmmy
+2025-10-30 06:44:43 [info]: Recording started: rec_cmhcvs3o6001gvz748pjicls7_1761795883186 for call cmhcvs3o6001gvz748pjicls7
+2025-10-30 06:44:43 [debug]: Recording started for call cmhcvs3o6001gvz748pjicls7: rec_cmhcvs3o6001gvz748pjicls7_1761795883186
+2025-10-30 06:44:43 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhcvs3nx001cvz74zj148cc1/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhcvs3nx001cvz74zj148cc1/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: User diana left room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:43 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhcvs3nx001cvz74zj148cc1","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-10-30 06:44:43 [info]: User cmhamnj2y0004vzxkh4w0mzbs left room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:43 [info]: User diana joined room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:43 [info]: User diana joined room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:48 [debug]: User diana is typing in room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:51 [debug]: Message sent by diana in room cmhcvs3nx001cvz74zj148cc1
+2025-10-30 06:44:59 [info]: Call status updated: cmhcvs3o6001gvz748pjicls7 -> CANCELLED
+2025-10-30 06:44:59 [info]: Call rejected: cmhcvs3o6001gvz748pjicls7 by brwubet
+2025-10-30 06:45:01 [debug]: User brwubet is typing in room cmhc8xpxy0022vzhcqabel673
+2025-10-30 06:45:03 [debug]: Message sent by brwubet in room cmhc8xpxy0022vzhcqabel673
