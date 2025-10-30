@@ -2,10 +2,11 @@
  * useMediaStream Hook
  * Manages user media streams (mic/camera)
  */
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useRef, useState } from 'react';
 import useMediaStore from '../store/useMediaStore.js';
 import usePeerStore from '../store/usePeerStore.js';
-import { getMediaDevices, getMediaStream } from '../utils/mediaDevices.js';
+import { getMediaDevices, getMicrophoneStream, getCameraStream } from '../utils/mediaDevices.js';
+import { CALL_TYPE } from '../utils/constants.js';
 
 export const useMediaStream = () => {
   const {
@@ -20,6 +21,7 @@ export const useMediaStream = () => {
   const { setLocalStream, localStream } = usePeerStore();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const isInitializingRef = useRef(false);
 
   // Get available devices on mount
   useEffect(() => {
@@ -36,6 +38,8 @@ export const useMediaStream = () => {
 
   // Initialize media stream
   const initializeStream = useCallback(async () => {
+    if (isInitializingRef.current) return; // prevent duplicate invokes in StrictMode/dev
+    isInitializingRef.current = true;
     setIsLoading(true);
     setError(null);
 
@@ -43,20 +47,54 @@ export const useMediaStream = () => {
       const audioDeviceId = selectedDevices.audioInput;
       const videoDeviceId = selectedDevices.videoInput;
 
-      const stream = await getMediaStream(
-        audioDeviceId,
-        videoDeviceId
-      );
+      // Determine desired media based on current toggles
+      const wantAudio = true; // always request audio for calls
+      const wantVideo = videoOn === true; // request video only if enabled
 
-      setLocalStream(stream);
-      setError(null);
+      let audioStream = null;
+      let videoStream = null;
+
+      if (wantAudio) {
+        try {
+          audioStream = await getMicrophoneStream(audioDeviceId);
+        } catch (e) {
+          // If mic permission denied, surface error but continue to try video if requested
+          console.warn('Microphone permission failed:', e);
+        }
+      }
+
+      if (wantVideo) {
+        try {
+          videoStream = await getCameraStream(videoDeviceId);
+        } catch (e) {
+          // Fallback: if camera denied, continue with audio-only
+          console.warn('Camera permission failed:', e);
+        }
+      }
+
+      const tracks = [];
+      if (audioStream) tracks.push(...audioStream.getAudioTracks());
+      if (videoStream) tracks.push(...videoStream.getVideoTracks());
+
+      if (tracks.length === 0) {
+        // No permissions granted: set empty stream to keep UI stable and show actionable error
+        setLocalStream(new MediaStream());
+        setAudio(false);
+        setVideo(false);
+        setError('Microphone/Camera permission denied. Enable access and retry from browser address bar (lock icon).');
+      } else {
+        const combined = new MediaStream(tracks);
+        setLocalStream(combined);
+        setError(null);
+      }
     } catch (error) {
       console.error('Error initializing media stream:', error);
       setError(error.message);
     } finally {
       setIsLoading(false);
+      isInitializingRef.current = false;
     }
-  }, [selectedDevices, setLocalStream]);
+  }, [selectedDevices, videoOn, setLocalStream]);
 
   // Stop media stream
   const stopStream = useCallback(() => {

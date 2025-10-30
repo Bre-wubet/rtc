@@ -103,21 +103,23 @@ class RoomService {
    */
   async setupConnectionsByRoomType(room, userId, sendOffer) {
     const { type } = room;
+    const getPid = (p) => p?.userId ?? p?.user?.id ?? p?.id;
     
     switch (type) {
       case ROOM_TYPE.ONE_TO_ONE:
         // Find the other participant
-        const otherParticipant = room.participants.find(p => p.userId !== userId);
+        const otherParticipant = (room.participants || []).find(p => getPid(p) && getPid(p) !== userId);
         if (otherParticipant) {
-          await sendOffer(otherParticipant.userId);
+          await sendOffer(getPid(otherParticipant));
         }
         break;
         
       case ROOM_TYPE.MANY_TO_MANY:
         // Connect to all participants
-        for (const participant of room.participants) {
-          if (participant.userId !== userId) {
-            await sendOffer(participant.userId);
+        for (const participant of (room.participants || [])) {
+          const pid = getPid(participant);
+          if (pid && pid !== userId) {
+            await sendOffer(pid);
           }
         }
         break;
@@ -125,11 +127,12 @@ class RoomService {
       case ROOM_TYPE.ONE_TO_MANY:
         // If user is host, send offers to all participants
         // If user is participant, wait for offer from host
-        const isHost = room.participants.find(p => p.userId === userId)?.role === 'HOST';
+        const isHost = (room.participants || []).find(p => getPid(p) === userId)?.role === 'HOST';
         if (isHost) {
-          for (const participant of room.participants) {
-            if (participant.userId !== userId) {
-              await sendOffer(participant.userId);
+          for (const participant of (room.participants || [])) {
+            const pid = getPid(participant);
+            if (pid && pid !== userId) {
+              await sendOffer(pid);
             }
           }
         }
@@ -138,11 +141,12 @@ class RoomService {
       case ROOM_TYPE.MANY_TO_ONE:
         // If user is the target, wait for offers
         // If user is participant, send offer to target
-        const isTarget = room.participants.find(p => p.userId === userId)?.role === 'TARGET';
+        const isTarget = (room.participants || []).find(p => getPid(p) === userId)?.role === 'TARGET';
         if (!isTarget) {
-          const target = room.participants.find(p => p.role === 'TARGET');
-          if (target) {
-            await sendOffer(target.userId);
+          const target = (room.participants || []).find(p => p.role === 'TARGET');
+          const targetId = target && getPid(target);
+          if (targetId) {
+            await sendOffer(targetId);
           }
         }
         break;

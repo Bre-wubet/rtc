@@ -2,7 +2,7 @@
  * Room Page
  * Main WebRTC room interface
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import useAuthStore from '../store/useAuthStore.js';
 import { useMediaStream } from '../hooks/useMediaStream.js';
@@ -46,6 +46,13 @@ const Room = () => {
     });
   };
   const { emit, on, off } = useSocketStore();
+  
+  // If a call becomes active, ensure we don't block on local room loading spinner
+  useEffect(() => {
+    if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
+      setIsLoading(false);
+    }
+  }, [currentCall, callType]);
 
   // Ensure participants are unique by userId to avoid duplicate keys/rendering
   const uniqueParticipants = useMemo(() => {
@@ -64,8 +71,13 @@ const Room = () => {
   }, [initializeStream]);
 
   // Ensure backend join + socket join on mount; hydrate participants from server payloads
+  const hasJoinedRef = useRef(false);
   useEffect(() => {
     if (!roomId) return;
+    // If a call is already active, let VideoCallRoom manage room joining
+    if (currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) return;
+    if (hasJoinedRef.current) return;
+    hasJoinedRef.current = true;
     setIsLoading(true);
     
     const doJoin = async () => {
@@ -166,8 +178,9 @@ const Room = () => {
       off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
       off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
       off(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
+      hasJoinedRef.current = false;
     };
-  }, [roomId, emit, on, off]);
+  }, [roomId, emit, on, off, currentCall, callType]);
 
   // Add current user to participants
   useEffect(() => {
@@ -186,9 +199,14 @@ const Room = () => {
     }
   }, [localStream, user, audioOn, videoOn]);
 
-  const handleSendMessage = (content) => {
+  const handleSendMessage = useCallback((content) => {
     sendMessage(content);
-  };
+  }, [sendMessage]);
+
+  // If in an active call, render call UI immediately (VideoCallRoom manages its own loading)
+  if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
+    return <VideoCallRoom />;
+  }
 
   // Show loading or error state
   if (isLoading) {
@@ -217,10 +235,7 @@ const Room = () => {
     );
   }
 
-  // Render video call room if in a call
-  if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
-    return <VideoCallRoom />;
-  }
+  // Normal room UI
   
   return (
     <AppLayout fullBleed>

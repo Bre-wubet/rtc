@@ -33,7 +33,14 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
       
       // Play ringtone
       if (audioRef.current) {
-        audioRef.current.play().catch((e) => console.warn('Could not play ringtone:', e));
+        audioRef.current.play().catch((e) => {
+          if (e?.name === 'AbortError') {
+            // benign: interrupted due to quick unmount/navigation
+            return;
+          }
+          // optional: keep a concise warning for other errors
+          console.warn('Could not play ringtone:', e?.message || e);
+        });
       }
     }
 

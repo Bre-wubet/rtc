@@ -25,10 +25,12 @@ export const useWebRTC = (roomId) => {
   // Handle incoming offer
   const handleOffer = useCallback(
     async (data) => {
-      const { userId, offer } = data;
+      const peerUserId = data?.userId || data?.from || data?.senderId;
+      const { offer } = data;
       
       try {
-        const peerConnection = createPeerConnection(userId);
+        if (!peerUserId) throw new Error('Missing peer user id in OFFER');
+        const peerConnection = createPeerConnection(peerUserId);
         
         // Set remote description
         await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
@@ -40,7 +42,7 @@ export const useWebRTC = (roomId) => {
         // Send answer
         emit(SOCKET_EVENTS.ANSWER, {
           roomId,
-          targetUserId: userId,
+          targetUserId: peerUserId,
           answer,
         });
       } catch (error) {
@@ -53,8 +55,9 @@ export const useWebRTC = (roomId) => {
   // Handle incoming answer
   const handleAnswer = useCallback(
     async (data) => {
-      const { userId, answer } = data;
-      const peerConnection = peers[userId];
+      const peerUserId = data?.userId || data?.from || data?.senderId;
+      const { answer } = data;
+      const peerConnection = peers[peerUserId];
 
       if (peerConnection) {
         try {
@@ -70,8 +73,9 @@ export const useWebRTC = (roomId) => {
   // Handle ICE candidates
   const handleIceCandidate = useCallback(
     (data) => {
-      const { userId, candidate } = data;
-      const peerConnection = peers[userId];
+      const peerUserId = data?.userId || data?.from || data?.senderId;
+      const { candidate } = data;
+      const peerConnection = peers[peerUserId];
 
       if (peerConnection) {
         try {
