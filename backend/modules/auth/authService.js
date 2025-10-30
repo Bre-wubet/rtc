@@ -7,6 +7,7 @@ import prisma from '../../config/db.js';
 import { generateToken } from '../../utils/jwt.js';
 import { generateSocketToken } from '../../utils/jwt.js';
 import logger from '../../utils/logger.js';
+import { updatePresence } from '../../services/presenceService.js';
 
 const SALT_ROUNDS = 10;
 
@@ -97,11 +98,19 @@ export const loginUser = async (credentials) => {
       }
     }
 
-    // Touch lastSeen only. Online presence is driven by socket connect/disconnect
+    // Update lastSeen and optimistically mark presence ONLINE
     await prisma.user.update({
       where: { id: user.id },
       data: { lastSeen: new Date() },
     });
+
+    // Ensure presence reflects ONLINE on successful login (socket will also set this)
+    try {
+      await updatePresence(user.id, { isOnline: true, status: 'ONLINE' });
+    } catch (e) {
+      // Non-fatal: socket connection will correct presence shortly
+      logger.warn?.('Failed to update presence on login, will rely on socket connect');
+    }
 
     // Generate tokens
     const token = generateToken({ userId: user.id, username: user.username });
@@ -116,7 +125,7 @@ export const loginUser = async (credentials) => {
         email: user.email,
         phoneNumber: user.phoneNumber,
         avatarUrl: user.avatarUrl,
-        status: user.status || 'OFFLINE',
+        status: 'ONLINE',
       },
       token,
       socketToken,

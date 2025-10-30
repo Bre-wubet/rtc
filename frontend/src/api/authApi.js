@@ -62,6 +62,19 @@ export const authApi = {
     const response = await apiClient.get('/auth/contacts');
     return response.data?.data;
   },
+
+  /**
+   * Logout user
+   */
+  logout: async () => {
+    try {
+      const response = await apiClient.post('/auth/logout');
+      return response.data?.data;
+    } catch (e) {
+      // Non-fatal; socket disconnect will also mark offline
+      return null;
+    }
+  },
 };
 
 export default authApi;

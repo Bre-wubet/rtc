@@ -4,6 +4,7 @@
  */
 import authService from './authService.js';
 import { sendSuccess, sendError } from '../../utils/response.js';
+import { updatePresence } from '../../services/presenceService.js';
 
 /**
  * Register endpoint
@@ -45,6 +46,20 @@ export const login = async (req, res) => {
     return sendSuccess(res, result, 'Logged in successfully');
   } catch (error) {
     return sendError(res, error.message, 401);
+  }
+};
+
+/**
+ * Logout endpoint
+ */
+export const logout = async (req, res) => {
+  try {
+    // Mark user offline immediately; socket disconnect also handles this, but this is a safety net
+    await updatePresence(req.userId, { isOnline: false, status: 'OFFLINE', lastActive: new Date() });
+
+    return sendSuccess(res, null, 'Logged out successfully');
+  } catch (error) {
+    return sendError(res, error.message, 400);
   }
 };
 
@@ -156,6 +171,7 @@ export const uploadAvatar = async (req, res) => {
 export default {
   register,
   login,
+  logout,
   getMe,
   updateProfile,
   changePassword,

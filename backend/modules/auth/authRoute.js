@@ -15,6 +15,7 @@ router.post('/login', asyncHandler(authController.login));
 
 // Protected routes
 router.get('/me', authenticate, asyncHandler(authController.getMe));
+router.post('/logout', authenticate, asyncHandler(authController.logout));
 router.patch('/profile', authenticate, asyncHandler(authController.updateProfile));
 router.post('/change-password', authenticate, asyncHandler(authController.changePassword));
 router.get('/search', authenticate, asyncHandler(authController.searchUsers));

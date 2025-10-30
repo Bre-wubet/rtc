@@ -5,8 +5,6 @@
 
 /**
  * Validate SDP offer/answer format
- * @param {Object} sdp - Session Description Protocol object
- * @returns {boolean} Is valid SDP
  */
 export const isValidSDP = (sdp) => {
   if (!sdp) return false;
@@ -17,8 +15,6 @@ export const isValidSDP = (sdp) => {
 
 /**
  * Validate ICE candidate
- * @param {Object} candidate - ICE candidate object
- * @returns {boolean} Is valid ICE candidate
  */
 export const isValidIceCandidate = (candidate) => {
   if (!candidate) return false;
@@ -29,8 +25,6 @@ export const isValidIceCandidate = (candidate) => {
 
 /**
  * Extract connection quality from stats
- * @param {Object} stats - WebRTC stats
- * @returns {Object} Quality metrics
  */
 export const extractConnectionQuality = (stats) => {
   const quality = {
@@ -70,7 +64,6 @@ export const extractConnectionQuality = (stats) => {
 
 /**
  * Generate a unique peer connection ID
- * @returns {string} Unique peer connection ID
  */
 export const generatePeerConnectionId = () => {
   return `peer_${Date.now()}_${Math.random().toString(36).substring(7)}`;
@@ -78,9 +71,6 @@ export const generatePeerConnectionId = () => {
 
 /**
  * Create data channel configuration
- * @param {string} label - Data channel label
- * @param {boolean} ordered - Whether messages should be ordered
- * @returns {Object} Data channel configuration
  */
 export const createDataChannelConfig = (label, ordered = true) => {
   return {
@@ -93,8 +83,6 @@ export const createDataChannelConfig = (label, ordered = true) => {
 
 /**
  * Parse RTC configuration from client
- * @param {Object} clientConfig - Client RTC configuration
- * @returns {Object} Parsed RTC configuration
  */
 export const parseRTCConfig = (clientConfig) => {
   return {
@@ -106,9 +94,6 @@ export const parseRTCConfig = (clientConfig) => {
 
 /**
  * Log WebRTC statistics
- * @param {RTCPeerConnection} pc - Peer connection
- * @param {string} userId - User ID
- * @param {Logger} logger - Logger instance
  */
 export const logWebRTCStats = async (pc, userId, logger) => {
   try {

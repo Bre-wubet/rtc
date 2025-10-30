@@ -38,6 +38,12 @@ const useAuthStore = create(
           // Store tokens in sessionStorage to isolate per-tab sessions
           sessionStorage.setItem('token', token);
           if (socketToken) sessionStorage.setItem('socketToken', socketToken);
+
+          // Proactively connect socket to reflect ONLINE presence immediately
+          try {
+            const connect = useSocketStore.getState().connect;
+            if (typeof connect === 'function') connect(token);
+          } catch (_) {}
           return { success: true, user };
         } catch (error) {
           const errorMessage = error.response?.data?.message || error.message;
@@ -75,7 +81,11 @@ const useAuthStore = create(
       /**
        * Logout user
        */
-      logout: () => {
+      logout: async () => {
+        // Inform backend to set OFFLINE as a safety net
+        try {
+          await authApi.logout();
+        } catch (_) {}
         try {
           const disconnect = useSocketStore.getState().disconnect;
           if (typeof disconnect === 'function') disconnect();
