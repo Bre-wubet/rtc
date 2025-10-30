@@ -7,11 +7,11 @@ import VideoTile from './VideoTile.jsx';
 
 const VideoGrid = ({ participants = [], className, onTileClick }) => {
   const getGridCols = (count) => {
-    if (count === 1) return 'grid-cols-1';
-    if (count === 2) return 'grid-cols-2';
-    if (count <= 4) return 'grid-cols-2';
-    if (count <= 9) return 'grid-cols-3';
-    return 'grid-cols-4';
+    if (count <= 1) return 'grid-cols-1';
+    if (count === 2) return 'grid-cols-2 md:grid-cols-2';
+    if (count <= 4) return 'grid-cols-2 md:grid-cols-2 lg:grid-cols-3';
+    if (count <= 9) return 'grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4';
+    return 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5';
   };
 
   if (participants.length === 0) {
@@ -25,7 +25,7 @@ const VideoGrid = ({ participants = [], className, onTileClick }) => {
   return (
     <div
       className={clsx(
-        'grid gap-4 h-full w-full',
+        'grid gap-2 sm:gap-3 md:gap-4 h-full w-full content-start auto-rows-fr',
         getGridCols(participants.length),
         className
       )}

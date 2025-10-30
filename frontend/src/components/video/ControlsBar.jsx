@@ -22,7 +22,7 @@ const ControlsBar = ({
     <>
     <div
       className={clsx(
-        'flex items-center justify-center space-x-4 p-4 bg-gray-900 rounded-lg',
+        'flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-900 rounded-xl shadow-sm',
         className
       )}
     >
@@ -121,7 +121,8 @@ const ControlsBar = ({
       </button>
     </div>
     {/* Device selectors */}
-    <div className={clsx('flex items-center gap-2 mt-3')}>
+    <div className={clsx('flex items-center gap-2 mt-3 px-1')}
+    >
       {onSwitchMic && (
         <button
           onClick={onSwitchMic}

@@ -56,6 +56,14 @@ export const roomApi = {
   },
 
   /**
+   * Update room settings
+   */
+  updateRoom: async (roomId, data) => {
+    const response = await apiClient.patch(`/rooms/${roomId}`, data);
+    return unwrap(response);
+  },
+
+  /**
    * Get participants in a room
    */
   getParticipants: async (roomId) => {
@@ -64,10 +72,42 @@ export const roomApi = {
   },
 
   /**
+   * Add participants to a room
+   */
+  addParticipants: async (roomId, participantIds) => {
+    const response = await apiClient.post(`/rooms/${roomId}/participants`, { participantIds });
+    return unwrap(response);
+  },
+
+  /**
+   * Remove a participant from a room
+   */
+  removeParticipant: async (roomId, participantId) => {
+    const response = await apiClient.delete(`/rooms/${roomId}/participants/${participantId}`);
+    return unwrap(response);
+  },
+
+  /**
    * Update my participant media state
    */
   updateParticipantMedia: async (roomId, data) => {
     const response = await apiClient.patch(`/rooms/${roomId}/participant/media`, data);
+    return unwrap(response);
+  },
+
+  /**
+   * Mute/unmute a participant
+   */
+  muteParticipant: async (roomId, participantId, muted) => {
+    const response = await apiClient.patch(`/rooms/${roomId}/participants/${participantId}/mute`, { muted });
+    return unwrap(response);
+  },
+
+  /**
+   * Enable/disable a participant's video
+   */
+  disableParticipantVideo: async (roomId, participantId, disabled) => {
+    const response = await apiClient.patch(`/rooms/${roomId}/participants/${participantId}/video`, { disabled });
     return unwrap(response);
   },
 };

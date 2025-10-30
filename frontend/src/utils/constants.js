@@ -22,6 +22,12 @@ export const SOCKET_EVENTS = {
   ROOM_LEFT: 'room_left',
   USER_JOINED: 'user_joined',
   USER_LEFT: 'user_left',
+  ROOM_DATA: 'room_data',
+  UPDATE_ROOM: 'update_room',
+  ROOM_UPDATED: 'room_updated',
+  REMOVE_PARTICIPANT: 'remove_participant',
+  MUTE_PARTICIPANT: 'mute_participant',
+  DISABLE_VIDEO: 'disable_video',
 
   // WebRTC Signaling
   OFFER: 'offer',
@@ -58,6 +64,9 @@ export const SOCKET_EVENTS = {
   // Participants
   PARTICIPANT_JOINED: 'participant_joined',
   PARTICIPANT_LEFT: 'participant_left',
+  ADD_PARTICIPANTS: 'add_participants',
+  PARTICIPANTS_ADDED: 'participants_added',
+  PARTICIPANTS_ADDED_SUCCESS: 'participants_added_success',
   
   // Room Invitations
   ROOM_INVITATION: 'room_invitation',

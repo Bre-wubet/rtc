@@ -26,7 +26,7 @@ const ChatPanel = ({ roomId, onSendMessage, onSendMedia, typingUsers = [] }) => 
   return (
     <div className="flex flex-col h-full bg-white">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
         {messages.map((message) => (
           <ChatMessage key={message.id} message={message} showReadReceipts />
         ))}
@@ -35,7 +35,9 @@ const ChatPanel = ({ roomId, onSendMessage, onSendMedia, typingUsers = [] }) => 
       </div>
 
       {/* Input */}
-      <MessageInput onSend={onSendMessage} onMediaSend={onSendMedia} roomId={roomId} />
+      <div className="border-t sticky bottom-0 bg-white p-2 sm:p-3">
+        <MessageInput onSend={onSendMessage} onMediaSend={onSendMedia} roomId={roomId} />
+      </div>
     </div>
   );
 };

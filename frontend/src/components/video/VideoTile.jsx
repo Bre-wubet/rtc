@@ -20,7 +20,7 @@ const VideoTile = ({ participant, onClick, className }) => {
   return (
     <div
       className={clsx(
-        'relative rounded-lg overflow-hidden bg-gray-900 aspect-video cursor-pointer group hover:shadow-lg transition-shadow',
+        'relative rounded-xl overflow-hidden bg-gray-900 aspect-video cursor-pointer group hover:shadow-lg hover:ring-1 hover:ring-white/10 transition-all',
         className
       )}
       onClick={() => onClick && onClick(participant)}
@@ -46,7 +46,7 @@ const VideoTile = ({ participant, onClick, className }) => {
       )}
 
       {/* User info overlay */}
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2 sm:p-3">
         <div className="flex items-center space-x-2">
           <Avatar
             src={avatarUrl}
@@ -55,9 +55,9 @@ const VideoTile = ({ participant, onClick, className }) => {
             status={participant.status || 'ONLINE'}
           />
           <div className="flex-1 min-w-0">
-            <p className="text-white text-sm font-medium truncate">{name}</p>
+            <p className="text-white text-xs sm:text-sm font-medium truncate">{name}</p>
             {isMuted && (
-              <p className="text-white/70 text-xs">Muted</p>
+              <p className="text-white/70 text-[10px] sm:text-xs">Muted</p>
             )}
           </div>
 

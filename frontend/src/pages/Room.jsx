@@ -18,6 +18,11 @@ import ChatPanel from '../components/chat/ChatPanel.jsx';
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 import AppLayout from '../components/layout/AppLayout.jsx';
+import { 
+  InviteParticipantsModal,
+  RoomDetailsPanel,
+  ParticipantsList 
+} from '../components/room/index.js';
 
 const Room = () => {
   const { roomId } = useParams();
@@ -26,7 +31,12 @@ const Room = () => {
   const { isReconnecting, connectionQuality, callType } = usePeerStore();
   const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [showInviteModal, setShowInviteModal] = useState(false);
   const [participants, setParticipants] = useState([]);
+  const [room, setRoom] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const participantsRef = useRef([]);
   const setParticipantsSafe = (updater) => {
     setParticipants((prev) => {
@@ -44,6 +54,8 @@ const Room = () => {
   // Ensure backend join + socket join on mount; hydrate participants from server payloads
   useEffect(() => {
     if (!roomId) return;
+    setIsLoading(true);
+    
     const doJoin = async () => {
       try {
         await roomApi.joinRoom(roomId);
@@ -72,11 +84,15 @@ const Room = () => {
 
     const handleRoomJoined = (payload) => {
       const room = payload?.room;
+      setRoom(room);
+      setIsLoading(false);
+      
       const serverParticipants = (room?.participants || []).map((p) => ({
         id: p.user?.id || p.id,
         userId: p.user?.id || p.id,
         name: p.user?.username || p.username,
         avatarUrl: p.user?.avatarUrl || p.avatarUrl,
+        status: p.status || 'ONLINE'
       }));
       if (serverParticipants.length) {
         setParticipantsSafe((prev) => {
@@ -95,6 +111,7 @@ const Room = () => {
         userId: p.user?.id || p.id,
         name: p.user?.username || p.username,
         avatarUrl: p.user?.avatarUrl || p.avatarUrl,
+        status: p.status || 'ONLINE'
       });
     };
 
@@ -104,9 +121,30 @@ const Room = () => {
       removeParticipant(id);
     };
 
+    const handleParticipantsAdded = (data) => {
+      const added = data?.participants || [];
+      if (!added.length) return;
+      added.forEach((p) => {
+        upsertParticipant({
+          id: p.id,
+          userId: p.id,
+          name: p.username,
+          status: p.status || 'ONLINE'
+        });
+      });
+    };
+    
+    const handleRoomUpdated = (data) => {
+      if (data.roomId === roomId) {
+        setRoom(prevRoom => ({ ...prevRoom, ...data.updates }));
+      }
+    };
+
     on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
     on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
     on(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+    on(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
+    on(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
 
     return () => {
       emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
@@ -114,6 +152,8 @@ const Room = () => {
       off(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
       off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
       off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+      off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
+      off(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
     };
   }, [roomId, emit, on, off]);
 
@@ -138,54 +178,122 @@ const Room = () => {
     sendMessage(content);
   };
 
+  // Show loading or error state
+  if (isLoading) {
+    return (
+      <AppLayout fullBleed>
+        <div className="flex items-center justify-center h-full">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <AppLayout fullBleed>
+        <div className="flex flex-col items-center justify-center h-full">
+          <div className="text-red-500 text-xl mb-4">{error}</div>
+          <button
+            onClick={() => window.history.back()}
+            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+          >
+            Back
+          </button>
+        </div>
+      </AppLayout>
+    );
+  }
+
   // Render video call room if in a call
   if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
     return <VideoCallRoom />;
   }
   
   return (
-    <AppLayout>
-    <div className="min-h-screen flex flex-col">
-      {/* Room Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b bg-white">
-        <div className="font-semibold">Room: {roomId}</div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigator.clipboard.writeText(window.location.href)}
-            className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"
-            title="Copy invite link"
+    <AppLayout fullBleed>
+      <div className="min-h-screen flex flex-col">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70">
+          <div className="font-semibold truncate">Room: {room?.name || roomId}</div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigator.clipboard.writeText(window.location.href)}
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"
+              title="Copy invite link"
+            >
+              Copy Link
+            </button>
+            <button
+              onClick={() => setShowInviteModal(true)}
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 hidden md:inline-flex"
+              title="Add people"
+            >
+              Add People
+            </button>
+            {/* Mobile chat toggle */}
+            <button
+              onClick={() => setIsChatOpen((v) => !v)}
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 md:hidden"
+              title="Toggle chat"
+            >
+              {isChatOpen ? 'Hide Chat' : 'Show Chat'}
+            </button>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex-1 flex flex-col md:flex-row min-h-0">
+          {/* Video Area */}
+          <div className="flex-1 p-2 sm:p-4 min-h-0">
+            <div className="h-full w-full rounded-xl bg-gray-950/2">
+              <VideoGrid participants={participants} className="" />
+            </div>
+          </div>
+
+          {/* Right sidebar with Room Details, Participants and Chat */}
+          <div
+            className={
+              isChatOpen
+                ? 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none flex flex-col'
+                : 'md:w-96 w-full border-t md:border-t-0 md:border-l bg-white h-[45vh] md:h-auto md:max-h-none hidden md:flex md:flex-col'
+            }
           >
-            Copy Link
-          </button>
-        </div>
-      </div>
-      {/* Main Content */}
-      <div className="flex-1 flex">
-        {/* Video Grid */}
-        <div className="flex-1 p-4">
-          <VideoGrid participants={participants} />
+            {/* Room Details and Participants */}
+            <div className="overflow-y-auto border-b">
+              {room && <RoomDetailsPanel room={room} />}
+              {participants.length > 0 && <ParticipantsList participants={participants} roomId={roomId} />}
+            </div>
+            
+            {/* Chat Panel */}
+            <div className="flex-1 overflow-hidden flex flex-col">
+              <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} />
+            </div>
+          </div>
         </div>
 
-        {/* Chat Sidebar */}
-        <div className="w-80 border-l bg-white">
-          <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} />
+        {/* Controls - sticky on mobile */}
+        <div className="border-t bg-white p-3 sm:p-4 md:sticky md:bottom-0">
+          <div className="max-w-5xl mx-auto">
+            <ControlsBar
+              audioOn={audioOn}
+              videoOn={videoOn}
+              onToggleAudio={toggleAudio}
+              onToggleVideo={toggleVideo}
+              onHangUp={() => window.history.back()}
+              isReconnecting={isReconnecting}
+              connectionQuality={connectionQuality}
+            />
+          </div>
         </div>
       </div>
-
-      {/* Controls */}
-      <div className="border-t bg-white p-4">
-        <ControlsBar
-          audioOn={audioOn}
-          videoOn={videoOn}
-          onToggleAudio={toggleAudio}
-          onToggleVideo={toggleVideo}
-          onHangUp={() => window.history.back()}
-          isReconnecting={isReconnecting}
-          connectionQuality={connectionQuality}
-        />
-      </div>
-    </div>
-  </AppLayout>
+      <InviteParticipantsModal
+        isOpen={showInviteModal}
+        onClose={() => setShowInviteModal(false)}
+        roomId={roomId}
+        existingParticipantIds={(participants || []).map(p => p.userId || p.id).filter(Boolean)}
+      />
+    </AppLayout>
   );
 };
 

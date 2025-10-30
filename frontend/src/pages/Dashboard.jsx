@@ -14,6 +14,7 @@ import VoiceCallButton from '../components/call/VoiceCallButton.jsx';
 import VideoCallButton from '../components/call/VideoCallButton.jsx';
 import authApi from '../api/authApi.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
+import { RoomCard } from '../components/room';
 
 const StatPill = ({ label, value, color = 'bg-blue-50 text-blue-700' }) => (
   <div className={`px-3 py-2 rounded-lg text-xs font-medium ${color} border`}>{label}: <span className="ml-1 font-semibold">{value}</span></div>
@@ -516,39 +517,13 @@ const Dashboard = () => {
                     // Create a unique key that includes room data to prevent duplicates
                     const uniqueKey = `room-${room.id}-${roomIdx}`;
                     return (
-                    <div
-                      key={uniqueKey}
-                      className="p-4 border rounded-lg hover:shadow-sm transition flex flex-col gap-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="font-medium truncate">{room.name || 'Untitled Room'}</p>
-                          <p className="text-xs text-gray-500">{room.type}</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Button size="sm" onClick={() => handleJoinRoom(room.id)}>Join</Button>
-                          {(room.participants || []).some(p => (p.user?.id || p.id) === user?.id && p.role === 'HOST') && (
-                            <Button size="sm" variant="danger" onClick={() => handleDeleteRoom(room.id)}>Delete</Button>
-                          )}
-                        </div>
-                      </div>
-                      {Array.isArray(room.participants) && room.participants.length > 0 ? (
-                        <div className="flex -space-x-2 mt-1">
-                          {room.participants.filter(p => !p.leftAt).slice(0, 5).map((p, idx) => {
-                            const userId = p.user?.id || p.id;
-                            const uniqueKey = `${room.id}-${userId}-${idx}`;
-                            return (
-                              <Avatar key={uniqueKey} src={(p.user?.avatarUrl || p.avatarUrl)} name={(p.user?.username || p.username)} size="xs" status={(p.user?.status || p.status)} />
-                            );
-                          })}
-                          {room.participants.filter(p => !p.leftAt).length > 5 && (
-                            <div className="w-6 h-6 rounded-full bg-gray-100 text-xs flex items-center justify-center border">+{room.participants.filter(p => !p.leftAt).length - 5}</div>
-                          )}
-                        </div>
-                      ) : (
-                        <p className="text-xs text-gray-400">No participants yet</p>
-                      )}
-                    </div>
+                      <RoomCard
+                        key={uniqueKey}
+                        room={room}
+                        currentUserId={user?.id}
+                        onJoin={() => handleJoinRoom(room.id)}
+                        onDelete={() => handleDeleteRoom(room.id)}
+                      />
                     );
                   })}
                 </div>
