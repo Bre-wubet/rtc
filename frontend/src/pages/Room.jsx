@@ -47,6 +47,18 @@ const Room = () => {
   };
   const { emit, on, off } = useSocketStore();
 
+  // Ensure participants are unique by userId to avoid duplicate keys/rendering
+  const uniqueParticipants = useMemo(() => {
+    const seen = new Set();
+    return (participants || []).filter((p) => {
+      const id = p?.user?.id || p.userId || p.id;
+      if (!id) return false;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+  }, [participants]);
+
   useEffect(() => {
     initializeStream();
   }, [initializeStream]);
@@ -247,7 +259,7 @@ const Room = () => {
           {/* Video Area */}
           <div className="flex-1 p-2 sm:p-4 min-h-0 flex flex-col">
             <div className="flex-1 h-full w-full rounded-xl bg-gray-950/2">
-              <VideoGrid participants={participants} className="" />
+              <VideoGrid participants={uniqueParticipants} className="" />
             </div>
             {/* Controls aligned under video grid on md+ */}
             <div className="hidden md:block pt-3">
@@ -274,7 +286,7 @@ const Room = () => {
             {/* Room Details and Participants */}
             <div className="border-b">
               {room && <RoomDetailsPanel room={room} />}
-              {participants.length > 0 && <ParticipantsList participants={participants} roomId={roomId} />}
+              {uniqueParticipants.length > 0 && <ParticipantsList participants={uniqueParticipants} roomId={roomId} />}
             </div>
             
             {/* Chat Panel */}
@@ -301,7 +313,7 @@ const Room = () => {
         isOpen={showInviteModal}
         onClose={() => setShowInviteModal(false)}
         roomId={roomId}
-        existingParticipantIds={(participants || []).map(p => p.userId || p.id).filter(Boolean)}
+        existingParticipantIds={(uniqueParticipants || []).map(p => p.userId || p.id).filter(Boolean)}
       />
     </AppLayout>
   );

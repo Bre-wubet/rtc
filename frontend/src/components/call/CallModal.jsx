@@ -8,10 +8,15 @@ import Button from '../shared/Button.jsx';
 import Avatar from '../shared/Avatar.jsx';
 import useCallStore from '../../store/useCallStore.js';
 import useNotificationStore from '../../store/useNotificationStore.js';
+import { useNavigate } from 'react-router-dom';
+import usePeerStore from '../../store/usePeerStore.js';
+import { CALL_TYPE } from '../../utils/constants.js';
 
 const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
   const { incomingCall, acceptCall, rejectCall, clearIncomingCall } = useCallStore();
   const { notifyIncomingCall, removeNotification } = useNotificationStore();
+  const navigate = useNavigate();
+  const { startCall } = usePeerStore();
   const audioRef = useRef(null);
   const notificationIdRef = useRef(null);
   
@@ -58,10 +63,24 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
       removeNotification(notificationIdRef.current);
     }
     
+    // Capture target room and call type before state changes
+    const targetRoomId = call?.roomId;
+    const targetCallType = (type === 'VIDEO' ? CALL_TYPE.VIDEO : CALL_TYPE.VOICE);
+
+    // Prime peer store with call type for the room UI
+    try {
+      startCall(targetCallType);
+    } catch (_) {}
+
     if (onAccept) {
       onAccept();
     } else {
       acceptCall();
+    }
+
+    // Navigate receiver to the room to establish WebRTC
+    if (targetRoomId) {
+      navigate(`/room/${targetRoomId}`);
     }
   };
 

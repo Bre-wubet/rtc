@@ -13,7 +13,7 @@ import Dashboard from '../pages/Dashboard.jsx';
 import Room from '../pages/Room.jsx';
 import CreateRoom from '../pages/CreateRoom.jsx';
 
-const AppRouter = () => {
+const AppRouter = ({ children }) => {
   return (
     <BrowserRouter>
       <Routes>
@@ -67,6 +67,7 @@ const AppRouter = () => {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {children}
     </BrowserRouter>
   );
 };
