@@ -152,9 +152,10 @@ export const getUserPresence = async (userId) => {
 
 /**
  * Get online users
+ * @param {Object} io - Optional Socket.IO instance to verify active connections
  * @returns {Array} List of online users
  */
-export const getOnlineUsers = async () => {
+export const getOnlineUsers = async (io = null) => {
   try {
     const users = await prisma.user.findMany({
       where: { status: 'ONLINE' },
@@ -167,6 +168,23 @@ export const getOnlineUsers = async () => {
       },
       orderBy: { lastSeen: 'desc' },
     });
+
+    // If io is provided, filter to only users with active socket connections
+    if (io) {
+      const hasActiveSocketConnection = (userId) => {
+        if (!io || !userId) return false;
+        try {
+          const userRoom = `user:${userId}`;
+          const room = io.sockets.adapter.rooms.get(userRoom);
+          return room && room.size > 0;
+        } catch (error) {
+          logger.error('Error checking socket connection:', error);
+          return false;
+        }
+      };
+
+      return users.filter(user => hasActiveSocketConnection(user.id));
+    }
 
     return users;
   } catch (error) {

@@ -21,12 +21,21 @@ let io = null;
     // Connect to database
     await connectDb();
 
+    // Log mediasoup config status for visibility
+    logger.info(`Mediasoup enabled: ${config.mediasoupEnabled ? 'true' : 'false'}`);
+    if (config.mediasoupEnabled) {
+      logger.info(`Mediasoup announced IP: ${config.mediasoupAnnouncedIp || 'null'}`);
+      logger.info(`Mediasoup UDP port: ${config.mediasoupRtcUdpPort}`);
+    }
+
     // Initialize Mediasoup (optional, for SFU support)
     if (config.mediasoupEnabled) {
       try {
         const worker = await initializeMediasoup();
         if (worker) {
           logger.info(`✅ Mediasoup worker PID: ${worker.pid}`);
+        } else {
+          logger.warn('Mediasoup initialization returned no worker (worker is null)');
         }
       } catch (error) {
         logger.warn('Mediasoup initialization failed, falling back to P2P mode:', error.message);

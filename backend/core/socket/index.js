@@ -99,25 +99,34 @@ export const initializeSocketIO = async (httpServer) => {
         logger.info(`Socket disconnected: ${socket.user?.username} (${reason})`);
         
         // Update user status to offline and presence
+        // Only update if socket has userId (was authenticated)
+        if (socket.userId) {
+          try {
+            const presenceData = {
+              isOnline: false,
+              status: 'OFFLINE',
+              lastActive: new Date()
+            };
+            
+            await updatePresence(socket.userId, presenceData);
+            
+            // Broadcast to all users that this user is now offline
+            io.emit(SocketEvents.PRESENCE_UPDATED, {
+              userId: socket.userId,
+              username: socket.user?.username,
+              status: 'OFFLINE',
+              isOnline: false,
+              lastSeen: new Date()
+            });
+            
+            logger.debug(`Marked user ${socket.userId} offline on disconnect`);
+          } catch (error) {
+            logger.error('Error handling disconnect:', error);
+          }
+        }
+        
+        // Leave all rooms
         try {
-          const presenceData = {
-            isOnline: false,
-            status: 'OFFLINE',
-            lastActive: new Date()
-          };
-          
-          await updatePresence(socket.userId, presenceData);
-          
-          // Broadcast to all users that this user is now offline
-          io.emit(SocketEvents.PRESENCE_UPDATED, {
-            userId: socket.userId,
-            username: socket.user?.username,
-            status: 'OFFLINE',
-            isOnline: false,
-            lastSeen: new Date()
-          });
-          
-          // Leave all rooms
           const rooms = Array.from(socket.rooms);
           rooms.forEach((roomId) => {
             if (roomId !== socket.id) {
@@ -125,7 +134,7 @@ export const initializeSocketIO = async (httpServer) => {
             }
           });
         } catch (error) {
-          logger.error('Error handling disconnect:', error);
+          logger.error('Error leaving rooms on disconnect:', error);
         }
       });
 

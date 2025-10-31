@@ -8,6 +8,24 @@ import SocketEvents from './events.js';
 import { updatePresence } from '../../services/presenceService.js';
 
 /**
+ * Helper function to check if a user has an active socket connection
+ * @param {Object} io - Socket.IO server instance
+ * @param {string} userId - User ID to check
+ * @returns {boolean} True if user has active connection
+ */
+const hasActiveSocketConnection = (io, userId) => {
+  if (!io || !userId) return false;
+  try {
+    const userRoom = `user:${userId}`;
+    const room = io.sockets.adapter.rooms.get(userRoom);
+    return room && room.size > 0;
+  } catch (error) {
+    logger.error('Error checking socket connection:', error);
+    return false;
+  }
+};
+
+/**
  * Setup presence handlers
  */
 export const setupPresenceHandlers = (io, socket) => {
@@ -18,7 +36,7 @@ export const setupPresenceHandlers = (io, socket) => {
    */
   socket.on(SocketEvents.GET_ONLINE_USERS, async () => {
     try {
-      // Get all online users
+      // Get all users with ONLINE status from database
       const onlineUsers = await prisma.presence.findMany({
         where: {
           status: {
@@ -38,8 +56,13 @@ export const setupPresenceHandlers = (io, socket) => {
         }
       });
       
+      // Filter to only users with active socket connections
+      const activeUsers = onlineUsers.filter((presence) => {
+        return hasActiveSocketConnection(io, presence.userId);
+      });
+      
       // Format the response
-      const formattedUsers = onlineUsers.map(presence => ({
+      const formattedUsers = activeUsers.map(presence => ({
         userId: presence.userId,
         username: presence.user.username,
         avatar: presence.user.avatar,
@@ -55,7 +78,7 @@ export const setupPresenceHandlers = (io, socket) => {
         users: formattedUsers
       });
       
-      logger.debug(`Sent online users list to user ${socket.user.username}`);
+      logger.debug(`Sent online users list to user ${socket.user.username} (${activeUsers.length} active of ${onlineUsers.length} total)`);
     } catch (error) {
       logger.error('Error getting online users:', error);
       socket.emit(SocketEvents.ERROR, {
@@ -193,9 +216,13 @@ socket.on(SocketEvents.UPDATE_PRESENCE, async (data) => {
         },
       });
 
-      // Filter online users
+      // Filter online users - only those with active socket connections
       const onlineUsers = participants.filter(
-        (p) => p.user.status === 'ONLINE'
+        (p) => {
+          // Check both database status and active socket connection
+          const hasActiveConnection = hasActiveSocketConnection(io, p.user.id);
+          return p.user.status === 'ONLINE' && hasActiveConnection;
+        }
       );
 
       socket.emit('online_users', {

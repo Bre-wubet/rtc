@@ -34,14 +34,17 @@ const useSocketStore = create((set, get) => {
       return null;
     }
 
-    // Try polling first as it's more reliable across different environments
+    // Prefer websocket first; explicitly set path
     socket = io(API_CONFIG.BASE_URL, {
+      path: '/socket.io',
       auth: { token: authToken },
-      transports: ['polling', 'websocket'], // Try polling first, then websocket
+      transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
       forceNew: true,
+      withCredentials: true,
+      timeout: 10000,
     });
 
     socket.on('connect', async () => {
@@ -67,19 +70,23 @@ const useSocketStore = create((set, get) => {
         const errorMessage = error?.message || 'Connection failed';
         set({ error: errorMessage, isConnected: false });
         console.error('Socket connection error:', error);
-        
-        // Check if WebSocket transport failed, try polling fallback
-        if (error.message?.includes('websocket') || error.message?.includes('WebSocket')) {
-          console.log('WebSocket failed, attempting polling fallback...');
-          // Force polling transport
-          socket.disconnect();
+
+        // If polling-specific error, retry with websocket only
+        if (errorMessage.toLowerCase().includes('xhr') || errorMessage.toLowerCase().includes('poll')) {
+          try {
+            socket.disconnect();
+          } catch (_) {}
           socket = io(API_CONFIG.BASE_URL, {
+            path: '/socket.io',
             auth: { token: sessionStorage.getItem('socketToken') || token },
-            transports: ['polling'],
+            transports: ['websocket'],
             reconnection: true,
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
+            withCredentials: true,
+            timeout: 10000,
           });
+          set({ socket });
         }
       } catch (err) {
         console.error('Error in socket connect_error handler:', err);

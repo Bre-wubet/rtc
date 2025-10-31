@@ -190,22 +190,14 @@ const Dashboard = () => {
         return;
       }
 
-      // Join via REST API
-      await roomApi.joinRoom(room.id);
-
-      // Emit socket join event to join the socket.io room
-      if (isConnected && emit) {
-        emit(SOCKET_EVENTS.JOIN_ROOM, { roomId: room.id });
-      }
-
       // Remove from pending invitations
       setPendingInvitations((prev) => prev.filter((inv) => inv.room.id !== room.id));
 
-      // Navigate to the room
+      // Navigate to the room; the Room/VideoCall components will handle join
       navigate(`/room/${room.id}`);
     } catch (error) {
       console.error('Error accepting invitation:', error);
-      const errorMsg = error?.response?.data?.message || error?.message || 'Failed to join room';
+      const errorMsg = error?.response?.data?.message || error?.message || 'Failed to accept invitation';
       alert(errorMsg);
     }
   };
@@ -293,7 +285,6 @@ const Dashboard = () => {
 
   const handleJoinRoom = async (roomId) => {
     try {
-      await roomApi.joinRoom(roomId);
       navigate(`/room/${roomId}`);
     } catch (error) {
       console.error('Error joining room:', error);

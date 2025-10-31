@@ -57,6 +57,43 @@ export const logout = async (req, res) => {
     // Mark user offline immediately; socket disconnect also handles this, but this is a safety net
     await updatePresence(req.userId, { isOnline: false, status: 'OFFLINE', lastActive: new Date() });
 
+    // Get Socket.IO instance to broadcast presence update
+    // This ensures all clients are notified even if socket is about to disconnect
+    try {
+      const { getSocketIO } = await import('../../core/socket/index.js');
+      const io = getSocketIO();
+      
+      // Get user details for broadcasting
+      const prisma = (await import('../../config/db.js')).default;
+      const user = await prisma.user.findUnique({
+        where: { id: req.userId },
+        select: {
+          id: true,
+          username: true,
+          avatarUrl: true,
+          status: true,
+          lastSeen: true,
+        },
+      });
+
+      if (user && io) {
+        // Import SocketEvents to use the correct event name
+        const SocketEvents = (await import('../../core/socket/events.js')).default;
+        
+        // Broadcast to all users that this user is now offline
+        io.emit(SocketEvents.PRESENCE_UPDATED, {
+          userId: user.id,
+          username: user.username,
+          status: 'OFFLINE',
+          isOnline: false,
+          lastSeen: new Date(),
+        });
+      }
+    } catch (socketError) {
+      // Non-fatal: socket might not be initialized or user might not have active socket
+      console.warn('Could not broadcast presence update on logout:', socketError.message);
+    }
+
     return sendSuccess(res, null, 'Logged out successfully');
   } catch (error) {
     return sendError(res, error.message, 400);
@@ -136,7 +173,17 @@ export const searchUsers = async (req, res) => {
  */
 export const getOnlineContacts = async (req, res) => {
   try {
-    const contacts = await authService.getOnlineContacts(req.userId);
+    // Get Socket.IO instance to verify active connections
+    let io = null;
+    try {
+      const { getSocketIO } = await import('../../core/socket/index.js');
+      io = getSocketIO();
+    } catch (socketError) {
+      // Non-fatal: socket might not be initialized
+      console.warn('Could not get Socket.IO instance for contact filtering:', socketError.message);
+    }
+
+    const contacts = await authService.getOnlineContacts(req.userId, io);
 
     return sendSuccess(res, contacts, 'Online contacts retrieved successfully');
   } catch (error) {

@@ -82,20 +82,42 @@ const useAuthStore = create(
        * Logout user
        */
       logout: async () => {
-        // Inform backend to set OFFLINE as a safety net
+        const currentUser = get().user;
+        const currentUserId = currentUser?.id;
+
+        // Step 1: Mark current user offline in local store before clearing
+        if (currentUserId) {
+          try {
+            const setUserOffline = usePresenceStore.getState().setUserOffline;
+            if (typeof setUserOffline === 'function') {
+              setUserOffline(currentUserId);
+            }
+          } catch (_) {}
+        }
+
+        // Step 2: Inform backend to set OFFLINE and broadcast to all clients
+        // This MUST complete before disconnecting socket to ensure broadcast happens
         try {
           await authApi.logout();
-        } catch (_) {}
+        } catch (error) {
+          // Log error but continue with logout
+          console.error('Logout API call failed:', error);
+        }
+
+        // Step 3: Disconnect socket AFTER backend has been notified
+        // This allows backend to broadcast presence update before socket disconnects
         try {
           const disconnect = useSocketStore.getState().disconnect;
           if (typeof disconnect === 'function') disconnect();
         } catch (_) {}
 
+        // Step 4: Clear local presence store
         try {
           const clearPresence = usePresenceStore.getState().clear;
           if (typeof clearPresence === 'function') clearPresence();
         } catch (_) {}
 
+        // Step 5: Clear session storage and auth state
         sessionStorage.removeItem('token');
         sessionStorage.removeItem('socketToken');
         set({

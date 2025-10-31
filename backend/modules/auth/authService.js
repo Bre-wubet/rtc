@@ -282,8 +282,10 @@ export const searchUsers = async (query, options = {}) => {
 
 /**
  * Get user's online contacts
+ * @param {string} userId - Current user ID
+ * @param {Object} io - Optional Socket.IO instance to verify active connections
  */
-export const getOnlineContacts = async (userId) => {
+export const getOnlineContacts = async (userId, io = null) => {
   try {
     // Get all users the current user has interacted with
     const rooms = await prisma.room.findMany({
@@ -344,11 +346,29 @@ export const getOnlineContacts = async (userId) => {
       orderBy: { updatedAt: 'desc' },
     });
 
+    // Helper to check if user has active socket connection
+    const hasActiveSocketConnection = (userId) => {
+      if (!io || !userId) return false;
+      try {
+        const userRoom = `user:${userId}`;
+        const room = io.sockets.adapter.rooms.get(userRoom);
+        return room && room.size > 0;
+      } catch (error) {
+        logger.error('Error checking socket connection:', error);
+        return false;
+      }
+    };
+
     // Map to a flatter shape and filter to only online contacts
     const normalized = contacts
       .map((u) => {
         const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
         const isOnline = presence?.isOnline === true;
+        const hasActiveConnection = hasActiveSocketConnection(u.id);
+        
+        // User is only truly online if they have both database status AND active socket connection
+        const trulyOnline = isOnline && (io ? hasActiveConnection : true);
+        
         return {
           id: u.id,
           username: u.username,
@@ -357,10 +377,10 @@ export const getOnlineContacts = async (userId) => {
           status: presence?.status || (isOnline ? 'ONLINE' : 'OFFLINE'),
           lastSeen: u.lastSeen || presence?.lastActive,
           statusMessage: presence?.statusMessage,
-          isOnline,
+          isOnline: trulyOnline,
         };
       })
-      .filter((c) => c.isOnline === true); // Only return online contacts
+      .filter((c) => c.isOnline === true); // Only return contacts with active connections
 
     return normalized;
   } catch (error) {

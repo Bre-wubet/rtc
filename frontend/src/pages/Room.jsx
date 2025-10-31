@@ -28,7 +28,7 @@ const Room = () => {
   const { roomId } = useParams();
   const { user } = useAuthStore();
   const { localStream, audioOn, videoOn, toggleAudio, toggleVideo, initializeStream } = useMediaStream();
-  const { isReconnecting, connectionQuality, callType } = usePeerStore();
+  const { isReconnecting, connectionQuality, callType, isCallActive } = usePeerStore();
   const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -49,10 +49,10 @@ const Room = () => {
   
   // If a call becomes active, ensure we don't block on local room loading spinner
   useEffect(() => {
-    if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
+    if (isCallActive || (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE))) {
       setIsLoading(false);
     }
-  }, [currentCall, callType]);
+  }, [isCallActive, currentCall, callType]);
 
   // Ensure participants are unique by userId to avoid duplicate keys/rendering
   const uniqueParticipants = useMemo(() => {
@@ -75,7 +75,7 @@ const Room = () => {
   useEffect(() => {
     if (!roomId) return;
     // If a call is already active, let VideoCallRoom manage room joining
-    if (currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) return;
+    if (isCallActive || currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) return;
     if (hasJoinedRef.current) return;
     hasJoinedRef.current = true;
     setIsLoading(true);
@@ -204,7 +204,7 @@ const Room = () => {
   }, [sendMessage]);
 
   // If in an active call, render call UI immediately (VideoCallRoom manages its own loading)
-  if (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE)) {
+  if (isCallActive || (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE))) {
     return <VideoCallRoom />;
   }
 
