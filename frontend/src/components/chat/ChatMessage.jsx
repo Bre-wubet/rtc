@@ -10,15 +10,19 @@ import useChatStore from '../../store/useChatStore';
 import useAuthStore from '../../store/useAuthStore';
 import { MESSAGE_TYPE } from '../../utils/constants';
 
+// Empty array constant to prevent new array creation on each selector call
+const EMPTY_ARRAY = [];
+
 const ChatMessage = ({ message, showReadReceipts = false }) => {
   const { sender, content, sentAt, type = MESSAGE_TYPE.TEXT, mediaUrl, fileName, fileSize } = message;
   const [imageError, setImageError] = useState(false);
   
   const { user } = useAuthStore();
-  const { getReadReceipts } = useChatStore();
+  // Get readReceipts directly via selector instead of destructuring the store
+  const readReceipts = useChatStore((state) => state.readReceipts[message.id] || EMPTY_ARRAY);
   
   const isOwn = sender?.id === user?.id;
-  const readBy = showReadReceipts ? getReadReceipts(message.id) : [];
+  const readBy = showReadReceipts ? readReceipts : [];
   const isRead = readBy.length > 0;
 
   const renderMessageContent = () => {

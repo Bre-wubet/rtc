@@ -72,12 +72,37 @@ const Room = () => {
 
   // Ensure backend join + socket join on mount; hydrate participants from server payloads
   const hasJoinedRef = useRef(false);
+  const currentRoomIdRef = useRef(null);
+  const listenersSetupRef = useRef(false);
+  
   useEffect(() => {
     if (!roomId) return;
     // If a call is already active, let VideoCallRoom manage room joining
     if (isCallActive || currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) return;
-    if (hasJoinedRef.current) return;
+    
+    // If already joined this room, don't rejoin
+    if (hasJoinedRef.current && currentRoomIdRef.current === roomId) return;
+    
+    // If roomId changed, clean up previous room first
+    if (currentRoomIdRef.current && currentRoomIdRef.current !== roomId && listenersSetupRef.current) {
+      // Remove old listeners before switching rooms
+      const oldRoomId = currentRoomIdRef.current;
+      emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId: oldRoomId });
+      roomApi.leaveRoom(oldRoomId).catch(() => {});
+      
+      // Remove all event listeners to prevent stale handlers
+      off(SOCKET_EVENTS.ROOM_JOINED);
+      off(SOCKET_EVENTS.PARTICIPANT_JOINED);
+      off(SOCKET_EVENTS.PARTICIPANT_LEFT);
+      off(SOCKET_EVENTS.PARTICIPANTS_ADDED);
+      off(SOCKET_EVENTS.ROOM_UPDATED);
+      
+      hasJoinedRef.current = false;
+      listenersSetupRef.current = false;
+    }
+    
     hasJoinedRef.current = true;
+    currentRoomIdRef.current = roomId;
     setIsLoading(true);
     
     const doJoin = async () => {
@@ -159,28 +184,39 @@ const Room = () => {
     };
     
     const handleRoomUpdated = (data) => {
-      if (data.roomId === roomId) {
+      // Use ref to get current roomId to avoid stale closure
+      if (data.roomId === currentRoomIdRef.current) {
         setRoom(prevRoom => ({ ...prevRoom, ...data.updates }));
       }
     };
 
-    on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
-    on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
-    on(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
-    on(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
-    on(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
+    // Only set up listeners once per room
+    if (!listenersSetupRef.current) {
+      on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
+      on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+      on(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+      on(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
+      on(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
+      listenersSetupRef.current = true;
+    }
 
     return () => {
-      emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
-      roomApi.leaveRoom(roomId).catch(() => {});
-      off(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
-      off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
-      off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
-      off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
-      off(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
-      hasJoinedRef.current = false;
+      // Only cleanup if we're actually leaving this room
+      if (currentRoomIdRef.current === roomId) {
+        emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId });
+        roomApi.leaveRoom(roomId).catch(() => {});
+        off(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
+        off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+        off(SOCKET_EVENTS.PARTICIPANT_LEFT, handleParticipantLeft);
+        off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
+        off(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
+        hasJoinedRef.current = false;
+        listenersSetupRef.current = false;
+        currentRoomIdRef.current = null;
+      }
     };
-  }, [roomId, emit, on, off, currentCall, callType]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roomId, isCallActive, currentCall, callType]);
 
   // Add current user to participants
   useEffect(() => {

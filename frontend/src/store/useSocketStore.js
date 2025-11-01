@@ -143,7 +143,12 @@ const useSocketStore = create((set, get) => {
 
   const off = (event, callback) => {
     if (socket) {
-      socket.off(event, callback);
+      // If no callback provided, remove all listeners for this event
+      if (callback) {
+        socket.off(event, callback);
+      } else {
+        socket.off(event);
+      }
     }
   };
 
