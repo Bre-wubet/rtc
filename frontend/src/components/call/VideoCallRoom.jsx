@@ -38,7 +38,7 @@ const VideoCallRoom = () => {
     setCurrentRoom, startCall, endCall 
   } = usePeerStore();
   
-  const { loadAvailableDevices, setAudio, setVideo } = useMediaStore();
+  const { loadAvailableDevices, setAudio, setVideo, selectedDevices } = useMediaStore();
   const { initializeStream } = useMediaStream();
   const { currentCall, setCurrentCall } = useCallStore();
   const { user } = useAuthStore();
@@ -89,6 +89,9 @@ const VideoCallRoom = () => {
     };
   }, [localStream]);
 
+  // Audio elements for remote streams (to support setSinkId for speaker selection)
+  const remoteAudioRefs = useRef({});
+
   // Update remote video elements when streams change
   useEffect(() => {
     Object.entries(remoteStreams).forEach(([peerId, stream]) => {
@@ -104,6 +107,56 @@ const VideoCallRoom = () => {
         videoTracks.forEach(track => {
           track.enabled = true;
         });
+        
+        // Ensure audio tracks are enabled
+        const audioTracks = stream.getAudioTracks();
+        audioTracks.forEach(track => {
+          track.enabled = true;
+        });
+        
+        // Create or update audio element for speaker output control (setSinkId support)
+        // Video elements don't support setSinkId in all browsers, so we use separate audio elements
+        // The audio element will handle all audio playback with proper speaker routing
+        // Video element will show video only (we'll mute its audio to avoid duplication)
+        if (audioTracks.length > 0) {
+          let audioElement = remoteAudioRefs.current[peerId];
+          if (!audioElement) {
+            audioElement = document.createElement('audio');
+            audioElement.autoplay = true;
+            audioElement.playsInline = true;
+            audioElement.style.display = 'none';
+            audioElement.setAttribute('data-peer-id', peerId); // For easier identification
+            document.body.appendChild(audioElement);
+            remoteAudioRefs.current[peerId] = audioElement;
+          }
+          
+          // Set audio stream to audio element (this handles all audio playback)
+          if (audioElement.srcObject !== stream) {
+            audioElement.srcObject = stream;
+          }
+          
+          // Ensure audio element plays
+          if (audioElement.paused) {
+            audioElement.play().catch(err => {
+              console.warn(`[VideoCallRoom] Audio element play failed for ${peerId}:`, err);
+            });
+          }
+          
+          // Mute video element's audio to avoid duplication (audio element handles it)
+          // This matches the pattern where audio routing is handled separately
+          videoElement.muted = true;
+          
+          // Apply selected audio output device if available
+          const { selectedDevices } = useMediaStore.getState();
+          if (selectedDevices?.audioOutput && audioElement.setSinkId) {
+            audioElement.setSinkId(selectedDevices.audioOutput).catch(err => {
+              console.warn(`[VideoCallRoom] Failed to set audio output for ${peerId}:`, err);
+            });
+          }
+        } else {
+          // No audio tracks - video element can play normally (unmuted)
+          videoElement.muted = false;
+        }
         
         // Play the video only if it's not already playing
         if (videoElement.paused && videoElement.readyState >= 2) {
@@ -130,6 +183,17 @@ const VideoCallRoom = () => {
           videoElement.srcObject = null;
         }
         delete remoteVideoRefs.current[peerId];
+        
+        // Clean up audio element
+        const audioElement = remoteAudioRefs.current[peerId];
+        if (audioElement) {
+          audioElement.pause();
+          audioElement.srcObject = null;
+          if (audioElement.parentNode) {
+            audioElement.parentNode.removeChild(audioElement);
+          }
+          delete remoteAudioRefs.current[peerId];
+        }
       }
     });
   }, [remoteStreams]);
@@ -455,6 +519,74 @@ const VideoCallRoom = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId, socketRoomJoined, user?.id]);
 
+  // Sync local stream tracks with all peer connections when stream changes
+  useEffect(() => {
+    if (!localStream || !isCallActive) return;
+
+    const updatePeerTracks = () => {
+      const { peers } = usePeerStore.getState();
+      const currentTracks = localStream.getTracks();
+      const currentTrackIds = new Set(currentTracks.map(t => t.id));
+      
+      Object.entries(peers).forEach(([userId, peerConnection]) => {
+        if (peerConnection.signalingState === 'closed' || 
+            peerConnection.connectionState === 'closed') {
+          return;
+        }
+        
+        // Get existing senders
+        const senders = peerConnection.getSenders();
+        
+        // Remove tracks that are no longer in local stream
+        senders.forEach(sender => {
+          if (sender.track && !currentTrackIds.has(sender.track.id)) {
+            // Track was removed from local stream, remove from peer connection
+            peerConnection.removeTrack(sender);
+            console.log(`[VideoCallRoom] Removed ${sender.track.kind} track from peer connection for ${userId}`);
+          }
+        });
+        
+        // Add or update tracks
+        currentTracks.forEach(track => {
+          const existingSender = senders.find(
+            sender => sender.track && sender.track.id === track.id
+          );
+          
+          if (!existingSender) {
+            // Add new track
+            peerConnection.addTrack(track, localStream);
+            console.log(`[VideoCallRoom] Added ${track.kind} track to existing peer connection for ${userId}`);
+          } else if (existingSender.track !== track) {
+            // Replace track if it's a different instance
+            existingSender.replaceTrack(track).catch(err => {
+              console.error(`[VideoCallRoom] Error replacing track for ${userId}:`, err);
+            });
+          }
+        });
+      });
+    };
+
+    // Update tracks after a short delay to ensure stream is stable
+    const timeoutId = setTimeout(updatePeerTracks, 100);
+    return () => clearTimeout(timeoutId);
+  }, [localStream, isCallActive]);
+
+  // Update audio output for all remote streams when selected device changes
+  // This ensures speaker selection works for all remote participants
+  // Note: useMediaStore.switchAudioOutput uses querySelectorAll('audio') which will find our audio elements
+  useEffect(() => {
+    if (selectedDevices?.audioOutput) {
+      // Update all audio elements in our refs
+      Object.entries(remoteAudioRefs.current).forEach(([peerId, audioElement]) => {
+        if (audioElement && audioElement.setSinkId) {
+          audioElement.setSinkId(selectedDevices.audioOutput).catch(err => {
+            console.warn(`[VideoCallRoom] Failed to update audio output for ${peerId}:`, err);
+          });
+        }
+      });
+    }
+  }, [selectedDevices?.audioOutput]);
+
   // Cleanup when component unmounts or roomId changes
   useEffect(() => {
     // Reset state when roomId changes to ensure fresh start
@@ -466,6 +598,18 @@ const VideoCallRoom = () => {
     setOtherParticipantReady(false);
     
     return () => {
+      // Clean up audio elements
+      Object.values(remoteAudioRefs.current).forEach(audioElement => {
+        if (audioElement) {
+          audioElement.pause();
+          audioElement.srcObject = null;
+          if (audioElement.parentNode) {
+            audioElement.parentNode.removeChild(audioElement);
+          }
+        }
+      });
+      remoteAudioRefs.current = {};
+      
       // Only cleanup on unmount (when roomId becomes null)
       if (!roomId) {
         if (setupCompleteRef.current || isJoiningRef.current) {
@@ -556,6 +700,10 @@ const VideoCallRoom = () => {
                           if (video.srcObject !== stream) {
                             video.srcObject = stream;
                           }
+                          // Audio is handled by separate audio element for speaker routing
+                          // Video element is muted to avoid audio duplication
+                          const hasAudio = stream.getAudioTracks().length > 0;
+                          video.muted = hasAudio; // Mute if audio tracks exist (audio element handles it)
                         }
                       }}
                       className="w-full h-full object-cover"
@@ -564,6 +712,10 @@ const VideoCallRoom = () => {
                       onLoadedMetadata={(e) => {
                         // Ensure video plays when metadata is loaded
                         const video = e.target;
+                        const stream = video.srcObject;
+                        // Audio is handled by separate audio element if present
+                        const hasAudio = stream && stream.getAudioTracks().length > 0;
+                        video.muted = hasAudio; // Mute if audio tracks exist (audio element handles it)
                         if (video.paused && video.readyState >= 2) {
                           video.play().catch(err => {
                             if (err.name !== 'AbortError') {
@@ -595,7 +747,7 @@ const VideoCallRoom = () => {
             </div>
           )}
 
-          {/* Local video - Small frame in bottom-right corner (Picture-in-Picture style) */}
+          {/* Local video - Small frame in top-left corner (Picture-in-Picture style) */}
           <div className="absolute top-4 left-4 w-48 h-36 md:w-64 md:h-48 rounded-lg overflow-hidden shadow-2xl border-2 border-gray-700 bg-gray-800 z-10">
             <video
               ref={localVideoRef}

@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import useMediaStore from '../../store/useMediaStore.js';
 import usePeerStore from '../../store/usePeerStore.js';
+import { useMediaStream } from '../../hooks/useMediaStream.js';
 import DeviceSelector from './DeviceSelector.jsx';
 import ConnectionQualityIndicator from './ConnectionQualityIndicator.jsx';
 import Button from '../shared/Button.jsx';
@@ -13,11 +14,14 @@ const CallControls = ({ onEndCall }) => {
   const [showDeviceSelector, setShowDeviceSelector] = useState(false);
   
   const { 
-    audioOn, videoOn, toggleAudio, toggleVideo,
+    audioOn, videoOn,
     screenSharing, toggleScreenShare,
     availableDevices, selectedDevices,
     switchAudioInput, switchVideoInput, switchAudioOutput
   } = useMediaStore();
+  
+  // Use proper toggle handlers from useMediaStream that update tracks
+  const { toggleAudio: handleToggleAudio, toggleVideo: handleToggleVideo } = useMediaStream();
   
   const { connectionQuality, isReconnecting, endCall, peerConnectionStats } = usePeerStore();
 
@@ -56,7 +60,7 @@ const CallControls = ({ onEndCall }) => {
       <div className="flex items-center space-x-4">
         {/* Mute/Unmute button */}
         <Button
-          onClick={toggleAudio}
+          onClick={handleToggleAudio}
           variant={audioOn ? 'primary' : 'danger'}
           title={audioOn ? 'Mute microphone' : 'Unmute microphone'}
           className="rounded-full p-3"
@@ -72,7 +76,7 @@ const CallControls = ({ onEndCall }) => {
 
         {/* Camera toggle button */}
         <Button
-          onClick={toggleVideo}
+          onClick={handleToggleVideo}
           variant={videoOn ? 'primary' : 'danger'}
           title={videoOn ? 'Turn off camera' : 'Turn on camera'}
           className="rounded-full p-3"

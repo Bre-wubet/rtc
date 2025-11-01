@@ -108,15 +108,53 @@ export const useMediaStream = () => {
   }, [localStream, audioOn, toggleAudio]);
 
   // Toggle video
-  const handleToggleVideo = useCallback(() => {
-    if (localStream) {
-      const videoTracks = localStream.getVideoTracks();
-      videoTracks.forEach((track) => {
-        track.enabled = !videoOn;
-      });
-    }
+  const handleToggleVideo = useCallback(async () => {
+    const newVideoState = !videoOn;
+    
+    // Update store state first
     toggleVideo();
-  }, [localStream, videoOn, toggleVideo]);
+    
+    if (localStream) {
+      if (newVideoState) {
+        // Video turned ON: add camera track
+        try {
+          const videoDeviceId = selectedDevices.videoInput;
+          const videoStream = await getCameraStream(videoDeviceId);
+          const videoTracks = videoStream.getVideoTracks();
+          
+          if (videoTracks.length > 0) {
+            const videoTrack = videoTracks[0];
+            // Add video track to existing stream
+            localStream.addTrack(videoTrack);
+            console.log('[useMediaStream] Video track added to local stream');
+            
+            // Update store with new stream (creates new reference to trigger updates)
+            setLocalStream(new MediaStream(localStream.getTracks()));
+          }
+        } catch (error) {
+          console.error('[useMediaStream] Failed to enable camera:', error);
+          // Revert video state if failed
+          toggleVideo();
+          setError('Failed to enable camera. Please check permissions.');
+        }
+      } else {
+        // Video turned OFF: stop and remove video tracks
+        const videoTracks = localStream.getVideoTracks();
+        videoTracks.forEach((track) => {
+          track.stop();
+          localStream.removeTrack(track);
+        });
+        console.log('[useMediaStream] Video tracks removed from local stream');
+        
+        // Update store with new stream (creates new reference to trigger updates)
+        const audioTracks = localStream.getAudioTracks();
+        setLocalStream(new MediaStream(audioTracks));
+      }
+    } else if (newVideoState) {
+      // No stream yet but video requested - initialize full stream
+      await initializeStream();
+    }
+  }, [localStream, videoOn, toggleVideo, selectedDevices, setLocalStream, initializeStream]);
 
   // Cleanup on unmount
   useEffect(() => {

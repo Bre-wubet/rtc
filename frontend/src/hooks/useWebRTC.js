@@ -45,6 +45,23 @@ export const useWebRTC = (roomId) => {
         
         const peerConnection = createPeerConnection(peerUserId);
         
+        // CRITICAL: Add local stream tracks BEFORE setting remote description
+        // This ensures our audio/video is included in the answer
+        if (localStream) {
+          localStream.getTracks().forEach((track) => {
+            // Check if track is not already added
+            const existingSender = peerConnection.getSenders().find(
+              sender => sender.track && sender.track.id === track.id
+            );
+            if (!existingSender) {
+              peerConnection.addTrack(track, localStream);
+              console.log(`[useWebRTC] Added ${track.kind} track to peer connection for ${peerUserId}`);
+            }
+          });
+        } else {
+          console.warn(`[useWebRTC] No local stream available when answering offer from ${peerUserId}`);
+        }
+        
         // Set remote description
         await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
 
@@ -62,7 +79,7 @@ export const useWebRTC = (roomId) => {
         console.error('Error handling offer:', error);
       }
     },
-    [createPeerConnection, emit, roomId, peers]
+    [createPeerConnection, emit, roomId, peers, localStream]
   );
 
   // Handle incoming answer
@@ -132,10 +149,19 @@ export const useWebRTC = (roomId) => {
         const peerConnection = createPeerConnection(targetUserId);
 
         // Add local stream tracks
-        if (localStream) {
+        if (localStream && localStream.getTracks().length > 0) {
           localStream.getTracks().forEach((track) => {
-            peerConnection.addTrack(track, localStream);
+            // Check if track is not already added
+            const existingSender = peerConnection.getSenders().find(
+              sender => sender.track && sender.track.id === track.id
+            );
+            if (!existingSender) {
+              peerConnection.addTrack(track, localStream);
+              console.log(`[useWebRTC] Added ${track.kind} track to peer connection for ${targetUserId}`);
+            }
           });
+        } else {
+          console.warn(`[useWebRTC] No local stream or tracks available when sending offer to ${targetUserId}`);
         }
 
         // Create offer
