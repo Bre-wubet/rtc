@@ -167,10 +167,16 @@ class RoomService {
           const otherUserId = otherParticipants[0].userId;
           console.log('[RoomService] Sending offer to other participant:', otherUserId);
           try {
-            await sendOffer(otherUserId);
+            // Check if connection already exists
+            const { peers } = usePeerStore.getState();
+            if (!peers[otherUserId]) {
+              await sendOffer(otherUserId);
+            } else {
+              console.log(`[RoomService] Peer connection already exists for ${otherUserId}, skipping offer`);
+            }
           } catch (err) {
             console.error('[RoomService] Failed to send offer:', err);
-            throw err;
+            // Don't throw - connection might already exist
           }
         } else {
           console.warn('[RoomService] ONE_TO_ONE room: Other participant not found. Participants:', room.participants);
@@ -181,13 +187,19 @@ class RoomService {
         
       case ROOM_TYPE.MANY_TO_MANY:
         // Connect to all participants
+        const { peers } = usePeerStore.getState();
         for (const { userId: pid } of otherParticipants) {
           if (pid) {
             try {
-              console.log('[RoomService] Sending offer to participant:', pid);
-              await sendOffer(pid);
-              // Small delay between offers to avoid overwhelming
-              await new Promise(resolve => setTimeout(resolve, 100));
+              // Check if connection already exists
+              if (!peers[pid]) {
+                console.log('[RoomService] Sending offer to participant:', pid);
+                await sendOffer(pid);
+                // Small delay between offers to avoid overwhelming
+                await new Promise(resolve => setTimeout(resolve, 100));
+              } else {
+                console.log(`[RoomService] Peer connection already exists for ${pid}, skipping offer`);
+              }
             } catch (err) {
               console.error(`[RoomService] Failed to send offer to ${pid}:`, err);
               // Continue with other participants

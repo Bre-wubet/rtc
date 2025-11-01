@@ -76,6 +76,25 @@ const usePeerStore = create((set, get) => ({
    * Create peer connection
    */
   createPeerConnection: (userId) => {
+    // Check if peer connection already exists
+    const existingPeer = get().peers[userId];
+    if (existingPeer) {
+      // Check if connection is still valid
+      if (existingPeer.connectionState !== 'closed' && 
+          existingPeer.iceConnectionState !== 'closed' &&
+          existingPeer.iceConnectionState !== 'failed') {
+        console.log(`[usePeerStore] Reusing existing peer connection for ${userId}`);
+        return existingPeer;
+      } else {
+        // Clean up invalid connection
+        console.log(`[usePeerStore] Removing invalid peer connection for ${userId}`);
+        existingPeer.close();
+        const { [userId]: removed, ...rest } = get().peers;
+        set({ peers: rest });
+      }
+    }
+    
+    console.log(`[usePeerStore] Creating new peer connection for ${userId}`);
     const peerConnection = new RTCPeerConnection(RTC_CONFIG);
     
     // Add ICE candidate handler

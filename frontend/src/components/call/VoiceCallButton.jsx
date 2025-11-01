@@ -14,13 +14,16 @@ const VoiceCallButton = ({ targetUserId, roomId, onStartCall }) => {
   const [isCalling, setIsCalling] = useState(false);
   const navigate = useNavigate();
   const { startCall } = usePeerStore();
-  const { startCall: startCallSignal } = useCallStore();
+  const { startCall: startCallSignal, setCurrentCall } = useCallStore();
 
   const handleClick = async () => {
     setIsCalling(true);
     try {
-      // Set call type FIRST before navigation
-      startCall(CALL_TYPE.VOICE); // Set VOICE call type in peer store
+      // IMPORTANT: Clear any previous call state first
+      const { endCall: endPreviousCall } = usePeerStore.getState();
+      const { setCurrentCall: clearPreviousCall } = useCallStore.getState();
+      endPreviousCall();
+      clearPreviousCall(null);
       
       let activeRoomId = roomId;
       
@@ -35,7 +38,21 @@ const VoiceCallButton = ({ targetUserId, roomId, onStartCall }) => {
         activeRoomId = room?.id;
       }
 
-      // Navigate to room FIRST
+      // Set call type FIRST before navigation
+      // This ensures we're starting fresh with the correct call type
+      startCall(CALL_TYPE.VOICE); // Set VOICE call type in peer store
+      
+      // Also set in call store for consistency
+      setCurrentCall({
+        callType: 'VOICE',
+        roomId: activeRoomId,
+        receiverId: targetUserId,
+        startTime: new Date(),
+      });
+      
+      console.log('[VoiceCallButton] Starting VOICE call to room:', activeRoomId, 'callType: VOICE');
+
+      // Navigate to room
       if (activeRoomId) {
         navigate(`/room/${activeRoomId}`);
         

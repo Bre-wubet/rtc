@@ -30,6 +30,19 @@ export const useWebRTC = (roomId) => {
       
       try {
         if (!peerUserId) throw new Error('Missing peer user id in OFFER');
+        
+        // Check if we already have a connection for this user
+        if (peers[peerUserId]) {
+          const existingPeer = peers[peerUserId];
+          // If connection is already established or in progress, ignore duplicate offer
+          if (existingPeer.signalingState !== 'closed' && 
+              (existingPeer.signalingState === 'have-remote-offer' || 
+               existingPeer.signalingState === 'stable')) {
+            console.log(`[useWebRTC] Already handling offer for ${peerUserId}, ignoring duplicate`);
+            return;
+          }
+        }
+        
         const peerConnection = createPeerConnection(peerUserId);
         
         // Set remote description
@@ -49,7 +62,7 @@ export const useWebRTC = (roomId) => {
         console.error('Error handling offer:', error);
       }
     },
-    [createPeerConnection, emit, roomId]
+    [createPeerConnection, emit, roomId, peers]
   );
 
   // Handle incoming answer
@@ -105,6 +118,17 @@ export const useWebRTC = (roomId) => {
   const sendOffer = useCallback(
     async (targetUserId) => {
       try {
+        // Check if peer connection already exists
+        if (peers[targetUserId]) {
+          const existingPeer = peers[targetUserId];
+          // Check if connection is already in progress
+          if (existingPeer.signalingState !== 'closed' && 
+              existingPeer.iceConnectionState !== 'closed') {
+            console.log(`[useWebRTC] Offer already sent or in progress for ${targetUserId}, skipping`);
+            return;
+          }
+        }
+        
         const peerConnection = createPeerConnection(targetUserId);
 
         // Add local stream tracks
@@ -128,7 +152,7 @@ export const useWebRTC = (roomId) => {
         console.error('Error sending offer:', error);
       }
     },
-    [localStream, createPeerConnection, emit, roomId]
+    [localStream, createPeerConnection, emit, roomId, peers]
   );
 
   // Cleanup on unmount
