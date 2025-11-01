@@ -25,10 +25,13 @@ const VideoGrid = ({ participants = [], className, onTileClick }) => {
   return (
     <div
       className={clsx(
-        'grid gap-2 sm:gap-3 md:gap-4 h-full w-full content-start auto-rows-fr',
+        'grid gap-2 sm:gap-3 md:gap-4 h-full w-full content-start',
         getGridCols(participants.length),
         className
       )}
+      style={{
+        gridAutoRows: participants.length <= 4 ? '1fr' : 'minmax(200px, 1fr)',
+      }}
     >
       {participants.map((participant, index) => {
         // Generate a truly unique key to prevent duplicates
@@ -39,6 +42,7 @@ const VideoGrid = ({ participants = [], className, onTileClick }) => {
             key={uniqueKey}
             participant={participant}
             onClick={onTileClick}
+            className="w-full h-full"
           />
         );
       })}

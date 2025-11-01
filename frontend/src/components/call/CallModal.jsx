@@ -58,7 +58,7 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
     };
   }, [open, from, type]);
 
-  const handleAccept = () => {
+  const handleAccept = async () => {
     // Stop ringtone
     if (audioRef.current) {
       audioRef.current.pause();
@@ -74,11 +74,12 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
     const targetRoomId = call?.roomId;
     const targetCallType = (type === 'VIDEO' ? CALL_TYPE.VIDEO : CALL_TYPE.VOICE);
 
-    // Prime peer store with call type for the room UI
+    // Prime peer store with call type for the room UI FIRST
     try {
       startCall(targetCallType);
     } catch (_) {}
 
+    // Accept call in store (updates state)
     if (onAccept) {
       onAccept();
     } else {
@@ -86,8 +87,11 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
     }
 
     // Navigate receiver to the room to establish WebRTC
+    // The VideoCallRoom component will handle joining the room properly
     if (targetRoomId) {
       navigate(`/room/${targetRoomId}`);
+    } else {
+      console.error('No room ID in call object');
     }
   };
 

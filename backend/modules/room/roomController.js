@@ -53,10 +53,31 @@ export const getMyRooms = async (req, res) => {
 export const joinRoom = async (req, res) => {
   try {
     const { roomId } = req.params;
+    
+    // Validate roomId parameter
+    if (!roomId || typeof roomId !== 'string' || roomId.trim() === '') {
+      return sendError(res, 'Room ID is required and must be a valid string', 400);
+    }
+
     const room = await roomService.joinRoom(roomId, req.userId);
+    
+    if (!room) {
+      return sendError(res, 'Failed to join room: Room data not available', 500);
+    }
+    
     return sendSuccess(res, room, 'Joined room successfully');
   } catch (error) {
-    return sendError(res, error.message, 400);
+    // Map common errors to appropriate status codes
+    let statusCode = 400;
+    if (error.message.includes('not found')) {
+      statusCode = 404;
+    } else if (error.message.includes('Access denied') || error.message.includes('permission')) {
+      statusCode = 403;
+    } else if (error.message.includes('Database') || error.message.includes('Prisma')) {
+      statusCode = 500;
+    }
+    
+    return sendError(res, error.message || 'Failed to join room', statusCode);
   }
 };
 
@@ -66,10 +87,24 @@ export const joinRoom = async (req, res) => {
 export const leaveRoom = async (req, res) => {
   try {
     const { roomId } = req.params;
+    
+    // Validate roomId parameter
+    if (!roomId || typeof roomId !== 'string' || roomId.trim() === '') {
+      return sendError(res, 'Room ID is required and must be a valid string', 400);
+    }
+
     await roomService.leaveRoom(roomId, req.userId);
     return sendSuccess(res, null, 'Left room successfully');
   } catch (error) {
-    return sendError(res, error.message, 400);
+    // Map common errors to appropriate status codes
+    let statusCode = 400;
+    if (error.message.includes('not found')) {
+      statusCode = 404;
+    } else if (error.message.includes('Database') || error.message.includes('Prisma')) {
+      statusCode = 500;
+    }
+    
+    return sendError(res, error.message || 'Failed to leave room', statusCode);
   }
 };
 

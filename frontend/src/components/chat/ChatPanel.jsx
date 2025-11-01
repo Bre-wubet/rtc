@@ -1,42 +1,53 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import ChatMessage from './ChatMessage.jsx';
 import MessageInput from './MessageInput.jsx';
 import TypingIndicator from './TypingIndicator.jsx';
 import useChatStore from '../../store/useChatStore.js';
-import { shallow } from 'zustand/shallow';
 import React from 'react';
 
-// Empty array constant to prevent new array creation on each selector call
+// Stable empty array reference to prevent unnecessary re-renders
 const EMPTY_ARRAY = [];
 
 const ChatPanel = ({ roomId, onSendMessage, onSendMedia, typingUsers = [] }) => {
+  // Get messages for this room using stable selector
   const messages = useChatStore(
-    (state) => state.messages[roomId] || EMPTY_ARRAY,
-    shallow
+    (state) => {
+      const roomMessages = state.messages[roomId];
+      return Array.isArray(roomMessages) && roomMessages.length > 0 ? roomMessages : EMPTY_ARRAY;
+    }
   );
 
+  // Memoize messages array reference using message IDs to detect actual changes
+  const messageIds = useMemo(() => messages.map(m => m.id).join(','), [messages]);
+  const stableMessages = useMemo(() => messages, [messageIds]);
+
   const messagesEndRef = useRef(null);
+  const prevMessageIdsRef = useRef(messageIds);
 
-  // Debug log (only when count actually changes - use ref to track previous)
-  const prevCountRef = useRef(-1);
+  // Auto-scroll only when message IDs actually change (new messages added)
   useEffect(() => {
-    if (prevCountRef.current !== messages.length) {
-      prevCountRef.current = messages.length;
-      console.log(`[ChatPanel] Messages for room: ${roomId} count: ${messages.length}`, messages);
+    if (prevMessageIdsRef.current !== messageIds) {
+      prevMessageIdsRef.current = messageIds;
+      // Use requestAnimationFrame to ensure DOM is updated
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      });
     }
-  }, [roomId, messages.length]); // Don't include messages array itself to avoid re-running
+  }, [messageIds]);
 
-  // Auto-scroll
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages.length]);
+  // Memoize message list to prevent unnecessary re-renders
+  const messageElements = useMemo(() => {
+    return stableMessages.map((message) => (
+      <ChatMessage key={message.id} message={message} showReadReceipts />
+    ));
+  }, [stableMessages]);
 
   return (
     <div className="flex flex-col bg-white min-h-0 h-full">
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain scroll-smooth p-3 sm:p-4 space-y-3 sm:space-y-4">
-        {messages.map((message) => (
-          <ChatMessage key={message.id} message={message} showReadReceipts />
-        ))}
+        {messageElements}
         <TypingIndicator users={typingUsers} />
         <div ref={messagesEndRef} />
       </div>
@@ -48,5 +59,12 @@ const ChatPanel = ({ roomId, onSendMessage, onSendMedia, typingUsers = [] }) => 
   );
 };
 
-// Memoize component - messages come from store, so we only care about prop changes
-export default React.memo(ChatPanel);
+// Memoize component with proper comparison function
+export default React.memo(ChatPanel, (prevProps, nextProps) => {
+  return (
+    prevProps.roomId === nextProps.roomId &&
+    prevProps.onSendMessage === nextProps.onSendMessage &&
+    prevProps.onSendMedia === nextProps.onSendMedia &&
+    prevProps.typingUsers?.length === nextProps.typingUsers?.length
+  );
+});

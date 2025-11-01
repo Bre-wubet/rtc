@@ -170,16 +170,20 @@ const MessageInput = ({
         {/* File Upload Button */}
         <input
           ref={fileInputRef}
+          id={`message-file-${roomId || 'default'}`}
+          name="messageFile"
           type="file"
           onChange={handleFileSelect}
           className="hidden"
           accept="image/*,video/*,.pdf,.doc,.docx,.txt"
+          aria-label="Attach file to message"
         />
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
           className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors"
           title="Attach file"
+          aria-label="Attach file"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -194,12 +198,16 @@ const MessageInput = ({
         {/* Text Input */}
         <input
           ref={inputRef}
+          id={`message-input-${roomId || 'default'}`}
+          name="message"
           type="text"
           value={message}
           onChange={handleMessageChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
+          autoComplete="off"
           className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+          aria-label="Message input"
         />
 
         {/* Send Button */}

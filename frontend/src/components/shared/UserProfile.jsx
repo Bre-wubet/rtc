@@ -149,10 +149,13 @@ const UserProfile = ({ onClose }) => {
               <>
                 <input
                   ref={fileInputRef}
+                  id="profile-avatar-upload"
+                  name="avatar"
                   type="file"
                   accept="image/*"
                   onChange={handleAvatarSelect}
                   className="hidden"
+                  aria-label="Upload avatar image"
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
@@ -182,10 +185,11 @@ const UserProfile = ({ onClose }) => {
         {/* Profile Form */}
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="profile-username" className="block text-sm font-medium text-gray-700 mb-1">
               Username
             </label>
             <input
+              id="profile-username"
               type="text"
               name="username"
               value={formData.username}
@@ -194,14 +198,16 @@ const UserProfile = ({ onClose }) => {
               className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 !isEditing ? 'bg-gray-50 text-gray-600' : ''
               }`}
+              autoComplete="username"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="profile-email" className="block text-sm font-medium text-gray-700 mb-1">
               Email
             </label>
             <input
+              id="profile-email"
               type="email"
               name="email"
               value={formData.email}
@@ -210,14 +216,16 @@ const UserProfile = ({ onClose }) => {
               className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 !isEditing ? 'bg-gray-50 text-gray-600' : ''
               }`}
+              autoComplete="email"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="profile-phone" className="block text-sm font-medium text-gray-700 mb-1">
               Phone
             </label>
             <input
+              id="profile-phone"
               type="tel"
               name="phone"
               value={formData.phone}
@@ -226,6 +234,7 @@ const UserProfile = ({ onClose }) => {
               className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 !isEditing ? 'bg-gray-50 text-gray-600' : ''
               }`}
+              autoComplete="tel"
             />
           </div>
         </div>

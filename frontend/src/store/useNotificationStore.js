@@ -223,61 +223,116 @@ const useNotificationStore = create((set, get) => ({
   },
 
   /**
-   * Play sound
+   * Play sound using Web Audio API (more reliable than file loading)
    */
   playSound: (soundType) => {
     try {
-      // Create audio element and play
-      const audio = new Audio();
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
       
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      // Different frequencies and patterns for different sound types
       switch (soundType) {
         case 'ringtone':
-          // You can replace with actual audio file paths
-          audio.src = '/sounds/ringtone.mp3';
-          audio.loop = true;
-          break;
-        case 'message':
-          audio.src = '/sounds/message.mp3';
-          break;
-        case 'join':
-          audio.src = '/sounds/join.mp3';
-          break;
-        case 'leave':
-          audio.src = '/sounds/leave.mp3';
-          break;
-        case 'notification':
-          audio.src = '/sounds/notification.mp3';
-          break;
-        case 'success':
-          audio.src = '/sounds/success.mp3';
-          break;
-        case 'error':
-          audio.src = '/sounds/error.mp3';
-          break;
-        default:
-          // Default notification beep using Web Audio API
-          const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-          const oscillator = audioContext.createOscillator();
-          const gainNode = audioContext.createGain();
-          
-          oscillator.connect(gainNode);
-          gainNode.connect(audioContext.destination);
-          
+          // Ringing tone: two-tone pattern
           oscillator.frequency.value = 800;
           oscillator.type = 'sine';
-          
           gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
           
           oscillator.start(audioContext.currentTime);
-          oscillator.stop(audioContext.currentTime + 0.5);
+          oscillator.stop(audioContext.currentTime + 0.3);
+          
+          // Second tone after short pause
+          setTimeout(() => {
+            const osc2 = audioContext.createOscillator();
+            const gain2 = audioContext.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioContext.destination);
+            osc2.frequency.value = 1000;
+            osc2.type = 'sine';
+            gain2.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            osc2.start(audioContext.currentTime);
+            osc2.stop(audioContext.currentTime + 0.3);
+          }, 400);
           return;
+          
+        case 'message':
+          // Short beep for messages
+          oscillator.frequency.value = 600;
+          oscillator.type = 'sine';
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+          break;
+          
+        case 'join':
+          // Upward tone for join
+          oscillator.frequency.value = 400;
+          oscillator.type = 'sine';
+          oscillator.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.3);
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          break;
+          
+        case 'leave':
+          // Downward tone for leave
+          oscillator.frequency.value = 800;
+          oscillator.type = 'sine';
+          oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.3);
+          gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          break;
+          
+        case 'success':
+          // Pleasant two-tone for success
+          oscillator.frequency.value = 523; // C5
+          oscillator.type = 'sine';
+          gainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.15);
+          
+          setTimeout(() => {
+            const osc2 = audioContext.createOscillator();
+            const gain2 = audioContext.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioContext.destination);
+            osc2.frequency.value = 659; // E5
+            osc2.type = 'sine';
+            gain2.gain.setValueAtTime(0.25, audioContext.currentTime);
+            gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            osc2.start(audioContext.currentTime);
+            osc2.stop(audioContext.currentTime + 0.2);
+          }, 150);
+          return;
+          
+        case 'error':
+          // Harsh tone for errors
+          oscillator.frequency.value = 200;
+          oscillator.type = 'square';
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+          break;
+          
+        case 'notification':
+        default:
+          // Default notification beep
+          oscillator.frequency.value = 800;
+          oscillator.type = 'sine';
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+          break;
       }
       
-      audio.volume = 0.5;
-      audio.play().catch((e) => console.warn('Could not play sound:', e));
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + (soundType === 'error' ? 0.4 : 0.5));
     } catch (error) {
-      console.warn('Error playing sound:', error);
+      // Silently fail - sound is not critical
+      console.debug('[NotificationStore] Could not play sound:', error);
     }
   },
 

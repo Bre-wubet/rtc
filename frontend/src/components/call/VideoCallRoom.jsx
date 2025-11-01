@@ -2,22 +2,31 @@
  * VideoCallRoom Component
  * Displays the video call interface with participants and controls
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useWebRTC from '../../hooks/useWebRTC';
 import usePeerStore from '../../store/usePeerStore';
 import useMediaStore from '../../store/useMediaStore';
 import useCallStore from '../../store/useCallStore';
 import useAuthStore from '../../store/useAuthStore.js';
-import { CALL_TYPE } from '../../utils/constants.js';
+import useSocketStore from '../../store/useSocketStore.js';
+import { useMediaStream } from '../../hooks/useMediaStream.js';
+import { CALL_TYPE, SOCKET_EVENTS } from '../../utils/constants.js';
 import CallControls from './CallControls';
 import RoomService from '../../services/RoomService';
+import roomApi from '../../api/roomApi.js';
 
 const VideoCallRoom = () => {
   const { roomId } = useParams();
   const navigate = useNavigate();
   const [isJoining, setIsJoining] = useState(true);
   const [error, setError] = useState(null);
+  const [roomJoined, setRoomJoined] = useState(false);
+  const [socketRoomJoined, setSocketRoomJoined] = useState(false);
+  const setupCompleteRef = useRef(false);
+  const isJoiningRef = useRef(false);
+  const devicesLoadedRef = useRef(false);
+  const socketRoomJoinedRef = useRef(false);
   
   const { sendOffer } = useWebRTC(roomId);
   const { 
@@ -27,69 +36,222 @@ const VideoCallRoom = () => {
   } = usePeerStore();
   
   const { loadAvailableDevices, setAudio, setVideo } = useMediaStore();
+  const { initializeStream } = useMediaStream();
   const { currentCall, setCurrentCall } = useCallStore();
   const { user } = useAuthStore();
+  const { emit, on, off, isConnected } = useSocketStore();
   const [joinedRoom, setJoinedRoom] = useState(null);
 
-  // Initialize media devices and join room on component mount
+  // Step 1: Join room via API and Socket
   useEffect(() => {
-    const setupCall = async () => {
+    if (!roomId || !isConnected || setupCompleteRef.current || isJoiningRef.current) return;
+
+    const joinRoom = async () => {
+      isJoiningRef.current = true;
       try {
         setIsJoining(true);
         
-        // Load available devices
-        await loadAvailableDevices();
+        // Load available devices first (only once)
+        if (!devicesLoadedRef.current) {
+          await loadAvailableDevices();
+          devicesLoadedRef.current = true;
+        }
         
-        // Join the room
+        // Join room via API (RoomService handles socket join internally)
         const room = await RoomService.joinRoom(roomId);
+        
+        if (!room || !room.id) {
+          throw new Error('Invalid room data received');
+        }
+        
         setJoinedRoom(room);
         setCurrentRoom(room.id || roomId);
+        setRoomJoined(true);
         
-        // Setup connections based on room type
-        await RoomService.setupConnectionsByRoomType(room, user?.id, sendOffer);
+        // RoomService already emitted JOIN_ROOM, but ensure it's sent
+        // This is redundant but ensures socket join happens
+        if (isConnected) {
+          emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+        }
         
-        // Determine call type from peer store or default to current call type
+      } catch (err) {
+        console.error('[VideoCallRoom] Failed to join room:', err);
+        setError(err.message || 'Failed to join room');
+        setIsJoining(false);
+        isJoiningRef.current = false;
+      }
+    };
+
+    joinRoom();
+  }, [roomId, isConnected, loadAvailableDevices, emit, setCurrentRoom]);
+
+  // Step 2: Wait for socket room confirmation
+  useEffect(() => {
+    if (!roomId || !roomJoined || socketRoomJoinedRef.current) return;
+
+    const handleRoomJoined = (payload) => {
+      if (payload?.room?.id === roomId || payload?.roomId === roomId) {
+        if (!socketRoomJoinedRef.current) {
+          socketRoomJoinedRef.current = true;
+          setSocketRoomJoined(true);
+        }
+      }
+    };
+
+    // Listen for room joined confirmation
+    on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
+    
+    // Fallback: if room joined event doesn't come, wait a bit and assume joined
+    const timeout = setTimeout(() => {
+      if (!socketRoomJoinedRef.current) {
+        console.warn('[VideoCallRoom] ROOM_JOINED event not received, proceeding anyway');
+        socketRoomJoinedRef.current = true;
+        setSocketRoomJoined(true);
+      }
+    }, 2000);
+
+    return () => {
+      off(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
+      clearTimeout(timeout);
+    };
+  }, [roomId, roomJoined, on, off]);
+
+  // Track when other participants join for ONE_TO_ONE calls
+  const [otherParticipantReady, setOtherParticipantReady] = useState(false);
+
+  // Listen for participant joined events
+  useEffect(() => {
+    if (!roomId || !socketRoomJoined) return;
+
+    const handleParticipantJoined = (data) => {
+      const participant = data?.participant;
+      if (!participant) return;
+      
+      // Try multiple possible property paths
+      const participantUserId = participant.user?.id || 
+                                participant.user?.userId || 
+                                participant.userId || 
+                                participant.id;
+      
+      // For ONE_TO_ONE calls, mark when the other participant joins
+      if (joinedRoom?.type === 'ONE_TO_ONE' && participantUserId && participantUserId !== user?.id) {
+        console.log('[VideoCallRoom] Other participant joined, ready for WebRTC:', participantUserId);
+        setOtherParticipantReady(true);
+      }
+    };
+
+    on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+    
+    return () => {
+      off(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
+    };
+  }, [roomId, socketRoomJoined, user, joinedRoom, on, off]);
+
+  // Step 3: Initialize media stream and setup WebRTC once both room joins are complete
+  useEffect(() => {
+    if (!roomId || !socketRoomJoined || !user || setupCompleteRef.current) return;
+
+    const setupCall = async () => {
+      try {
+        // Determine call type from peer store or current call
         const activeCallType = callType || currentCall?.callType || CALL_TYPE.VIDEO;
+        
+        // Initialize media stream BEFORE setting up WebRTC
+        // Enable audio by default, video only for VIDEO calls
+        setAudio(true);
+        setVideo(activeCallType === CALL_TYPE.VIDEO);
+        
+        // Initialize the actual media stream
+        await initializeStream();
+        
+        // Wait a bit for stream to be ready
+        await new Promise(resolve => setTimeout(resolve, 300));
         
         // Start the call with the correct type
         startCall(activeCallType);
+        
+        // Update current call info
         setCurrentCall({
-          roomId: room.id,
-          roomType: room.type,
-          participants: room.participants,
+          ...currentCall,
+          roomId: joinedRoom?.id || roomId,
+          roomType: joinedRoom?.type,
+          participants: joinedRoom?.participants,
           startTime: new Date(),
           callType: activeCallType
         });
         
-        // Enable audio by default
-        setAudio(true);
-        
-        // Enable video only for VIDEO calls
-        if (activeCallType === CALL_TYPE.VIDEO) {
-          setVideo(true);
+        // For ONE_TO_ONE calls, wait for other participant to join
+        // For other room types, wait a shorter time
+        const roomType = joinedRoom?.type;
+        if (roomType === 'ONE_TO_ONE') {
+          // Wait up to 3 seconds for other participant to join socket room
+          let waited = 0;
+          while (!otherParticipantReady && waited < 3000) {
+            await new Promise(resolve => setTimeout(resolve, 200));
+            waited += 200;
+          }
+          
+          // If still not ready, proceed anyway (participant might already be in room)
+          if (!otherParticipantReady) {
+            console.warn('[VideoCallRoom] Proceeding with WebRTC setup without participant join event');
+            // Still wait a bit for navigation
+            await new Promise(resolve => setTimeout(resolve, 800));
+          }
         } else {
-          setVideo(false); // Voice calls don't need video
+          // For group calls, shorter wait
+          await new Promise(resolve => setTimeout(resolve, 800));
         }
         
+        // Setup WebRTC connections based on room type
+        // Only after media stream is ready AND participants have had time to join
+        if (joinedRoom && user?.id && localStream) {
+          try {
+            await RoomService.setupConnectionsByRoomType(joinedRoom, user.id, sendOffer);
+            console.log('[VideoCallRoom] WebRTC connections setup completed');
+          } catch (webrtcErr) {
+            console.error('[VideoCallRoom] Error setting up WebRTC connections:', webrtcErr);
+            // Don't fail the whole call setup if WebRTC setup fails
+            // The connections might still work if offers are received
+          }
+        } else {
+          console.warn('[VideoCallRoom] Cannot setup WebRTC: missing joinedRoom, user.id, or localStream', {
+            hasRoom: !!joinedRoom,
+            hasUser: !!user?.id,
+            hasStream: !!localStream
+          });
+        }
+        
+        setupCompleteRef.current = true;
         setIsJoining(false);
       } catch (err) {
-        console.error('Failed to join call:', err);
-        setError(err.message || 'Failed to join call');
+        console.error('Failed to setup call:', err);
+        setError(err.message || 'Failed to setup call');
         setIsJoining(false);
       }
     };
     
     setupCall();
-    
-    // Cleanup when component unmounts
+  }, [roomId, socketRoomJoined, user, callType, currentCall, joinedRoom, otherParticipantReady, initializeStream, setAudio, setVideo, startCall, setCurrentCall, sendOffer]);
+
+  // Cleanup when component unmounts or roomId changes
+  useEffect(() => {
     return () => {
-      if (isCallActive) {
-        RoomService.leaveRoom(roomId);
+      if (setupCompleteRef.current || isJoiningRef.current) {
+        if (roomId) {
+          RoomService.leaveRoom(roomId).catch(() => {});
+        }
         endCall();
         setCurrentCall(null);
+        setupCompleteRef.current = false;
+        isJoiningRef.current = false;
+        devicesLoadedRef.current = false;
+        socketRoomJoinedRef.current = false;
+        setRoomJoined(false);
+        setSocketRoomJoined(false);
+        setOtherParticipantReady(false);
       }
     };
-  }, [roomId]);
+  }, [roomId, endCall, setCurrentCall]);
 
   const handleEndCall = () => {
     RoomService.leaveRoom(roomId);

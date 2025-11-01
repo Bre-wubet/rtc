@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import useChatStore from '../store/useChatStore.js';
 import { useSocket } from './useSocket.js';
+import useSocketStore from '../store/useSocketStore.js';
 import { SOCKET_EVENTS } from '../utils/constants.js';
 import messageApi from '../api/messageApi.js';
 import useAuthStore from '../store/useAuthStore.js';
@@ -82,17 +83,35 @@ export const useChat = (roomId) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId]); // Only depend on roomId
 
-  // Listen for new messages
+  // Track listener registration to prevent duplicates
+  const listenerRegisteredRef = useRef(false);
+  const currentRoomIdRef = useRef(null);
+  const handlerRef = useRef(null);
+
+  // Get socket connected state from store for stable dependency
+  const isSocketConnected = useSocketStore((state) => state.isConnected);
+  
+  // Listen for new messages - only register once per roomId/socket combination
   useEffect(() => {
-    if (!socket) return; // attach only when socket is ready
+    if (!socket || !isSocketConnected || !roomId) return; // attach only when socket is ready and roomId is set
+    
+    // If listener already registered for this room, skip
+    if (listenerRegisteredRef.current && currentRoomIdRef.current === roomId) {
+      return;
+    }
+
+    // Clean up previous listener if roomId changed
+    if (handlerRef.current && currentRoomIdRef.current !== roomId) {
+      off(SOCKET_EVENTS.MESSAGE_RECEIVED, handlerRef.current);
+      listenerRegisteredRef.current = false;
+      handlerRef.current = null;
+    }
+
     const handleNewMessage = (data) => {
-      console.log('[useChat] MESSAGE_RECEIVED event:', data);
       const { message } = data;
       if (!message || message.roomId !== roomId) {
-        console.log('[useChat] Message filtered - message:', !!message, 'roomId match:', message?.roomId === roomId);
         return;
       }
-      console.log('[useChat] Processing message for room:', roomId, message);
 
       // Normalize message sentAt date
       if (message.sentAt && typeof message.sentAt === 'string') {
@@ -130,20 +149,29 @@ export const useChat = (roomId) => {
         return;
       }
 
-      console.log('[useChat] Adding message to store:', message);
       const { addMessage } = getStoreActions();
       addMessage(roomId, message);
     };
 
-    console.log('[useChat] Registering MESSAGE_RECEIVED listener for room:', roomId);
+    // Store handler reference for cleanup
+    handlerRef.current = handleNewMessage;
+    currentRoomIdRef.current = roomId;
+    
+    // Register listener only once
     on(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
+    listenerRegisteredRef.current = true;
 
     return () => {
-      console.log('[useChat] Unregistering MESSAGE_RECEIVED listener for room:', roomId);
-      off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleNewMessage);
+      if (handlerRef.current && currentRoomIdRef.current === roomId) {
+        off(SOCKET_EVENTS.MESSAGE_RECEIVED, handlerRef.current);
+        listenerRegisteredRef.current = false;
+        handlerRef.current = null;
+        currentRoomIdRef.current = null;
+      }
     };
+    // Only re-run if socket connection status or roomId actually changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [socket, roomId]); // Store functions are stable, don't need to be in deps
+  }, [isSocketConnected, roomId]); // Use stable isSocketConnected from store
 
   // Track last sent message to prevent duplicates
   const lastSentRef = useRef({ content: '', timestamp: 0 });

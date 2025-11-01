@@ -84,6 +84,40 @@ const useMediaStore = create(
    * Load available media devices
    */
   loadAvailableDevices: async () => {
+    const state = get();
+    
+    // If devices are already loaded and we have devices, don't reload
+    if (!state.isLoadingDevices && 
+        state.availableDevices.audioInputs.length > 0 && 
+        state.availableDevices.videoInputs.length > 0) {
+      console.debug('[useMediaStore] Devices already loaded, skipping reload');
+      return {
+        audioInputs: state.availableDevices.audioInputs,
+        audioOutputs: state.availableDevices.audioOutputs,
+        videoInputs: state.availableDevices.videoInputs,
+      };
+    }
+    
+    // If already loading, wait for it to complete
+    if (state.isLoadingDevices) {
+      console.debug('[useMediaStore] Devices already loading, waiting...');
+      // Wait up to 5 seconds for loading to complete
+      let waited = 0;
+      while (get().isLoadingDevices && waited < 5000) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        waited += 100;
+      }
+      
+      const finalState = get();
+      if (!finalState.isLoadingDevices && finalState.availableDevices.audioInputs.length > 0) {
+        return {
+          audioInputs: finalState.availableDevices.audioInputs,
+          audioOutputs: finalState.availableDevices.audioOutputs,
+          videoInputs: finalState.availableDevices.videoInputs,
+        };
+      }
+    }
+    
     set({ isLoadingDevices: true, deviceError: null });
     
     try {
@@ -125,8 +159,16 @@ const useMediaStore = create(
       
       set({ selectedDevices: newSelectedDevices });
       
-      // Setup device change listener
-      navigator.mediaDevices.addEventListener('devicechange', get().loadAvailableDevices);
+      // Setup device change listener (only once)
+      if (!state.availableDevices.audioInputs.length) {
+        navigator.mediaDevices.addEventListener('devicechange', get().loadAvailableDevices);
+      }
+      
+      console.log('[useMediaStore] Devices loaded successfully:', {
+        audioInputs: audioInputs.length,
+        audioOutputs: audioOutputs.length,
+        videoInputs: videoInputs.length
+      });
       
       return {
         audioInputs,
@@ -134,7 +176,7 @@ const useMediaStore = create(
         videoInputs,
       };
     } catch (error) {
-      console.error('Error loading media devices:', error);
+      console.error('[useMediaStore] Error loading media devices:', error);
       set({ 
         deviceError: error.message || 'Failed to access media devices',
         isLoadingDevices: false 

@@ -422,8 +422,10 @@ const Dashboard = () => {
           <SectionCard
             title={showAllContacts ? 'Users (from your rooms)' : 'All Users'}
             action={
-              <label className="flex items-center gap-2 text-xs">
+              <label htmlFor="dashboard-show-all-contacts" className="flex items-center gap-2 text-xs">
                 <input
+                  id="dashboard-show-all-contacts"
+                  name="showAllContacts"
                   type="checkbox"
                   checked={showAllContacts}
                   onChange={(e) => setShowAllContacts(e.target.checked)}
@@ -435,11 +437,14 @@ const Dashboard = () => {
           >
             <div className="mb-3 relative">
               <input
-                type="text"
+                id="dashboard-contacts-search"
+                name="contactsQuery"
+                type="search"
                 value={contactsQuery}
                 onChange={(e) => setContactsQuery(e.target.value)}
                 placeholder="Search users..."
                 className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded"
+                autoComplete="off"
               />
               <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"/></svg>
             </div>

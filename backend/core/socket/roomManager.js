@@ -589,28 +589,72 @@ export const setupRoomHandlers = (io, socket) => {
     try {
       const { roomId } = data;
 
-      if (!roomId) {
+      // Validate room ID
+      if (!roomId || typeof roomId !== 'string' || roomId.trim() === '') {
+        logger.warn(`Invalid room ID provided by ${socket.user?.username}: ${roomId}`);
         return socket.emit(SocketEvents.ROOM_ERROR, {
-          message: 'Room ID is required',
+          message: 'Room ID is required and must be a valid string',
+          roomId: roomId || null,
         });
       }
 
       // Check if room exists
-      const room = await prisma.room.findUnique({
-        where: { id: roomId },
-        include: {
-          participants: {
-            include: {
-              user: true,
+      let room;
+      try {
+        room = await prisma.room.findUnique({
+          where: { id: roomId },
+          include: {
+            participants: {
+              where: {
+                leftAt: null, // Only active participants
+              },
+              include: {
+                user: {
+                  select: {
+                    id: true,
+                    username: true,
+                    avatarUrl: true,
+                    email: true,
+                  },
+                },
+              },
             },
           },
-        },
-      });
+        });
+      } catch (dbError) {
+        logger.error(`Database error while fetching room ${roomId}:`, dbError);
+        return socket.emit(SocketEvents.ROOM_ERROR, {
+          message: 'Failed to fetch room information',
+          error: 'Database error',
+          roomId,
+        });
+      }
 
       if (!room) {
+        logger.warn(`Room ${roomId} not found for user ${socket.user?.username}`);
         return socket.emit(SocketEvents.ROOM_ERROR, {
           message: 'Room not found',
+          roomId,
         });
+      }
+
+      // Check room access (private rooms)
+      if (room.isPrivate) {
+        const hasAccess = room.participants.some(p => p.userId === socket.userId) ||
+                         await prisma.roomParticipant.findFirst({
+                           where: {
+                             roomId,
+                             userId: socket.userId,
+                           },
+                         });
+        
+        if (!hasAccess) {
+          logger.warn(`User ${socket.user?.username} attempted to access private room ${roomId} without permission`);
+          return socket.emit(SocketEvents.ROOM_ERROR, {
+            message: 'Access denied: This room is private',
+            roomId,
+          });
+        }
       }
 
       // Check if user is already a participant
@@ -618,55 +662,129 @@ export const setupRoomHandlers = (io, socket) => {
 
       if (!participant) {
         // Add user as participant
-        participant = await prisma.roomParticipant.create({
-          data: {
-            userId: socket.userId,
-            roomId: room.id,
-            role: 'MEMBER',
-            joinedAt: new Date(),
-            leftAt: null,
-          },
-          include: { user: true },
-        });
+        try {
+          participant = await prisma.roomParticipant.create({
+            data: {
+              userId: socket.userId,
+              roomId: room.id,
+              role: 'MEMBER',
+              joinedAt: new Date(),
+              leftAt: null,
+            },
+            include: { 
+              user: {
+                select: {
+                  id: true,
+                  username: true,
+                  avatarUrl: true,
+                  email: true,
+                },
+              },
+            },
+          });
+          logger.info(`User ${socket.user.username} added as participant to room ${roomId}`);
+        } catch (createError) {
+          // If participant already exists (race condition), fetch it
+          if (createError.code === 'P2002') {
+            participant = await prisma.roomParticipant.findFirst({
+              where: {
+                roomId,
+                userId: socket.userId,
+              },
+              include: { user: true },
+            });
+            
+            if (!participant) {
+              throw new Error('Failed to create or fetch participant');
+            }
+          } else {
+            throw createError;
+          }
+        }
       } else if (participant.leftAt) {
         // Rejoin: clear leftAt and refresh joinedAt
-        participant = await prisma.roomParticipant.update({
-          where: { id: participant.id },
-          data: { leftAt: null, joinedAt: new Date() },
-          include: { user: true },
-        });
+        try {
+          participant = await prisma.roomParticipant.update({
+            where: { id: participant.id },
+            data: { leftAt: null, joinedAt: new Date() },
+            include: { 
+              user: {
+                select: {
+                  id: true,
+                  username: true,
+                  avatarUrl: true,
+                  email: true,
+                },
+              },
+            },
+          });
+          logger.info(`User ${socket.user.username} rejoined room ${roomId}`);
+        } catch (updateError) {
+          logger.error(`Error updating participant for ${socket.user.username}:`, updateError);
+          throw updateError;
+        }
       }
 
       // If already in socket.io room (idempotent), skip join
       const alreadyInRoom = socket.rooms.has(roomId);
       if (!alreadyInRoom) {
         socket.join(roomId);
+        logger.debug(`Socket ${socket.id} joined socket room ${roomId}`);
       }
 
-      // Update room with new participant
-      const updatedRoom = await prisma.room.findUnique({
-        where: { id: roomId },
-        include: {
-          participants: {
-            include: {
-              user: true,
+      // Update room with new participant (fresh fetch)
+      let updatedRoom;
+      try {
+        updatedRoom = await prisma.room.findUnique({
+          where: { id: roomId },
+          include: {
+            participants: {
+              where: {
+                leftAt: null,
+              },
+              include: {
+                user: {
+                  select: {
+                    id: true,
+                    username: true,
+                    avatarUrl: true,
+                    email: true,
+                  },
+                },
+              },
             },
           },
-        },
-      });
+        });
+      } catch (dbError) {
+        logger.error(`Error fetching updated room ${roomId}:`, dbError);
+        // Use existing room data if fetch fails
+        updatedRoom = room;
+      }
 
       // Notify user
       socket.emit(SocketEvents.ROOM_JOINED, {
         room: updatedRoom,
-        joinedBy: socket.user,
+        roomId: updatedRoom.id,
+        joinedBy: {
+          id: socket.user.id,
+          username: socket.user.username,
+          avatarUrl: socket.user.avatarUrl,
+        },
       });
 
       // Notify other participants only on first socket join to avoid duplicate joins per user
       if (!alreadyInRoom) {
         // Notify all participants that someone joined
         socket.to(roomId).emit(SocketEvents.PARTICIPANT_JOINED, {
-          participant,
+          participant: {
+            id: participant.id,
+            userId: participant.userId,
+            role: participant.role,
+            joinedAt: participant.joinedAt,
+            user: participant.user,
+          },
           room: updatedRoom,
+          roomId: updatedRoom.id,
         });
 
         // Check if this was accepting an invitation (user was invited but hadn't joined yet)
@@ -686,12 +804,17 @@ export const setupRoomHandlers = (io, socket) => {
         }
       }
 
-      logger.info(`User ${socket.user.username} joined room ${roomId}`);
+      logger.info(`User ${socket.user.username} (${socket.userId}) successfully joined room ${roomId} (type: ${room.type}, participants: ${updatedRoom.participants.length})`);
     } catch (error) {
-      logger.error('Error joining room:', error);
+      logger.error(`Error joining room for user ${socket.user?.username}:`, {
+        error: error.message,
+        stack: error.stack,
+        roomId: data?.roomId,
+      });
       socket.emit(SocketEvents.ROOM_ERROR, {
         message: 'Failed to join room',
-        error: error.message,
+        error: error.message || 'Unknown error occurred',
+        roomId: data?.roomId,
       });
     }
   });
@@ -703,9 +826,12 @@ export const setupRoomHandlers = (io, socket) => {
     try {
       const { roomId } = data;
 
-      if (!roomId) {
+      // Validate room ID
+      if (!roomId || typeof roomId !== 'string' || roomId.trim() === '') {
+        logger.warn(`Invalid room ID provided for LEAVE_ROOM by ${socket.user?.username}: ${roomId}`);
         return socket.emit(SocketEvents.ROOM_ERROR, {
-          message: 'Room ID is required',
+          message: 'Room ID is required and must be a valid string',
+          roomId: roomId || null,
         });
       }
 
@@ -713,22 +839,67 @@ export const setupRoomHandlers = (io, socket) => {
       const wasInRoom = socket.rooms.has(roomId);
       if (wasInRoom) {
         socket.leave(roomId);
+        logger.debug(`Socket ${socket.id} left socket room ${roomId}`);
+      } else {
+        logger.debug(`Socket ${socket.id} was not in room ${roomId}, skipping leave`);
       }
 
       // After leaving, check if the user still has any sockets in the room
-      const socketsInRoom = await io.in(roomId).fetchSockets();
-      const userStillInRoom = socketsInRoom.some((s) => s.userId === socket.userId);
+      let userStillInRoom = false;
+      try {
+        const socketsInRoom = await io.in(roomId).fetchSockets();
+        userStillInRoom = socketsInRoom.some((s) => s.userId === socket.userId);
+      } catch (fetchError) {
+        logger.warn(`Error fetching sockets in room ${roomId}:`, fetchError.message);
+        // Assume user is not in room if we can't check
+        userStillInRoom = false;
+      }
 
       if (!userStillInRoom) {
         // Mark participant left only when user has no remaining sockets in the room
-        const participant = await prisma.roomParticipant.findFirst({
-          where: { roomId, userId: socket.userId },
-        });
-        if (participant && !participant.leftAt) {
-          await prisma.roomParticipant.update({
-            where: { id: participant.id },
-            data: { leftAt: new Date() },
+        try {
+          const participant = await prisma.roomParticipant.findFirst({
+            where: { 
+              roomId, 
+              userId: socket.userId,
+              leftAt: null, // Only update if not already left
+            },
           });
+          
+          if (participant) {
+            await prisma.roomParticipant.update({
+              where: { id: participant.id },
+              data: { leftAt: new Date() },
+            });
+            logger.info(`Marked participant ${socket.user.username} as left in room ${roomId}`);
+          }
+        } catch (dbError) {
+          logger.warn(`Error updating participant leftAt for ${socket.user.username}:`, dbError.message);
+          // Don't fail completely if DB update fails
+        }
+
+        // Get updated room for notification
+        let updatedRoom = null;
+        try {
+          updatedRoom = await prisma.room.findUnique({
+            where: { id: roomId },
+            include: {
+              participants: {
+                where: { leftAt: null },
+                include: {
+                  user: {
+                    select: {
+                      id: true,
+                      username: true,
+                      avatarUrl: true,
+                    },
+                  },
+                },
+              },
+            },
+          });
+        } catch (dbError) {
+          logger.warn(`Error fetching updated room ${roomId}:`, dbError.message);
         }
 
         // Notify others that this user left the room entirely
@@ -736,18 +907,30 @@ export const setupRoomHandlers = (io, socket) => {
           userId: socket.userId,
           username: socket.user.username,
           roomId,
+          room: updatedRoom,
         });
       }
 
       // Notify this socket
-      socket.emit(SocketEvents.ROOM_LEFT, { roomId });
+      socket.emit(SocketEvents.ROOM_LEFT, { 
+        roomId,
+        leftBy: {
+          id: socket.user.id,
+          username: socket.user.username,
+        },
+      });
 
-      logger.info(`User ${socket.user.username} left room ${roomId}`);
+      logger.info(`User ${socket.user.username} (${socket.userId}) left room ${roomId}`);
     } catch (error) {
-      logger.error('Error leaving room:', error);
+      logger.error(`Error leaving room for user ${socket.user?.username}:`, {
+        error: error.message,
+        stack: error.stack,
+        roomId: data?.roomId,
+      });
       socket.emit(SocketEvents.ROOM_ERROR, {
         message: 'Failed to leave room',
-        error: error.message,
+        error: error.message || 'Unknown error occurred',
+        roomId: data?.roomId,
       });
     }
   });

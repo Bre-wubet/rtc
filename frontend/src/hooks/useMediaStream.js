@@ -23,18 +23,10 @@ export const useMediaStream = () => {
   const [error, setError] = useState(null);
   const isInitializingRef = useRef(false);
 
-  // Get available devices on mount
-  useEffect(() => {
-    const loadDevices = async () => {
-      try {
-        const devices = await getMediaDevices();
-        console.log('Available devices:', devices);
-      } catch (error) {
-        console.error('Error loading devices:', error);
-      }
-    };
-    loadDevices();
-  }, []);
+  // Note: Device loading is handled by useMediaStore.loadAvailableDevices
+  // which has guards to prevent duplicate loads across all components
+  // We don't need to load devices here since VideoCallRoom and other components
+  // call loadAvailableDevices directly
 
   // Initialize media stream
   const initializeStream = useCallback(async () => {

@@ -62,10 +62,12 @@ const DeviceSelector = ({ onDeviceChange, onClose }) => {
         <div className="space-y-4">
           {/* Microphone selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="call-device-audio-input" className="block text-sm font-medium text-gray-300 mb-1">
               Microphone
             </label>
             <select
+              id="call-device-audio-input"
+              name="audioInput"
               value={selectedDevices.audioInput || ''}
               onChange={(e) => handleDeviceChange('audioInput', e)}
               className="w-full bg-gray-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -81,10 +83,12 @@ const DeviceSelector = ({ onDeviceChange, onClose }) => {
 
           {/* Camera selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="call-device-video-input" className="block text-sm font-medium text-gray-300 mb-1">
               Camera
             </label>
             <select
+              id="call-device-video-input"
+              name="videoInput"
               value={selectedDevices.videoInput || ''}
               onChange={(e) => handleDeviceChange('videoInput', e)}
               className="w-full bg-gray-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -100,10 +104,12 @@ const DeviceSelector = ({ onDeviceChange, onClose }) => {
 
           {/* Speaker selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="call-device-audio-output" className="block text-sm font-medium text-gray-300 mb-1">
               Speaker
             </label>
             <select
+              id="call-device-audio-output"
+              name="audioOutput"
               value={selectedDevices.audioOutput || ''}
               onChange={(e) => handleDeviceChange('audioOutput', e)}
               className="w-full bg-gray-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"

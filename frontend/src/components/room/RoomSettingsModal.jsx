@@ -73,24 +73,29 @@ const RoomSettingsModal = ({ isOpen, onClose, room }) => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="settings-room-name" className="block text-sm font-medium text-gray-700 mb-2">
               Room Name
             </label>
             <input
+              id="settings-room-name"
+              name="name"
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Enter room name"
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              autoComplete="off"
               required
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="settings-room-description" className="block text-sm font-medium text-gray-700 mb-2">
               Description
             </label>
             <textarea
+              id="settings-room-description"
+              name="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Enter room description (optional)"
@@ -100,10 +105,12 @@ const RoomSettingsModal = ({ isOpen, onClose, room }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="settings-room-max-participants" className="block text-sm font-medium text-gray-700 mb-2">
               Max Participants
             </label>
             <input
+              id="settings-room-max-participants"
+              name="maxParticipants"
               type="number"
               min="2"
               max="50"
@@ -116,12 +123,13 @@ const RoomSettingsModal = ({ isOpen, onClose, room }) => {
           <div className="flex items-center">
             <input
               type="checkbox"
-              id="isPrivate"
+              id="settings-room-is-private"
+              name="isPrivate"
               checked={formData.isPrivate}
               onChange={(e) => setFormData({ ...formData, isPrivate: e.target.checked })}
               className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
             />
-            <label htmlFor="isPrivate" className="ml-2 text-sm text-gray-700">
+            <label htmlFor="settings-room-is-private" className="ml-2 text-sm text-gray-700">
               Private Room
             </label>
           </div>

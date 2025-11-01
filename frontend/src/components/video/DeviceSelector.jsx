@@ -46,10 +46,12 @@ const DeviceSelector = ({ onDeviceChange }) => {
     <div className="space-y-4">
       {/* Microphone */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="device-audio-input" className="block text-sm font-medium text-gray-700 mb-2">
           Microphone
         </label>
         <select
+          id="device-audio-input"
+          name="audioInput"
           value={selectedDevices.audioInput}
           onChange={(e) => handleDeviceChange('audioInput', e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -64,10 +66,12 @@ const DeviceSelector = ({ onDeviceChange }) => {
 
       {/* Camera */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="device-video-input" className="block text-sm font-medium text-gray-700 mb-2">
           Camera
         </label>
         <select
+          id="device-video-input"
+          name="videoInput"
           value={selectedDevices.videoInput}
           onChange={(e) => handleDeviceChange('videoInput', e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -82,10 +86,12 @@ const DeviceSelector = ({ onDeviceChange }) => {
 
       {/* Speaker */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="device-audio-output" className="block text-sm font-medium text-gray-700 mb-2">
           Speaker
         </label>
         <select
+          id="device-audio-output"
+          name="audioOutput"
           value={selectedDevices.audioOutput}
           onChange={(e) => handleDeviceChange('audioOutput', e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"

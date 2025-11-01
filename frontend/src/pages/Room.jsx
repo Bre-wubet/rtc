@@ -72,16 +72,23 @@ const Room = () => {
 
   // Ensure backend join + socket join on mount; hydrate participants from server payloads
   const hasJoinedRef = useRef(false);
+  const isJoiningRef = useRef(false);
   const currentRoomIdRef = useRef(null);
   const listenersSetupRef = useRef(false);
   
   useEffect(() => {
     if (!roomId) return;
-    // If a call is already active, let VideoCallRoom manage room joining
-    if (isCallActive || currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) return;
+    // If a call is already active or being set up, let VideoCallRoom manage room joining
+    // Check both peer store call state and call store state
+    if (isCallActive || currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) {
+      return;
+    }
     
-    // If already joined this room, don't rejoin
-    if (hasJoinedRef.current && currentRoomIdRef.current === roomId) return;
+    // If already joined this room and not currently joining, don't rejoin
+    if (hasJoinedRef.current && currentRoomIdRef.current === roomId && !isJoiningRef.current) return;
+    
+    // If already joining, don't start another join
+    if (isJoiningRef.current && currentRoomIdRef.current === roomId) return;
     
     // If roomId changed, clean up previous room first
     if (currentRoomIdRef.current && currentRoomIdRef.current !== roomId && listenersSetupRef.current) {
@@ -101,17 +108,23 @@ const Room = () => {
       listenersSetupRef.current = false;
     }
     
-    hasJoinedRef.current = true;
+    // Mark as joining to prevent duplicate joins
+    isJoiningRef.current = true;
     currentRoomIdRef.current = roomId;
     setIsLoading(true);
     
     const doJoin = async () => {
       try {
         await roomApi.joinRoom(roomId);
+        emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+        hasJoinedRef.current = true;
       } catch (e) {
-        // ignore if already joined
+        // ignore if already joined, but still emit socket event
+        emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+        hasJoinedRef.current = true;
+      } finally {
+        isJoiningRef.current = false;
       }
-      emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
     };
     doJoin();
 
@@ -211,32 +224,47 @@ const Room = () => {
         off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleParticipantsAdded);
         off(SOCKET_EVENTS.ROOM_UPDATED, handleRoomUpdated);
         hasJoinedRef.current = false;
+        isJoiningRef.current = false;
         listenersSetupRef.current = false;
         currentRoomIdRef.current = null;
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId, isCallActive, currentCall, callType]);
+  }, [roomId]); // Only depend on roomId - isCallActive, currentCall, callType are checked inside
 
-  // Add current user to participants
+  // Add current user to participants - merge with existing instead of replacing
   useEffect(() => {
-    if (localStream && user) {
-      setParticipantsSafe([
-        {
+    if (user) {
+      setParticipantsSafe((prev) => {
+        const existingIndex = prev.findIndex((p) => (p.userId || p.id) === user.id);
+        const currentUserParticipant = {
           userId: user.id,
           name: user.username,
           avatarUrl: user.avatarUrl,
-          stream: localStream,
+          stream: localStream || null,
           isMuted: !audioOn,
           videoOff: !videoOn,
           online: true,
-        },
-      ]);
+          status: 'ONLINE',
+        };
+
+        if (existingIndex >= 0) {
+          // Update existing participant
+          const updated = [...prev];
+          updated[existingIndex] = { ...updated[existingIndex], ...currentUserParticipant };
+          return updated;
+        } else {
+          // Add new participant
+          return [...prev, currentUserParticipant];
+        }
+      });
     }
   }, [localStream, user, audioOn, videoOn]);
 
   const handleSendMessage = useCallback((content) => {
-    sendMessage(content);
+    if (content?.trim()) {
+      sendMessage(content);
+    }
   }, [sendMessage]);
 
   // If in an active call, render call UI immediately (VideoCallRoom manages its own loading)
@@ -277,19 +305,39 @@ const Room = () => {
     <AppLayout fullBleed>
       <div className="h-full flex flex-col">
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70">
-          <div className="font-semibold truncate">Room: {room?.name || roomId}</div>
+        <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 z-10">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="font-semibold truncate text-sm sm:text-base">
+              {room?.name || `Room: ${roomId.substring(0, 8)}...`}
+            </div>
+            {room?.type && (
+              <span className="hidden sm:inline-flex px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-700">
+                {room.type.replace(/_/g, ' ')}
+              </span>
+            )}
+            {uniqueParticipants.length > 0 && (
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-gray-500">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                </svg>
+                {uniqueParticipants.length}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigator.clipboard.writeText(window.location.href)}
-              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50"
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 transition-colors"
               title="Copy invite link"
             >
-              Copy Link
+              <span className="hidden sm:inline">Copy Link</span>
+              <svg className="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
             </button>
             <button
               onClick={() => setShowInviteModal(true)}
-              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 hidden md:inline-flex"
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 hidden md:inline-flex transition-colors"
               title="Add people"
             >
               Add People
@@ -297,10 +345,12 @@ const Room = () => {
             {/* Mobile chat toggle */}
             <button
               onClick={() => setIsChatOpen((v) => !v)}
-              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 md:hidden"
+              className="px-3 py-1.5 text-xs border rounded hover:bg-gray-50 md:hidden transition-colors relative"
               title="Toggle chat"
             >
-              {isChatOpen ? 'Hide Chat' : 'Show Chat'}
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
             </button>
           </div>
         </div>

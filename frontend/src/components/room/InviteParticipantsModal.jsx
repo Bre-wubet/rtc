@@ -83,10 +83,14 @@ const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantI
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <input
+            id="invite-search-input"
+            name="searchQuery"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search users by name or email"
             className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            autoComplete="off"
           />
         </div>
 
@@ -103,6 +107,8 @@ const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantI
             return (
               <label key={u.id} className="flex items-center gap-3 p-3 hover:bg-gray-50 cursor-pointer">
                 <input
+                  id={`invite-user-${u.id}`}
+                  name={`invite-user-${u.id}`}
                   type="checkbox"
                   disabled={disabled}
                   checked={checked}

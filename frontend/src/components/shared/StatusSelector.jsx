@@ -131,6 +131,8 @@ const StatusSelector = () => {
             <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Custom Message</p>
             <div className="flex gap-2">
               <input
+                id="status-custom-message"
+                name="statusMessage"
                 type="text"
                 value={customMessage}
                 onChange={(e) => setCustomMessage(e.target.value)}
@@ -142,6 +144,7 @@ const StatusSelector = () => {
                 placeholder={myStatusMessage || 'Set a status message...'}
                 className="flex-1 px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 maxLength={100}
+                autoComplete="off"
               />
               <button
                 onClick={handleMessageUpdate}

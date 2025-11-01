@@ -35,13 +35,15 @@ const VoiceCallButton = ({ targetUserId, roomId, onStartCall }) => {
         activeRoomId = room?.id;
       }
 
-      // Navigate to room
-      if (activeRoomId && !roomId) {
-        navigate(`/room/${activeRoomId}`);
-      }
-
-      // Start call signaling
+      // Navigate to room FIRST
       if (activeRoomId) {
+        navigate(`/room/${activeRoomId}`);
+        
+        // Wait a moment for navigation to complete and room to initialize
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        // Start call signaling AFTER navigation
+        // This ensures the room is ready when the receiver accepts
         startCallSignal({ callType: 'VOICE', roomId: activeRoomId, receiverId: targetUserId });
       }
 
