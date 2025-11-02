@@ -3920,3 +3920,306 @@
 2025-11-02 10:41:40 [info]: Incoming request {"method":"DELETE","url":"/api/rooms/cmhhei9cn0077vzi7cuk4hxjt","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
 2025-11-02 10:41:40 [info]: Room deleted: cmhhei9cn0077vzi7cuk4hxjt
 2025-11-02 10:42:20 [debug]: Rate limit cleanup: 1 active entries
+2025-11-02 10:50:06 [info]: Socket disconnected: brie (transport close)
+2025-11-02 10:50:06 [info]: Socket disconnected: bob (transport close)
+2025-11-02 10:50:06 [debug]: Presence updated: cmhg58xyj001ivzilx04f0bph -> OFFLINE
+2025-11-02 10:50:06 [debug]: Marked user cmhg58xyj001ivzilx04f0bph offline on disconnect
+2025-11-02 10:50:06 [info]: Socket disconnected: Brie (transport close)
+2025-11-02 10:50:06 [debug]: Presence updated: cmhek7ujx0000vzrp6dd9gm35 -> OFFLINE
+2025-11-02 10:50:06 [debug]: Marked user cmhek7ujx0000vzrp6dd9gm35 offline on disconnect
+2025-11-02 10:50:06 [debug]: Presence updated: cmhel493u000bvzrp7ivoyl49 -> OFFLINE
+2025-11-02 10:50:06 [debug]: Marked user cmhel493u000bvzrp7ivoyl49 offline on disconnect
+2025-11-02 10:50:45 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:45 [debug]: Presence updated: cmhek7ujx0000vzrp6dd9gm35 -> ONLINE
+2025-11-02 10:50:45 [info]: User logged in: Brie
+2025-11-02 10:50:45 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:45 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:45 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhbz6b60012vzi7p2zso09i has no active HOST! Active participants: {"0":{"userId":"cmhek7ujx0000vzrp6dd9gm35","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhby8b5000wvzi7w32mrt2a has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:45 [info]: Socket authenticated: Brie (cmhek7ujx0000vzrp6dd9gm35)
+2025-11-02 10:50:45 [info]: Socket connected: Brie (Tdroi4WzWR8gGENwAABg)
+2025-11-02 10:50:45 [debug]: User Brie joined personal room: user:cmhek7ujx0000vzrp6dd9gm35
+2025-11-02 10:50:45 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:45 [debug]: Presence updated: cmhek7ujx0000vzrp6dd9gm35 -> ONLINE
+2025-11-02 10:50:45 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhbz6b60012vzi7p2zso09i has no active HOST! Active participants: {"0":{"userId":"cmhek7ujx0000vzrp6dd9gm35","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhhby8b5000wvzi7w32mrt2a has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:45 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:53 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:53 [debug]: Presence updated: cmhel493u000bvzrp7ivoyl49 -> ONLINE
+2025-11-02 10:50:53 [info]: User logged in: bob
+2025-11-02 10:50:54 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:54 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:54 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:54 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:50:54 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:50:54 [info]: Socket authenticated: bob (cmhel493u000bvzrp7ivoyl49)
+2025-11-02 10:50:54 [info]: Socket connected: bob (Qv6-QBKA60QapWEPAABk)
+2025-11-02 10:50:54 [debug]: User bob joined personal room: user:cmhel493u000bvzrp7ivoyl49
+2025-11-02 10:50:54 [debug]: Presence updated: cmhel493u000bvzrp7ivoyl49 -> ONLINE
+2025-11-02 10:51:01 [info]: Incoming request {"method":"POST","url":"/api/auth/login","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:02 [debug]: Presence updated: cmhg58xyj001ivzilx04f0bph -> ONLINE
+2025-11-02 10:51:02 [info]: User logged in: brie
+2025-11-02 10:51:02 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:02 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:02 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:51:02 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:02 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:02 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:51:02 [info]: Socket authenticated: brie (cmhg58xyj001ivzilx04f0bph)
+2025-11-02 10:51:02 [info]: Socket connected: brie (r5e1SlQqWD9zRSA1AABo)
+2025-11-02 10:51:02 [debug]: User brie joined personal room: user:cmhg58xyj001ivzilx04f0bph
+2025-11-02 10:51:02 [debug]: Presence updated: cmhg58xyj001ivzilx04f0bph -> ONLINE
+2025-11-02 10:51:07 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:17 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:22 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:22 [info]: ✅ Room created: cmhhewuzd0085vzi7q2uklz4y with 2 participants (creator cmhel493u000bvzrp7ivoyl49 as HOST + 1 others as MEMBER). HOST verified: cmhel493u000bvzrp7ivoyl49
+2025-11-02 10:51:23 [info]: Call started: cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:51:23 [info]: Push notification to cmhg58xyj001ivzilx04f0bph: {"type":"incoming_call","title":"Incoming Call","body":"bob is calling","data":{"callId":"cmhhewvfb008avzi7t432e6sz","callerName":"bob","callType":"VOICE"}}
+2025-11-02 10:51:23 [info]: SMS notification to cmhg58xyj001ivzilx04f0bph: You have an incoming call from bob
+2025-11-02 10:51:23 [info]: Incoming call notification sent to cmhg58xyj001ivzilx04f0bph
+2025-11-02 10:51:23 [info]: Call started: cmhhewvfb008avzi7t432e6sz (VOICE) by bob in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:23 [info]: Starting recording for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:51:23 [info]: Media stream created: cmhhewvhj008cvzi7sxma9lzv
+2025-11-02 10:51:23 [info]: Recording started: rec_cmhhewvfb008avzi7t432e6sz_1762069883235 for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:51:23 [debug]: Recording started for call cmhhewvfb008avzi7t432e6sz: rec_cmhhewvfb008avzi7t432e6sz_1762069883235
+2025-11-02 10:51:23 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:23 [debug]: User cmhel493u000bvzrp7ivoyl49 already a participant in room cmhhewuzd0085vzi7q2uklz4y with role: HOST
+2025-11-02 10:51:24 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:24 [debug]: Socket Qv6-QBKA60QapWEPAABk joined socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:24 [debug]: User cmhel493u000bvzrp7ivoyl49 already a participant in room cmhhewuzd0085vzi7q2uklz4y with role: HOST
+2025-11-02 10:51:24 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:51:24 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:51:28 [info]: Call status updated: cmhhewvfb008avzi7t432e6sz -> ONGOING
+2025-11-02 10:51:28 [info]: Call accepted: cmhhewvfb008avzi7t432e6sz (VOICE) by brie in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:29 [debug]: User cmhg58xyj001ivzilx04f0bph already a participant in room cmhhewuzd0085vzi7q2uklz4y with role: MEMBER
+2025-11-02 10:51:29 [debug]: Socket r5e1SlQqWD9zRSA1AABo joined socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:29 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:51:29 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:51:29 [debug]: User cmhg58xyj001ivzilx04f0bph already a participant in room cmhhewuzd0085vzi7q2uklz4y with role: MEMBER
+2025-11-02 10:51:29 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:51:31 [debug]: Offer sent from bob (cmhel493u000bvzrp7ivoyl49) to user cmhg58xyj001ivzilx04f0bph in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: Answer sent from brie (cmhg58xyj001ivzilx04f0bph) to user cmhel493u000bvzrp7ivoyl49 in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:31 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:51:48 [debug]: Media state changed for bob in room cmhhewuzd0085vzi7q2uklz4y: audio=true, video=true
+2025-11-02 10:52:01 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:01 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:01 [debug]: Offer sent from brie (cmhg58xyj001ivzilx04f0bph) to user cmhel493u000bvzrp7ivoyl49 in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: Answer sent from bob (cmhel493u000bvzrp7ivoyl49) to user cmhg58xyj001ivzilx04f0bph in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:02 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:05 [debug]: Rate limit cleanup: 1 active entries
+2025-11-02 10:52:50 [info]: Call ended: cmhhewvfb008avzi7t432e6sz (COMPLETED)
+2025-11-02 10:52:50 [info]: Stopping recording for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:52:50 [info]: Recording duration: 86 seconds for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:52:50 [debug]: Recording stopped for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:52:50 [info]: Call ended: cmhhewvfb008avzi7t432e6sz (VOICE, status: COMPLETED) by brie in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:50 [debug]: Socket r5e1SlQqWD9zRSA1AABo left socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:50 [info]: Marked participant brie as left in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:50 [info]: User brie (cmhg58xyj001ivzilx04f0bph) left room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:50 [debug]: User cmhg58xyj001ivzilx04f0bph is not an active participant in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:50 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:50 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:50 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:50 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:50 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:50 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:51 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:51 [info]: User cmhg58xyj001ivzilx04f0bph rejoined room cmhhewuzd0085vzi7q2uklz4y with preserved role: MEMBER
+2025-11-02 10:52:51 [debug]: Socket r5e1SlQqWD9zRSA1AABo joined socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:51 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:52:58 [debug]: Socket Qv6-QBKA60QapWEPAABk left socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:58 [info]: Marked participant bob as left in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:58 [info]: User bob (cmhel493u000bvzrp7ivoyl49) left room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:59 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:59 [debug]: User cmhel493u000bvzrp7ivoyl49 is not an active participant in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:52:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:59 [warn]: Room cmhhewuzd0085vzi7q2uklz4y has no active HOST! Active participants: {"0":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:59 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:52:59 [warn]: Room cmhhewuzd0085vzi7q2uklz4y has no active HOST! Active participants: {"0":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:52:59 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:53:00 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhewuzd0085vzi7q2uklz4y/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:00 [info]: User cmhel493u000bvzrp7ivoyl49 rejoined room cmhhewuzd0085vzi7q2uklz4y with preserved role: HOST
+2025-11-02 10:53:00 [debug]: Socket Qv6-QBKA60QapWEPAABk joined socket room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:53:00 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhewuzd0085vzi7q2uklz4y (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:53:30 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:30 [info]: ✅ Room created: cmhhezlnl008dvzi72achzcfr with 2 participants (creator cmhg58xyj001ivzilx04f0bph as HOST + 1 others as MEMBER). HOST verified: cmhg58xyj001ivzilx04f0bph
+2025-11-02 10:53:30 [debug]: Socket r5e1SlQqWD9zRSA1AABo was not in room cmhhezlnl008dvzi72achzcfr, skipping leave
+2025-11-02 10:53:30 [info]: Marked participant brie as left in room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:30 [info]: User brie (cmhg58xyj001ivzilx04f0bph) left room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:30 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhhezlnl008dvzi72achzcfr","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhezlnl008dvzi72achzcfr/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:30 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhezlnl008dvzi72achzcfr/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:30 [debug]: User cmhg58xyj001ivzilx04f0bph is not an active participant in room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:30 [info]: User cmhg58xyj001ivzilx04f0bph rejoined room cmhhezlnl008dvzi72achzcfr with preserved role: HOST
+2025-11-02 10:53:30 [debug]: Socket r5e1SlQqWD9zRSA1AABo joined socket room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:30 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhezlnl008dvzi72achzcfr (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:53:35 [debug]: User brie is typing in room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:37 [debug]: Message sent by brie in room cmhhezlnl008dvzi72achzcfr
+2025-11-02 10:53:55 [info]: Incoming request {"method":"POST","url":"/api/rooms","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:55 [info]: ✅ Room created: cmhhf04sy008jvzi7qk83rkg3 with 2 participants (creator cmhel493u000bvzrp7ivoyl49 as HOST + 1 others as MEMBER). HOST verified: cmhel493u000bvzrp7ivoyl49
+2025-11-02 10:53:54 [debug]: Socket Qv6-QBKA60QapWEPAABk was not in room cmhhf04sy008jvzi7qk83rkg3, skipping leave
+2025-11-02 10:53:54 [info]: Marked participant bob as left in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:54 [info]: User bob (cmhel493u000bvzrp7ivoyl49) left room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:54 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:54 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhhf04sy008jvzi7qk83rkg3","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:54 [info]: User cmhel493u000bvzrp7ivoyl49 rejoined room cmhhf04sy008jvzi7qk83rkg3 with preserved role: HOST
+2025-11-02 10:53:54 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:53:54 [info]: User cmhel493u000bvzrp7ivoyl49 left room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:54 [info]: User bob added as participant to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:54 [debug]: Socket Qv6-QBKA60QapWEPAABk joined socket room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:54 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhf04sy008jvzi7qk83rkg3 (type: ONE_TO_ONE, participants: 2)
+2025-11-02 10:53:58 [debug]: User bob is typing in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:53:59 [debug]: Message sent by bob in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:15 [warn]: Room cmhhf04sy008jvzi7qk83rkg3 has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:15 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:15 [warn]: Room cmhhf04sy008jvzi7qk83rkg3 has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:15 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:29 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:29 [warn]: Room cmhhf04sy008jvzi7qk83rkg3 has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:29 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:29 [warn]: Room cmhhf04sy008jvzi7qk83rkg3 has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:29 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:54:42 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhhf04sy008jvzi7qk83rkg3","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:42 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:42 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:42 [info]: User cmhel493u000bvzrp7ivoyl49 rejoined room cmhhf04sy008jvzi7qk83rkg3 with preserved role: HOST
+2025-11-02 10:54:42 [debug]: User cmhel493u000bvzrp7ivoyl49 already a participant in room cmhhf04sy008jvzi7qk83rkg3 with role: MEMBER
+2025-11-02 10:54:42 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhf04sy008jvzi7qk83rkg3 (type: ONE_TO_ONE, participants: 3)
+2025-11-02 10:54:42 [info]: User bob (cmhel493u000bvzrp7ivoyl49) successfully joined room cmhhf04sy008jvzi7qk83rkg3 (type: ONE_TO_ONE, participants: 3)
+2025-11-02 10:54:50 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhhf04sy008jvzi7qk83rkg3","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:50 [debug]: User cmhg58xyj001ivzilx04f0bph already a participant in room cmhhf04sy008jvzi7qk83rkg3 with role: MEMBER
+2025-11-02 10:54:50 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:54:50 [debug]: Socket r5e1SlQqWD9zRSA1AABo joined socket room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:50 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhf04sy008jvzi7qk83rkg3 (type: ONE_TO_ONE, participants: 3)
+2025-11-02 10:54:50 [debug]: User cmhg58xyj001ivzilx04f0bph already a participant in room cmhhf04sy008jvzi7qk83rkg3 with role: MEMBER
+2025-11-02 10:54:50 [info]: User brie (cmhg58xyj001ivzilx04f0bph) successfully joined room cmhhf04sy008jvzi7qk83rkg3 (type: ONE_TO_ONE, participants: 3)
+2025-11-02 10:54:52 [debug]: Offer sent from bob (cmhel493u000bvzrp7ivoyl49) to user cmhg58xyj001ivzilx04f0bph in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from bob (cmhel493u000bvzrp7ivoyl49) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: Answer sent from brie (cmhg58xyj001ivzilx04f0bph) to user cmhel493u000bvzrp7ivoyl49 in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:54:52 [debug]: ICE candidate broadcast from brie (cmhg58xyj001ivzilx04f0bph) to room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:11 [debug]: Socket r5e1SlQqWD9zRSA1AABo left socket room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:12 [info]: Marked participant brie as left in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:12 [info]: Call ended: cmhhewvfb008avzi7t432e6sz (COMPLETED)
+2025-11-02 10:55:12 [warn]: No active recording found for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:55:12 [debug]: Recording stopped for call cmhhewvfb008avzi7t432e6sz
+2025-11-02 10:55:12 [info]: Call ended: cmhhewvfb008avzi7t432e6sz (VOICE, status: COMPLETED) by brie in room cmhhewuzd0085vzi7q2uklz4y
+2025-11-02 10:55:12 [info]: User brie (cmhg58xyj001ivzilx04f0bph) left room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:12 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:12 [debug]: User cmhg58xyj001ivzilx04f0bph is not an active participant in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:12 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:12 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:12 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:12 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:12 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:12 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [debug]: Socket Qv6-QBKA60QapWEPAABk left socket room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:15 [info]: Marked participant bob as left in room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:15 [info]: User bob (cmhel493u000bvzrp7ivoyl49) left room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:15 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhhf04sy008jvzi7qk83rkg3/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:15 [info]: User cmhel493u000bvzrp7ivoyl49 left room cmhhf04sy008jvzi7qk83rkg3
+2025-11-02 10:55:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:15 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:15 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:55:15 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:55:15 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:03 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhh87ae30028vzjlehk520n5","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:07 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:07 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:07 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:07 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:07 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:07 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:13 [debug]: Socket Tdroi4WzWR8gGENwAABg was not in room cmhh87ae30028vzjlehk520n5, skipping leave
+2025-11-02 10:56:13 [info]: User Brie (cmhek7ujx0000vzrp6dd9gm35) left room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhh87ae30028vzjlehk520n5/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:13 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhh87ae30028vzjlehk520n5","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhh87ae30028vzjlehk520n5/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:13 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhh87ae30028vzjlehk520n5/join","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:13 [debug]: User cmhek7ujx0000vzrp6dd9gm35 is not an active participant in room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:13 [info]: User cmhek7ujx0000vzrp6dd9gm35 rejoined room cmhh87ae30028vzjlehk520n5 with preserved role: HOST
+2025-11-02 10:56:13 [info]: User cmhek7ujx0000vzrp6dd9gm35 rejoined room cmhh87ae30028vzjlehk520n5 with preserved role: HOST
+2025-11-02 10:56:13 [debug]: Socket Tdroi4WzWR8gGENwAABg joined socket room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:13 [info]: User Brie (cmhek7ujx0000vzrp6dd9gm35) successfully joined room cmhh87ae30028vzjlehk520n5 (type: MANY_TO_MANY, participants: 3)
+2025-11-02 10:56:13 [info]: User Brie (cmhek7ujx0000vzrp6dd9gm35) successfully joined room cmhh87ae30028vzjlehk520n5 (type: MANY_TO_MANY, participants: 3)
+2025-11-02 10:56:23 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhh87ae30028vzjlehk520n5","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:35 [info]: Incoming request {"method":"GET","url":"/api/messages/room/cmhh87ae30028vzjlehk520n5","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:55 [debug]: Socket Tdroi4WzWR8gGENwAABg left socket room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:55 [info]: Marked participant Brie as left in room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:55 [info]: User Brie (cmhek7ujx0000vzrp6dd9gm35) left room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:55 [info]: Incoming request {"method":"POST","url":"/api/rooms/cmhh87ae30028vzjlehk520n5/leave","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:55 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:55 [debug]: User cmhek7ujx0000vzrp6dd9gm35 is not an active participant in room cmhh87ae30028vzjlehk520n5
+2025-11-02 10:56:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:55 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhbz6b60012vzi7p2zso09i has no active HOST! Active participants: {"0":{"userId":"cmhek7ujx0000vzrp6dd9gm35","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhby8b5000wvzi7w32mrt2a has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [info]: Incoming request {"method":"GET","url":"/api/rooms/my","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
+2025-11-02 10:56:55 [warn]: Room cmhhc8uii002avzi7yx73pgpc has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhc8o650022vzi7byck5czb has no active HOST! Active participants: {"0":{"userId":"cmhel493u000bvzrp7ivoyl49","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhbz6b60012vzi7p2zso09i has no active HOST! Active participants: {"0":{"userId":"cmhek7ujx0000vzrp6dd9gm35","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhhby8b5000wvzi7w32mrt2a has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [warn]: Room cmhh87ae30028vzjlehk520n5 has no active HOST! Active participants: {"0":{"userId":"cmhg5afxk001lvzil454wstul","role":"MEMBER","leftAt":null},"1":{"userId":"cmhg58xyj001ivzilx04f0bph","role":"MEMBER","leftAt":null}}
+2025-11-02 10:56:55 [info]: Incoming request {"method":"GET","url":"/api/auth/contacts","ip":"::1","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"}
