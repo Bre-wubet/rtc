@@ -513,36 +513,20 @@ export const setupRoomHandlers = (io, socket) => {
         });
       }
 
-      // Create room in database
-      const room = await prisma.room.create({
-        data: {
-          name,
-          type: normalizedType,
-          isPrivate: isPrivate || false,
-          description,
-          avatar,
-          participants: {
-            create: [
-              {
-                userId: socket.userId,
-                role: 'HOST',
-              },
-              // Add other participants if provided
-              ...(participantIds || []).map((userId) => ({
-                userId,
-                role: 'MEMBER',
-              })),
-            ],
-          },
-        },
-        include: {
-          participants: {
-            include: {
-              user: true,
-            },
-          },
-        },
-      });
+      // Filter out the creator from participantIds (they'll be added as HOST)
+      const otherParticipantIds = (participantIds || []).filter(id => id !== socket.userId);
+
+      // Create room in database using roomService to ensure consistency
+      // This ensures the creator is always set as HOST with proper fields
+      const { createRoom: createRoomService } = await import('../../modules/room/roomService.js');
+      const room = await createRoomService({
+        name,
+        type: normalizedType,
+        isPrivate: isPrivate || false,
+        description,
+        avatar,
+        participantIds: otherParticipantIds,
+      }, socket.userId);
 
       // Join Socket.IO room
       socket.join(room.id);
@@ -761,10 +745,38 @@ export const setupRoomHandlers = (io, socket) => {
         updatedRoom = room;
       }
 
+      // Format room data to match frontend expectations
+      const formattedRoom = {
+        id: updatedRoom.id,
+        name: updatedRoom.name,
+        description: updatedRoom.description,
+        avatar: updatedRoom.avatar,
+        type: updatedRoom.type,
+        isPrivate: updatedRoom.isPrivate,
+        createdAt: updatedRoom.createdAt,
+        updatedAt: updatedRoom.updatedAt,
+        participants: (updatedRoom.participants || []).map((p) => ({
+          id: p.id,
+          userId: p.userId,
+          user: p.user,
+          username: p.user?.username,
+          name: p.user?.username,
+          avatarUrl: p.user?.avatarUrl,
+          avatar: p.user?.avatarUrl,
+          role: p.role,
+          joinedAt: p.joinedAt,
+          leftAt: p.leftAt,
+          muted: p.muted || false,
+          videoOn: p.videoOn || false,
+          audioOn: p.audioOn || false,
+          status: p.user?.status || 'ONLINE',
+        })),
+      };
+
       // Notify user
       socket.emit(SocketEvents.ROOM_JOINED, {
-        room: updatedRoom,
-        roomId: updatedRoom.id,
+        room: formattedRoom,
+        roomId: formattedRoom.id,
         joinedBy: {
           id: socket.user.id,
           username: socket.user.username,

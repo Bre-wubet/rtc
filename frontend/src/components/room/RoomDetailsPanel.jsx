@@ -13,8 +13,9 @@ const RoomDetailsPanel = ({ room = {}, participants = [] }) => {
   const [copied, setCopied] = useState(false);
   const { user } = useAuthStore();
   
-  // Check if current user is room creator
-  const isCreator = room?.createdBy === user?.id;
+  // Check if current user is room host (HOST role)
+  const currentParticipant = participants?.find(p => (p.userId || p.user?.id || p.id) === user?.id);
+  const isHost = currentParticipant?.role === 'HOST' || room?.participants?.find(p => (p.userId || p.user?.id || p.id) === user?.id)?.role === 'HOST';
 
   const handleCopyRoomId = () => {
     if (!room?.id) return;
@@ -27,7 +28,7 @@ const RoomDetailsPanel = ({ room = {}, participants = [] }) => {
     <div className="bg-white rounded-lg shadow-md p-4 mb-4">
       <div className="flex justify-between items-start mb-2">
         <h2 className="text-xl font-semibold">{room?.name || 'Room'}</h2>
-        {isCreator && (
+        {isHost && (
           <Button 
             variant="icon" 
             onClick={() => setIsSettingsModalOpen(true)}

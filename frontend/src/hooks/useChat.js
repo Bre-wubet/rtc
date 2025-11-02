@@ -109,7 +109,29 @@ export const useChat = (roomId) => {
 
     const handleNewMessage = (data) => {
       const { message } = data;
-      if (!message || message.roomId !== roomId) {
+      
+      // Validate message structure
+      if (!message) {
+        console.warn('[useChat] Received MESSAGE_RECEIVED event without message:', data);
+        return;
+      }
+
+      // Ensure message has roomId - check both message.roomId and data.roomId
+      const messageRoomId = message.roomId || data.roomId;
+      if (!messageRoomId) {
+        console.warn('[useChat] Message missing roomId:', message);
+        return;
+      }
+
+      // Only process messages for the current room
+      if (messageRoomId !== roomId) {
+        console.debug('[useChat] Ignoring message for different room:', messageRoomId, 'current:', roomId);
+        return;
+      }
+
+      // Ensure message has required fields
+      if (!message.content && message.type !== 'SYSTEM') {
+        console.warn('[useChat] Message missing content:', message);
         return;
       }
 
@@ -118,6 +140,27 @@ export const useChat = (roomId) => {
         message.sentAt = message.sentAt;
       } else if (message.createdAt) {
         message.sentAt = message.createdAt;
+      } else {
+        message.sentAt = new Date().toISOString();
+      }
+
+      // Ensure roomId is set on message object
+      if (!message.roomId) {
+        message.roomId = roomId;
+      }
+
+      // Normalize sender information
+      if (!message.sender && (message.senderId || data.from)) {
+        message.sender = {
+          id: message.senderId || data.from,
+          username: data.username || message.sender?.username,
+          avatarUrl: message.sender?.avatarUrl,
+        };
+      }
+
+      // Ensure senderId is set
+      if (!message.senderId && message.sender?.id) {
+        message.senderId = message.sender.id;
       }
 
       // Deduplicate against latest optimistic message
@@ -125,11 +168,11 @@ export const useChat = (roomId) => {
       const currentState = useChatStore.getState();
       const existing = currentState.messages[roomId] || [];
       const last = existing[existing.length - 1];
-      if (
-        last &&
+      
+      // Check for duplicate (same sender, content, and within 2s window)
+      const isDuplicate = last &&
         last.senderId === message.senderId &&
         last.content === message.content &&
-        // within 2s window
         (() => {
           try {
             const lastTime = last.sentAt ? new Date(last.sentAt).getTime() : 0;
@@ -138,19 +181,35 @@ export const useChat = (roomId) => {
           } catch (e) {
             return false;
           }
-        })()
-      ) {
-        // Replace last optimistic with server message
+        })();
+
+      if (isDuplicate) {
+        // Replace last optimistic with server message (use server message ID)
         const { addMessages } = getStoreActions();
         addMessages(
           roomId,
           [...existing.slice(0, -1), message]
         );
+        console.log('[useChat] Replaced optimistic message with server message:', message.id);
         return;
       }
 
+      // Check if message already exists (prevent duplicates from socket room + personal room)
+      const messageExists = existing.some(m => m.id === message.id);
+      if (messageExists) {
+        console.debug('[useChat] Message already exists, skipping:', message.id);
+        return;
+      }
+
+      // Add message to store
       const { addMessage } = getStoreActions();
       addMessage(roomId, message);
+      console.log('[useChat] Added message to store:', {
+        roomId,
+        messageId: message.id,
+        content: message.content?.substring(0, 50),
+        sender: message.sender?.username,
+      });
     };
 
     // Store handler reference for cleanup

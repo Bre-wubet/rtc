@@ -18,6 +18,7 @@ const useNotificationStore = create((set, get) => ({
     NEW_MESSAGE: 'NEW_MESSAGE',
     SCREEN_SHARE_STARTED: 'SCREEN_SHARE_STARTED',
     SCREEN_SHARE_STOPPED: 'SCREEN_SHARE_STOPPED',
+    ROOM_INVITATION: 'ROOM_INVITATION',
     CONNECTION_ISSUE: 'CONNECTION_ISSUE',
     INFO: 'INFO',
     SUCCESS: 'SUCCESS',
@@ -165,6 +166,22 @@ const useNotificationStore = create((set, get) => ({
       message: `${user.username || user.name} stopped sharing their screen`,
       duration: 3000,
       data: { user },
+    });
+  },
+
+  /**
+   * Show room invitation notification
+   */
+  notifyRoomInvitation: (room, invitedBy) => {
+    const { NOTIFICATION_TYPES, addNotification } = get();
+    const roomName = room?.name || 'a room';
+    return addNotification({
+      type: NOTIFICATION_TYPES.ROOM_INVITATION,
+      title: 'Room Invitation',
+      message: `${invitedBy?.username || invitedBy?.name || 'Someone'} invited you to join ${roomName}`,
+      sound: 'notification',
+      duration: 10000, // 10 seconds - longer duration for invitations
+      data: { room, invitedBy },
     });
   },
 

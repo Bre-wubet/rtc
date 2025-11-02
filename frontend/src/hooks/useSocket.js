@@ -25,7 +25,7 @@ export const useSocket = () => {
   const { token, user } = useAuthStore();
   const { setUserOnline, setUserOffline } = usePresenceStore();
   const { addMessage } = useChatStore();
-  const { notifyNewMessage } = useNotificationStore();
+  const { notifyNewMessage, notifyRoomInvitation } = useNotificationStore();
   const { setIncomingCall, clearIncomingCall, setCurrentCall, setError } = useCallStore();
 
   // Connect socket when user is authenticated
@@ -79,6 +79,24 @@ export const useSocket = () => {
       off(SOCKET_EVENTS.MESSAGE_RECEIVED, handleMessageNotify);
     };
   }, [socket, on, off, notifyNewMessage]);
+
+  // Listen for room invitations
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleRoomInvitation = (data) => {
+      const { room, invitedBy } = data || {};
+      if (!room || !invitedBy) return;
+      
+      // Show notification for room invitation
+      notifyRoomInvitation(room, invitedBy);
+    };
+
+    on(SOCKET_EVENTS.ROOM_INVITATION, handleRoomInvitation);
+    return () => {
+      off(SOCKET_EVENTS.ROOM_INVITATION, handleRoomInvitation);
+    };
+  }, [socket, on, off, notifyRoomInvitation]);
 
   // Listen for call events
   useEffect(() => {

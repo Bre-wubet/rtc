@@ -12,6 +12,9 @@ import Register from '../pages/Register.jsx';
 import Dashboard from '../pages/Dashboard.jsx';
 import Room from '../pages/Room.jsx';
 import CreateRoom from '../pages/CreateRoom.jsx';
+import VoiceCallPage from '../pages/VoiceCallPage.jsx';
+import VideoCallPage from '../pages/VideoCallPage.jsx';
+import ChatRoomPage from '../pages/ChatRoomPage.jsx';
 
 const AppRouter = ({ children }) => {
   return (
@@ -62,6 +65,30 @@ const AppRouter = ({ children }) => {
           element={
             <PrivateRoute>
               <Room />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/call/voice/:roomId"
+          element={
+            <PrivateRoute>
+              <VoiceCallPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/call/video/:roomId"
+          element={
+            <PrivateRoute>
+              <VideoCallPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/chat/:roomId"
+          element={
+            <PrivateRoute>
+              <ChatRoomPage />
             </PrivateRoute>
           }
         />

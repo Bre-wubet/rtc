@@ -3,7 +3,7 @@
  * Manages WebRTC peer connections and streams
  */
 import { create } from 'zustand';
-import { RTC_CONFIG } from '../utils/constants.js';
+import { RTC_CONFIG, SOCKET_EVENTS } from '../utils/constants.js';
 import useSocketStore from './useSocketStore.js';
 
 const usePeerStore = create((set, get) => ({
@@ -11,6 +11,7 @@ const usePeerStore = create((set, get) => ({
   localStream: null,
   remoteStreams: {},
   peers: {},
+  pendingIceCandidates: {}, // { [userId]: [candidates] } - Queue ICE candidates until remote description is set
   currentRoom: null,
   isCallActive: false,
   callType: null, // 'VOICE' or 'VIDEO'
@@ -66,10 +67,64 @@ const usePeerStore = create((set, get) => ({
   removePeer: (userId) => {
     const { [userId]: peer } = get().peers;
     if (peer) {
-      peer.close();
+      try {
+        // Close connection if not already closed
+        if (peer.signalingState !== 'closed' && peer.iceConnectionState !== 'closed') {
+          peer.close();
+        }
+      } catch (error) {
+        console.error(`[usePeerStore] Error closing peer connection for ${userId}:`, error);
+      }
     }
     const { [userId]: removed, ...rest } = get().peers;
-    set({ peers: rest });
+    // Also remove remote stream and pending ICE candidates
+    const { [userId]: removedStream, ...restStreams } = get().remoteStreams;
+    const { [userId]: removedCandidates, ...restCandidates } = get().pendingIceCandidates || {};
+    set({ 
+      peers: rest, 
+      remoteStreams: restStreams,
+      pendingIceCandidates: restCandidates || {},
+    });
+  },
+  
+  /**
+   * Queue ICE candidate to be processed later
+   */
+  queueIceCandidate: (userId, candidate) => {
+    set((state) => {
+      const existing = state.pendingIceCandidates?.[userId] || [];
+      return {
+        pendingIceCandidates: {
+          ...(state.pendingIceCandidates || {}),
+          [userId]: [...existing, candidate],
+        },
+      };
+    });
+  },
+  
+  /**
+   * Clean up closed peer connections
+   */
+  cleanupClosedPeers: () => {
+    const { peers } = get();
+    const closedPeers = [];
+    
+    Object.entries(peers).forEach(([userId, peerConnection]) => {
+      if (
+        peerConnection.signalingState === 'closed' ||
+        peerConnection.iceConnectionState === 'closed' ||
+        peerConnection.connectionState === 'closed'
+      ) {
+        closedPeers.push(userId);
+      }
+    });
+    
+    if (closedPeers.length > 0) {
+      closedPeers.forEach((userId) => {
+        get().removePeer(userId);
+      });
+      console.log(`[usePeerStore] Cleaned up ${closedPeers.length} closed peer connections`);
+    }
   },
 
   /**
@@ -97,39 +152,163 @@ const usePeerStore = create((set, get) => ({
     console.log(`[usePeerStore] Creating new peer connection for ${userId}`);
     const peerConnection = new RTCPeerConnection(RTC_CONFIG);
     
+    // Initialize pending ICE candidates queue for this peer
+    set((state) => ({
+      pendingIceCandidates: { ...state.pendingIceCandidates, [userId]: [] },
+    }));
+    
     // Add ICE candidate handler
     peerConnection.onicecandidate = (event) => {
+      // event.candidate can be null when ICE gathering is complete
+      // We should handle both cases: send candidates and notify when gathering is complete
+      const { emit } = useSocketStore.getState();
+      const roomId = get().currentRoom;
+      
       if (event.candidate) {
-        const { emit } = useSocketStore.getState();
-        emit('ice_candidate', {
-          userId,
-          candidate: event.candidate,
-          roomId: get().currentRoom,
+        // Send actual ICE candidate
+        try {
+          emit(SOCKET_EVENTS.ICE_CANDIDATE, {
+            userId,
+            candidate: event.candidate,
+            roomId,
+          });
+          console.debug(`[usePeerStore] ICE candidate sent for ${userId}`);
+        } catch (error) {
+          console.error(`[usePeerStore] Error emitting ICE candidate for ${userId}:`, error);
+        }
+      } else {
+        // Null candidate indicates end of ICE gathering
+        console.log(`[usePeerStore] ICE gathering complete for ${userId}`);
+        // Optionally notify the server (though it's usually not necessary)
+        // Some implementations send null candidates to indicate completion
+      }
+    };
+
+    // Helper function to process pending ICE candidates
+    const processPendingCandidates = async () => {
+      const pending = get().pendingIceCandidates[userId] || [];
+      if (pending.length === 0) return;
+
+      const processed = [];
+      for (const candidate of pending) {
+        try {
+          if (peerConnection.remoteDescription !== null && 
+              peerConnection.signalingState !== 'closed') {
+            await peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+            console.debug(`[usePeerStore] Processed pending ICE candidate for ${userId}`);
+          }
+          // Mark as processed
+          processed.push(candidate);
+        } catch (err) {
+          // If it's a duplicate or invalid candidate error, mark as processed anyway
+          if (err.name === 'OperationError' || err.name === 'InvalidStateError') {
+            processed.push(candidate);
+          } else {
+            console.warn(`[usePeerStore] Failed to process pending ICE candidate for ${userId}:`, err.message);
+          }
+        }
+      }
+
+      // Remove processed candidates
+      if (processed.length > 0) {
+        set((state) => {
+          const remaining = (state.pendingIceCandidates[userId] || []).filter(
+            (c) => !processed.includes(c)
+          );
+          return {
+            pendingIceCandidates: {
+              ...state.pendingIceCandidates,
+              [userId]: remaining,
+            },
+          };
         });
       }
     };
 
-    // Add stream handler
+    // Monitor for remote description being set
+    const originalSetRemoteDescription = peerConnection.setRemoteDescription.bind(peerConnection);
+    peerConnection.setRemoteDescription = async function(description) {
+      const result = await originalSetRemoteDescription(description);
+      // Process pending candidates after remote description is set
+      setTimeout(() => processPendingCandidates(), 100);
+      return result;
+    };
+
+    // Add stream handler - handle multiple tracks
     peerConnection.ontrack = (event) => {
-      const stream = event.streams[0];
-      get().addRemoteStream(userId, stream);
+      const stream = event.streams[0] || new MediaStream([event.track]);
+      const existingRemoteStream = get().remoteStreams[userId];
+      
+      if (existingRemoteStream) {
+        // Add track to existing stream if not already present
+        const existingTrack = existingRemoteStream.getTracks().find(
+          t => t.id === event.track.id
+        );
+        if (!existingTrack) {
+          existingRemoteStream.addTrack(event.track);
+          // Update state to trigger re-render
+          set((state) => ({
+            remoteStreams: { ...state.remoteStreams, [userId]: existingRemoteStream },
+          }));
+        }
+      } else {
+        // Create new stream entry
+        get().addRemoteStream(userId, stream);
+      }
+      
+      console.log(`[usePeerStore] Received ${event.track.kind} track from ${userId}`, {
+        trackId: event.track.id,
+        enabled: event.track.enabled,
+        readyState: event.track.readyState,
+      });
     };
 
     // Connection state handling
     peerConnection.oniceconnectionstatechange = async () => {
       const state = peerConnection.iceConnectionState;
+      const connectionState = peerConnection.connectionState;
+      
+      console.log(`[usePeerStore] Connection state changed for ${userId}:`, {
+        iceConnectionState: state,
+        connectionState,
+        signalingState: peerConnection.signalingState,
+      });
+      
       if (state === 'disconnected') {
         set({ isReconnecting: true, connectionQuality: 'fair' });
-        get().attemptReconnection(userId);
+        // Wait a bit before attempting reconnection in case it's temporary
+        setTimeout(() => {
+          if (peerConnection.iceConnectionState === 'disconnected') {
+            get().attemptReconnection(userId);
+          }
+        }, 2000);
       } else if (state === 'failed') {
         set({ isReconnecting: true, connectionQuality: 'poor' });
         get().attemptReconnection(userId);
-      } else if (state === 'connected') {
+      } else if (state === 'connected' || state === 'completed') {
         set({ 
           isReconnecting: false, 
           connectionQuality: 'good',
           reconnectionAttempts: 0 
         });
+      } else if (state === 'checking') {
+        // Connection is being established
+        set({ isReconnecting: false });
+      }
+    };
+    
+    // Handle connection state changes
+    peerConnection.onconnectionstatechange = () => {
+      const connectionState = peerConnection.connectionState;
+      console.log(`[usePeerStore] Peer connection state for ${userId}:`, connectionState);
+      
+      if (connectionState === 'failed') {
+        set({ isReconnecting: true, connectionQuality: 'poor' });
+        get().attemptReconnection(userId);
+      } else if (connectionState === 'connected') {
+        set({ isReconnecting: false, connectionQuality: 'good' });
+      } else if (connectionState === 'disconnected') {
+        set({ isReconnecting: true, connectionQuality: 'fair' });
       }
     };
     

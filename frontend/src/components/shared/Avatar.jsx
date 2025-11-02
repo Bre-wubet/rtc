@@ -12,6 +12,7 @@ const Avatar = ({ src, name, size = 'md', status, className, ...props }) => {
     md: 'w-10 h-10 text-base',
     lg: 'w-12 h-12 text-lg',
     xl: 'w-16 h-16 text-xl',
+    '2xl': 'w-24 h-24 text-2xl',
   };
 
   const getInitials = (name) => {

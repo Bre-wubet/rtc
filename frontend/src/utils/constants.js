@@ -81,6 +81,13 @@ export const ROOM_TYPE = {
   MANY_TO_MANY: 'MANY_TO_MANY',
 };
 
+// Room Roles
+export const ROOM_ROLE = {
+  HOST: 'HOST',
+  MEMBER: 'MEMBER',
+  GUEST: 'GUEST',
+};
+
 // User Status
 export const USER_STATUS = {
   ONLINE: 'ONLINE',

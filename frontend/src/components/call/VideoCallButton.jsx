@@ -10,7 +10,7 @@ import useCallStore from '../../store/useCallStore.js';
 import roomApi from '../../api/roomApi.js';
 import { CALL_TYPE } from '../../utils/constants.js';
 
-const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
+const VideoCallButton = ({ targetUserId, roomId, onStartCall, size = 'sm' }) => {
   const [isCalling, setIsCalling] = useState(false);
   const navigate = useNavigate();
   const { startCall } = usePeerStore();
@@ -35,6 +35,22 @@ const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
           isPrivate: true,
           participantIds: [targetUserId],
         });
+        
+        // Verify room was created correctly with HOST role
+        console.log('[VideoCallButton] Room created:', {
+          roomId: room?.id,
+          participants: room?.participants?.map(p => ({
+            userId: p.userId || p.user?.id,
+            username: p.user?.username || p.username,
+            role: p.role,
+          })),
+          hostParticipant: room?.participants?.find(p => p.role === 'HOST'),
+        });
+        
+        if (!room?.participants?.some(p => p.role === 'HOST')) {
+          console.error('[VideoCallButton] WARNING: Room created without HOST!', room);
+        }
+        
         activeRoomId = room?.id;
       }
 
@@ -52,9 +68,9 @@ const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
       
       console.log('[VideoCallButton] Starting VIDEO call to room:', activeRoomId, 'callType: VIDEO');
 
-      // Navigate to room
+      // Navigate to video call page
       if (activeRoomId) {
-        navigate(`/room/${activeRoomId}`);
+        navigate(`/call/video/${activeRoomId}`);
         
         // Wait a moment for navigation to complete and room to initialize
         await new Promise(resolve => setTimeout(resolve, 500));
@@ -75,11 +91,13 @@ const VideoCallButton = ({ targetUserId, roomId, onStartCall }) => {
   return (
     <Button
       variant="primary"
+      size={size}
       onClick={handleClick}
       disabled={isCalling}
       isLoading={isCalling}
+      className="whitespace-nowrap"
     >
-      <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+      <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
         <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" />
       </svg>
       Video Call

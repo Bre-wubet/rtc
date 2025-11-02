@@ -1,131 +1,372 @@
 /**
- * RoomCard Component
- * Displays a room card with information and actions
+ * RoomCard Component (Table Row Format)
+ * Table row component for displaying room information with actions
  */
-import { useState } from 'react';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiUsers, FiInfo, FiLock, FiUnlock, FiMoreVertical, FiTrash2, FiEdit } from 'react-icons/fi';
-import useAuthStore from '../../store/useAuthStore.js';
-import roomApi from '../../api/roomApi.js';
+import Avatar from '../shared/Avatar.jsx';
+import Button from '../shared/Button.jsx';
+import { ROOM_TYPE } from '../../utils/constants.js';
+import { clsx } from 'clsx';
+import {
+  FiUsers,
+  FiLock,
+  FiUnlock,
+  FiVideo,
+  FiMessageCircle,
+  FiMoreVertical,
+  FiTrash2,
+  FiClock,
+  FiUser,
+} from 'react-icons/fi';
 
-const RoomCard = ({ room, currentUserId, onJoin, onDelete }) => {
-  const [showMenu, setShowMenu] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
+const RoomCard = ({
+  room,
+  currentUserId,
+  onJoin,
+  onDelete,
+  isSelectionMode = false,
+  isSelected = false,
+  onToggleSelection,
+}) => {
   const navigate = useNavigate();
-  
-  // Check if current user is room creator/host (fallback to createdBy)
-  const isCreator = (room.participants || []).some(p => (p.user?.id || p.id) === currentUserId && p.role === 'HOST')
-    || room?.createdBy === currentUserId;
 
-  const handleJoinRoom = () => {
+  // Calculate active participants (those who haven't left)
+  const activeParticipants = useMemo(() => {
+    if (!room?.participants || !Array.isArray(room.participants)) return [];
+    return room.participants.filter((p) => !p.leftAt);
+  }, [room?.participants]);
+
+  // Get participant count
+  const participantCount = activeParticipants.length;
+
+  // Check if current user is the creator/host
+  const isCreator = useMemo(() => {
+    if (!currentUserId || !room?.participants || !Array.isArray(room.participants)) return false;
+    
+    // Check among active participants if current user has HOST role
+    const creator = activeParticipants.find((p) => {
+      const participantUserId = p.userId || p.user?.id || p.id;
+      const isCurrentUser = participantUserId === currentUserId;
+      const isHostRole = p.role === 'HOST';
+      return isCurrentUser && isHostRole;
+    });
+    
+    return !!creator;
+  }, [currentUserId, activeParticipants]);
+
+  // Get other participants (excluding current user)
+  const otherParticipants = useMemo(() => {
+    if (!activeParticipants || !currentUserId) return activeParticipants || [];
+    return activeParticipants.filter(
+      (p) => (p.userId || p.user?.id || p.id) !== currentUserId
+    );
+  }, [activeParticipants, currentUserId]);
+
+  // Get room type label and icon
+  const roomTypeInfo = useMemo(() => {
+    const type = room?.type || ROOM_TYPE.ONE_TO_ONE;
+    const labels = {
+      [ROOM_TYPE.ONE_TO_ONE]: '1:1 Chat',
+      [ROOM_TYPE.ONE_TO_MANY]: 'Broadcast',
+      [ROOM_TYPE.MANY_TO_ONE]: 'Many to One',
+      [ROOM_TYPE.MANY_TO_MANY]: 'Group',
+    };
+    return {
+      label: labels[type] || 'Room',
+      icon: type === ROOM_TYPE.ONE_TO_ONE ? <FiUser className="w-4 h-4" /> : <FiUsers className="w-4 h-4" />,
+    };
+  }, [room?.type]);
+
+  // Format date
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return date.toLocaleDateString();
+  };
+
+  // Get room display name
+  const roomDisplayName = useMemo(() => {
+    if (room?.name && room.name.trim()) return room.name;
+    
+    // For ONE_TO_ONE rooms, show the other participant's name
+    if (room?.type === ROOM_TYPE.ONE_TO_ONE) {
+      // Try to find other participant
+      if (otherParticipants.length > 0) {
+        const other = otherParticipants[0];
+        const otherName = other.user?.username || other.username || other.name;
+        if (otherName) {
+          return otherName;
+        }
+      }
+      
+      // If otherParticipants is empty but we have participants, try to find the other one
+      if (activeParticipants.length >= 2) {
+        const other = activeParticipants.find(
+          (p) => (p.userId || p.user?.id || p.id) !== currentUserId
+        );
+        if (other) {
+          const otherName = other.user?.username || other.username || other.name;
+          if (otherName) {
+            return otherName;
+          }
+        }
+      }
+      
+      return 'Private Chat';
+    }
+    
+    // For group rooms without a name
+    if (activeParticipants.length > 0) {
+      const participantNames = activeParticipants
+        .slice(0, 3)
+        .map((p) => p.user?.username || p.username || p.name)
+        .filter(Boolean)
+        .join(', ');
+      if (participantNames) {
+        return participantNames + (activeParticipants.length > 3 ? '...' : '');
+      }
+    }
+    
+    return 'Unnamed Room';
+  }, [room?.name, room?.type, otherParticipants, activeParticipants, currentUserId]);
+
+  // Handle join - navigates to chat room
+  const handleJoin = () => {
     if (onJoin) {
       onJoin(room.id);
     } else {
-      navigate(`/room/${room.id}`);
+      navigate(`/chat/${room.id}`);
     }
   };
 
-  const handleDeleteRoom = async () => {
-    if (!isCreator) return;
-    setIsDeleting(true);
-    try {
-      // If parent provided a handler, delegate deletion (confirmation handled by parent)
-      if (onDelete) {
-        await onDelete(room.id);
-      } else {
-        // Local confirmation only when no parent handler is provided
-        const ok = window.confirm('Are you sure you want to delete this room?');
-        if (!ok) return;
-        await roomApi.deleteRoom(room.id);
-      }
-    } catch (error) {
-      const msg = error?.response?.data?.message || error?.message || 'Failed to delete room';
-      console.error('Error deleting room:', msg);
-      alert(msg);
-    } finally {
-      setIsDeleting(false);
-      setShowMenu(false);
+  // Handle delete
+  const handleDelete = (e) => {
+    e.stopPropagation(); // Prevent card click
+    if (onDelete) {
+      onDelete(room.id);
+    }
+  };
+
+  const handleCardClick = () => {
+    if (isSelectionMode && onToggleSelection && isCreator) {
+      // Only allow selection if user is creator/host
+      onToggleSelection(room.id);
+    } else if (!isSelectionMode && onJoin) {
+      handleJoin();
+    }
+  };
+
+  const handleCheckboxChange = (e) => {
+    e.stopPropagation();
+    if (onToggleSelection && isCreator) {
+      onToggleSelection(room.id);
     }
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-      <div className="p-4">
-        <div className="flex justify-between items-start">
-          <h3 className="text-lg font-semibold truncate">{room.name}</h3>
-          {isCreator && (
-            <div className="relative">
-              <button 
-                onClick={() => setShowMenu(!showMenu)}
-                className="p-1 rounded-full hover:bg-gray-100"
-                disabled={isDeleting}
-              >
-                <FiMoreVertical className="h-5 w-5 text-gray-500" />
-              </button>
-              
-              {showMenu && (
-                <div className="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg z-10 py-1">
-                  <button
-                    onClick={() => {
-                      setShowMenu(false);
-                      navigate(`/room/${room.id}`);
-                    }}
-                    className="flex items-center w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                  >
-                    <FiEdit className="mr-2 h-4 w-4" />
-                    Manage Room
-                  </button>
-                  <button
-                    onClick={handleDeleteRoom}
-                    className="flex items-center w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
-                    disabled={isDeleting}
-                  >
-                    <FiTrash2 className="mr-2 h-4 w-4" />
-                    {isDeleting ? 'Deleting...' : 'Delete Room'}
-                  </button>
+    <tr
+      className={clsx(
+        'bg-white border-b border-gray-200 hover:bg-gray-50 transition-colors',
+        isSelectionMode && isCreator && 'cursor-pointer',
+        isSelected && 'bg-blue-50'
+      )}
+      onClick={handleCardClick}
+    >
+      {/* Selection Checkbox */}
+      {isSelectionMode && (
+        <td className="px-4 py-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+          {isCreator ? (
+            <label className="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isSelected}
+                onChange={handleCheckboxChange}
+                className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+              />
+            </label>
+          ) : (
+            <div
+              className="w-4 h-4 border-2 border-gray-300 rounded bg-gray-100 cursor-not-allowed"
+              title="Only room hosts can delete rooms"
+            />
+          )}
+        </td>
+      )}
+
+      {/* Room Avatar/Participants */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        <div className="flex items-center">
+          {room?.type === ROOM_TYPE.ONE_TO_ONE && otherParticipants.length > 0 ? (
+            <Avatar
+              src={otherParticipants[0]?.user?.avatarUrl || otherParticipants[0]?.avatarUrl}
+              name={otherParticipants[0]?.user?.username || otherParticipants[0]?.username}
+              size="md"
+              status={otherParticipants[0]?.status}
+            />
+          ) : (
+            <div className="flex -space-x-2">
+              {otherParticipants.slice(0, 3).map((participant, idx) => {
+                const userId = participant.userId || participant.user?.id || participant.id;
+                return (
+                  <Avatar
+                    key={userId || idx}
+                    src={participant.user?.avatarUrl || participant.avatarUrl}
+                    name={participant.user?.username || participant.username}
+                    size="sm"
+                    status={participant.status}
+                    className="border-2 border-white"
+                  />
+                );
+              })}
+              {otherParticipants.length > 3 && (
+                <div className="w-8 h-8 rounded-full bg-gray-300 border-2 border-white flex items-center justify-center text-xs font-medium text-gray-700">
+                  +{otherParticipants.length - 3}
+                </div>
+              )}
+              {otherParticipants.length === 0 && (
+                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                  <FiUsers className="w-4 h-4 text-gray-500" />
                 </div>
               )}
             </div>
           )}
         </div>
-        
-        {room.description && (
-          <div className="mt-2 text-sm text-gray-600 line-clamp-2">
-            <div className="flex items-start">
-              <FiInfo className="h-4 w-4 mt-0.5 mr-1 flex-shrink-0" />
-              <p>{room.description}</p>
-            </div>
+      </td>
+
+      {/* Room Name */}
+      <td className="px-4 py-4">
+        <div className="flex flex-col">
+          <h3 className="text-sm font-semibold text-gray-900 truncate max-w-xs" title={roomDisplayName}>
+            {roomDisplayName}
+          </h3>
+          {room?.description && (
+            <p className="text-xs text-gray-500 truncate max-w-xs mt-1" title={room.description}>
+              {room.description}
+            </p>
+          )}
+        </div>
+      </td>
+
+      {/* Room Type */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        <div className="flex items-center gap-2">
+          {roomTypeInfo.icon}
+          <span className="text-sm text-gray-700">{roomTypeInfo.label}</span>
+        </div>
+      </td>
+
+      {/* Privacy Status */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        <div className="flex items-center gap-2">
+          {room?.isPrivate ? (
+            <>
+              <FiLock className="w-4 h-4 text-gray-500" />
+              <span className="text-sm text-gray-700">Private</span>
+            </>
+          ) : (
+            <>
+              <FiUnlock className="w-4 h-4 text-gray-500" />
+              <span className="text-sm text-gray-700">Public</span>
+            </>
+          )}
+        </div>
+      </td>
+
+      {/* Participants Count */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        <div className="flex items-center gap-2">
+          <FiUsers className="w-4 h-4 text-gray-500" />
+          <span className="text-sm text-gray-700">
+            {participantCount}
+          </span>
+        </div>
+      </td>
+
+      {/* Last Updated */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <FiClock className="w-4 h-4" />
+          <span>{room?.updatedAt ? formatDate(room.updatedAt) : '-'}</span>
+        </div>
+      </td>
+
+      {/* Host Badge */}
+      <td className="px-4 py-4 whitespace-nowrap">
+        {isCreator ? (
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+            Host
+          </span>
+        ) : (
+          <span className="text-sm text-gray-400">-</span>
+        )}
+      </td>
+
+      {/* Actions */}
+      <td className="px-4 py-4 whitespace-nowrap text-right text-sm font-medium">
+        {!isSelectionMode ? (
+          <div className="flex items-center justify-end gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleJoin();
+              }}
+              className="flex items-center justify-center gap-1"
+            >
+              <FiMessageCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">Join</span>
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/call/video/${room.id}`);
+              }}
+              className="flex items-center justify-center"
+              title="Start Video Call"
+            >
+              <FiVideo className="w-4 h-4" />
+            </Button>
+
+            {isCreator && (
+              <button
+                onClick={handleDelete}
+                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                title="Delete Room"
+              >
+                <FiTrash2 className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="text-center">
+            {isCreator ? (
+              <span className={clsx('text-sm font-medium', isSelected ? 'text-blue-600' : 'text-gray-500')}>
+                {isSelected ? 'Selected' : 'Select'}
+              </span>
+            ) : (
+              <span className="text-sm text-gray-400">-</span>
+            )}
           </div>
         )}
-
-        <div className="mt-3 flex items-center justify-between">
-          <div className="flex items-center text-sm text-gray-500">
-            <FiUsers className="h-4 w-4 mr-1" />
-            <span>
-              {Array.isArray(room.participants) ? room.participants.filter(p => !p.leftAt).length : 0} / {room.maxParticipants || '∞'}
-            </span>
-          </div>
-          
-          <div className="flex items-center text-sm text-gray-500">
-            {room.isPrivate ? (
-              <FiLock className="h-4 w-4 mr-1" />
-            ) : (
-              <FiUnlock className="h-4 w-4 mr-1" />
-            )}
-            <span>{room.isPrivate ? 'Private' : 'Public'}</span>
-          </div>
-        </div>
-      </div>
-      
-      <button
-        onClick={handleJoinRoom}
-        className="w-full py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium transition-colors duration-300"
-        disabled={isDeleting}
-      >
-        Join Room
-      </button>
-    </div>
+      </td>
+    </tr>
   );
 };
 
 export default RoomCard;
+

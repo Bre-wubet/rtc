@@ -359,30 +359,33 @@ export const getOnlineContacts = async (userId, io = null) => {
       }
     };
 
-    // Map to a flatter shape and filter to only online contacts
-    const normalized = contacts
-      .map((u) => {
-        const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
-        const isOnline = presence?.isOnline === true;
-        const hasActiveConnection = hasActiveSocketConnection(u.id);
-        
-        // User is only truly online if they have both database status AND active socket connection
-        const trulyOnline = isOnline && (io ? hasActiveConnection : true);
-        
-        return {
-          id: u.id,
-          username: u.username,
-          email: u.email,
-          avatarUrl: u.avatarUrl,
-          status: presence?.status || (isOnline ? 'ONLINE' : 'OFFLINE'),
-          lastSeen: u.lastSeen || presence?.lastActive,
-          statusMessage: presence?.statusMessage,
-          isOnline: trulyOnline,
-        };
-      })
-      .filter((c) => c.isOnline === true); // Only return contacts with active connections
+            // Map to a flatter shape and filter to only online contacts
+            const normalized = contacts
+              .map((u) => {
+                const presence = Array.isArray(u.presences) && u.presences.length ? u.presences[0] : null;
+                const isOnline = presence?.isOnline === true;
+                const hasActiveConnection = hasActiveSocketConnection(u.id);
+                
+                // User is only truly online if they have both database status AND active socket connection
+                const trulyOnline = isOnline && (io ? hasActiveConnection : true);
+                
+                return {
+                  id: u.id,
+                  username: u.username,
+                  email: u.email,
+                  avatarUrl: u.avatarUrl,
+                  status: presence?.status || (isOnline ? 'ONLINE' : 'OFFLINE'),
+                  lastSeen: u.lastSeen || presence?.lastActive,
+                  statusMessage: presence?.statusMessage || null,
+                  isOnline: trulyOnline,
+                };
+              })
+              .filter((c) => c.isOnline === true); // Only return contacts with active connections
+              
+            // Sort by username for consistent ordering
+            normalized.sort((a, b) => (a.username || '').localeCompare(b.username || ''));
 
-    return normalized;
+            return normalized;
   } catch (error) {
     logger.error('Error getting online contacts:', error);
     throw error;

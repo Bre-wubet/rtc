@@ -166,15 +166,26 @@ export const setupChatHandlers = (io, socket) => {
 
       // Format message with proper date serialization
       const formattedMessage = {
-        ...message,
+        id: message.id,
+        content: message.content,
+        type: message.type || 'TEXT',
         sentAt: message.sentAt ? new Date(message.sentAt).toISOString() : new Date().toISOString(),
-        createdAt: message.createdAt ? new Date(message.createdAt).toISOString() : message.sentAt,
+        createdAt: message.createdAt ? new Date(message.createdAt).toISOString() : (message.sentAt ? new Date(message.sentAt).toISOString() : new Date().toISOString()),
         senderId: message.senderId || socket.userId,
+        roomId: message.roomId || roomId,
+        sender: message.sender || {
+          id: socket.user.id,
+          username: socket.user.username,
+          avatarUrl: socket.user.avatarUrl,
+        },
       };
+
+      logger.debug(`[chatHandler] Broadcasting message to room ${roomId} from ${socket.user.username}`);
 
       // Broadcast to everyone currently in the Socket.IO room
       io.to(roomId).emit(SocketEvents.MESSAGE_RECEIVED, {
         message: formattedMessage,
+        roomId: roomId, // Ensure roomId is included at top level
         from: socket.userId,
         username: socket.user.username,
       });
@@ -190,8 +201,10 @@ export const setupChatHandlers = (io, socket) => {
         for (const p of participants) {
           if (p.userId === socket.userId) continue; // skip sender
           const userRoom = `user:${p.userId}`;
+          logger.debug(`[chatHandler] Sending message to user room ${userRoom} for participant ${p.userId}`);
           io.to(userRoom).emit(SocketEvents.MESSAGE_RECEIVED, {
             message: formattedMessage,
+            roomId: roomId, // Ensure roomId is included at top level
             from: socket.userId,
             username: socket.user.username,
           });

@@ -8,6 +8,9 @@ import usePeerStore from '../store/usePeerStore.js';
 import { getMediaDevices, getMicrophoneStream, getCameraStream } from '../utils/mediaDevices.js';
 import { CALL_TYPE } from '../utils/constants.js';
 
+// Import usePeerStore at module level for access in callbacks
+const getPeerStore = () => usePeerStore.getState();
+
 export const useMediaStream = () => {
   const {
     audioOn,
@@ -114,6 +117,9 @@ export const useMediaStream = () => {
     // Update store state first
     toggleVideo();
     
+    // Get peer store to update all peer connections
+    const { peers } = getPeerStore();
+    
     if (localStream) {
       if (newVideoState) {
         // Video turned ON: add camera track
@@ -129,7 +135,45 @@ export const useMediaStream = () => {
             console.log('[useMediaStream] Video track added to local stream');
             
             // Update store with new stream (creates new reference to trigger updates)
-            setLocalStream(new MediaStream(localStream.getTracks()));
+            const newStream = new MediaStream(localStream.getTracks());
+            setLocalStream(newStream);
+            
+            // Update all peer connections with new video track
+            Object.entries(peers).forEach(([userId, peerConnection]) => {
+              // Skip closed or invalid connections
+              if (
+                peerConnection.signalingState === 'closed' ||
+                peerConnection.iceConnectionState === 'closed' ||
+                peerConnection.connectionState === 'closed'
+              ) {
+                return;
+              }
+
+              try {
+                const senders = peerConnection.getSenders();
+                const videoSender = senders.find(
+                  sender => sender.track && sender.track.kind === 'video'
+                );
+                
+                if (videoSender) {
+                  videoSender.replaceTrack(videoTrack).catch((err) => {
+                    console.error(`[useMediaStream] Error replacing video track for ${userId}:`, err);
+                  });
+                } else {
+                  // Only add track if connection is in a valid state
+                  if (
+                    peerConnection.signalingState !== 'closed' &&
+                    peerConnection.iceConnectionState !== 'closed'
+                  ) {
+                    peerConnection.addTrack(videoTrack, newStream).catch((err) => {
+                      console.error(`[useMediaStream] Error adding video track for ${userId}:`, err);
+                    });
+                  }
+                }
+              } catch (error) {
+                console.error(`[useMediaStream] Error updating video track for ${userId}:`, error);
+              }
+            });
           }
         } catch (error) {
           console.error('[useMediaStream] Failed to enable camera:', error);
@@ -148,7 +192,37 @@ export const useMediaStream = () => {
         
         // Update store with new stream (creates new reference to trigger updates)
         const audioTracks = localStream.getAudioTracks();
-        setLocalStream(new MediaStream(audioTracks));
+        const newStream = new MediaStream(audioTracks);
+        setLocalStream(newStream);
+        
+        // Update all peer connections - remove video track
+        Object.entries(peers).forEach(([userId, peerConnection]) => {
+          // Skip closed or invalid connections
+          if (
+            peerConnection.signalingState === 'closed' ||
+            peerConnection.iceConnectionState === 'closed' ||
+            peerConnection.connectionState === 'closed'
+          ) {
+            return;
+          }
+
+          try {
+            const senders = peerConnection.getSenders();
+            const videoSender = senders.find(
+              sender => sender.track && sender.track.kind === 'video'
+            );
+            
+            if (videoSender && videoSender.track) {
+              videoSender.track.enabled = false;
+              // Replace with null to effectively disable video
+              videoSender.replaceTrack(null).catch((err) => {
+                console.error(`[useMediaStream] Error disabling video track for ${userId}:`, err);
+              });
+            }
+          } catch (error) {
+            console.error(`[useMediaStream] Error updating video track for ${userId}:`, error);
+          }
+        });
       }
     } else if (newVideoState) {
       // No stream yet but video requested - initialize full stream

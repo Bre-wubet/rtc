@@ -1,58 +1,102 @@
 /**
  * Room Page
- * Main WebRTC room interface
+ * Main room interface for communication
+ * Handles both regular room view and active calls
  */
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/useAuthStore.js';
 import { useMediaStream } from '../hooks/useMediaStream.js';
 import { useChat } from '../hooks/useChat.js';
 import useSocketStore from '../store/useSocketStore.js';
-import { SOCKET_EVENTS, CALL_TYPE } from '../utils/constants.js';
 import usePeerStore from '../store/usePeerStore.js';
 import useCallStore from '../store/useCallStore.js';
+import { SOCKET_EVENTS, CALL_TYPE } from '../utils/constants.js';
 import VideoGrid from '../components/video/VideoGrid.jsx';
 import ControlsBar from '../components/video/ControlsBar.jsx';
 import ChatPanel from '../components/chat/ChatPanel.jsx';
-
 import VideoCallRoom from '../components/call/VideoCallRoom.jsx';
 import roomApi from '../api/roomApi.js';
 import AppLayout from '../components/layout/AppLayout.jsx';
-import { 
+import {
   InviteParticipantsModal,
   RoomDetailsPanel,
-  ParticipantsList 
+  ParticipantsList,
 } from '../components/room/index.js';
 
 const Room = () => {
   const { roomId } = useParams();
+  const navigate = useNavigate();
   const { user } = useAuthStore();
   const { localStream, audioOn, videoOn, toggleAudio, toggleVideo, initializeStream } = useMediaStream();
-  const { isReconnecting, connectionQuality, callType, isCallActive } = usePeerStore();
+  const { isReconnecting, connectionQuality, callType, isCallActive, remoteStreams } = usePeerStore();
   const { currentCall } = useCallStore();
   const { messages, sendMessage } = useChat(roomId);
+  const { emit, on, off } = useSocketStore();
+
+  // Local state
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [participants, setParticipants] = useState([]);
   const [room, setRoom] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Refs for managing state
   const participantsRef = useRef([]);
-  const setParticipantsSafe = (updater) => {
+  const hasJoinedRef = useRef(false);
+  const isJoiningRef = useRef(false);
+  const currentRoomIdRef = useRef(null);
+  const listenersSetupRef = useRef(false);
+  const loadingTimeoutRef = useRef(null);
+  const hasLoadedRef = useRef(false);
+
+  // Safe participant setter that updates both state and ref
+  const setParticipantsSafe = useCallback((updater) => {
     setParticipants((prev) => {
       const next = typeof updater === 'function' ? updater(prev) : updater;
       participantsRef.current = next;
       return next;
     });
-  };
-  const { emit, on, off } = useSocketStore();
-  
-  // If a call becomes active, ensure we don't block on local room loading spinner
+  }, []);
+
+  // If a call becomes active, render VideoCallRoom immediately
   useEffect(() => {
     if (isCallActive || (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE))) {
       setIsLoading(false);
     }
   }, [isCallActive, currentCall, callType]);
+
+  // Add a timeout fallback to prevent infinite loading
+  useEffect(() => {
+    // Clear any existing timeout
+    if (loadingTimeoutRef.current) {
+      clearTimeout(loadingTimeoutRef.current);
+      loadingTimeoutRef.current = null;
+    }
+
+    // Only set timeout if we're loading and haven't loaded yet
+    if (!roomId || isLoading === false || hasLoadedRef.current) {
+      return;
+    }
+    
+    loadingTimeoutRef.current = setTimeout(() => {
+      // Check current state - only clear if still loading and no room/error
+      if (isLoading && !room && !error) {
+        console.warn('[Room] Join timeout - clearing loading state');
+        setIsLoading(false);
+        setError('Failed to load room data. Please try again.');
+      }
+      loadingTimeoutRef.current = null;
+    }, 10000); // 10 second timeout
+
+    return () => {
+      if (loadingTimeoutRef.current) {
+        clearTimeout(loadingTimeoutRef.current);
+        loadingTimeoutRef.current = null;
+      }
+    };
+  }, [roomId, isLoading, room, error]);
 
   // Ensure participants are unique by userId to avoid duplicate keys/rendering
   const uniqueParticipants = useMemo(() => {
@@ -66,61 +110,156 @@ const Room = () => {
     });
   }, [participants]);
 
+  // Initialize media stream on mount
   useEffect(() => {
     initializeStream();
   }, [initializeStream]);
 
-  // Ensure backend join + socket join on mount; hydrate participants from server payloads
-  const hasJoinedRef = useRef(false);
-  const isJoiningRef = useRef(false);
-  const currentRoomIdRef = useRef(null);
-  const listenersSetupRef = useRef(false);
-  
+  // Room joining and participant management
   useEffect(() => {
     if (!roomId) return;
+
     // If a call is already active or being set up, let VideoCallRoom manage room joining
-    // Check both peer store call state and call store state
     if (isCallActive || currentCall || callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE) {
       return;
     }
-    
+
     // If already joined this room and not currently joining, don't rejoin
-    if (hasJoinedRef.current && currentRoomIdRef.current === roomId && !isJoiningRef.current) return;
-    
+    if (hasJoinedRef.current && currentRoomIdRef.current === roomId && !isJoiningRef.current) {
+      return;
+    }
+
     // If already joining, don't start another join
-    if (isJoiningRef.current && currentRoomIdRef.current === roomId) return;
-    
+    if (isJoiningRef.current && currentRoomIdRef.current === roomId) {
+      return;
+    }
+
     // If roomId changed, clean up previous room first
     if (currentRoomIdRef.current && currentRoomIdRef.current !== roomId && listenersSetupRef.current) {
-      // Remove old listeners before switching rooms
       const oldRoomId = currentRoomIdRef.current;
       emit(SOCKET_EVENTS.LEAVE_ROOM, { roomId: oldRoomId });
       roomApi.leaveRoom(oldRoomId).catch(() => {});
-      
+
       // Remove all event listeners to prevent stale handlers
       off(SOCKET_EVENTS.ROOM_JOINED);
       off(SOCKET_EVENTS.PARTICIPANT_JOINED);
       off(SOCKET_EVENTS.PARTICIPANT_LEFT);
       off(SOCKET_EVENTS.PARTICIPANTS_ADDED);
       off(SOCKET_EVENTS.ROOM_UPDATED);
-      
+
       hasJoinedRef.current = false;
       listenersSetupRef.current = false;
     }
-    
+
     // Mark as joining to prevent duplicate joins
     isJoiningRef.current = true;
     currentRoomIdRef.current = roomId;
+    hasLoadedRef.current = false; // Reset loaded flag when starting new join
     setIsLoading(true);
-    
+
     const doJoin = async () => {
       try {
-        await roomApi.joinRoom(roomId);
+        console.log('[Room] Attempting to join room:', roomId);
+        
+        // First, join room via API to get room data
+        const roomData = await roomApi.joinRoom(roomId);
+        
+        console.log('[Room] API response:', roomData);
+        
+        // Always stop loading after API call completes
+        setIsLoading(false);
+        hasLoadedRef.current = true;
+        setError(null);
+        
+        // Clear timeout since we've successfully loaded
+        if (loadingTimeoutRef.current) {
+          clearTimeout(loadingTimeoutRef.current);
+          loadingTimeoutRef.current = null;
+        }
+        
+        // If we got room data, set it immediately (don't wait for socket event)
+        if (roomData && (roomData.id || roomData.room?.id || roomData.roomId)) {
+          // Check if room ID matches (with fallback for different response structures)
+          const roomDataId = roomData.id || roomData.room?.id || roomData.roomId;
+          const actualRoomData = roomData.room || roomData;
+          
+          console.log('[Room] Setting room data. ID:', roomDataId, 'Data:', actualRoomData);
+          setRoom(actualRoomData);
+          
+          // Format participants from API response
+          const participantsData = actualRoomData?.participants || roomData?.participants || [];
+          if (participantsData.length > 0) {
+            const serverParticipants = participantsData.map((p) => ({
+              id: p.user?.id || p.userId || p.id,
+              userId: p.user?.id || p.userId || p.id,
+              name: p.user?.username || p.username || p.name,
+              avatarUrl: p.user?.avatarUrl || p.avatarUrl || p.avatar,
+              status: p.status || p.user?.status || 'ONLINE',
+              isMuted: p.muted || false,
+              videoOff: !p.videoOn || false,
+              role: p.role,
+            }));
+            
+            setParticipantsSafe(serverParticipants);
+          }
+        } else {
+          console.warn('[Room] Invalid or missing room data from API:', roomData);
+          // Still wait for socket event or fetch room directly
+          // Try to fetch room directly as fallback
+          try {
+            const fetchedRoom = await roomApi.getRoom(roomId);
+            if (fetchedRoom && fetchedRoom.id) {
+              console.log('[Room] Fetched room as fallback:', fetchedRoom);
+              setRoom(fetchedRoom);
+              const participantsData = fetchedRoom?.participants || [];
+              if (participantsData.length > 0) {
+                const serverParticipants = participantsData.map((p) => ({
+                  id: p.user?.id || p.userId || p.id,
+                  userId: p.user?.id || p.userId || p.id,
+                  name: p.user?.username || p.username || p.name,
+                  avatarUrl: p.user?.avatarUrl || p.avatarUrl || p.avatar,
+                  status: p.status || p.user?.status || 'ONLINE',
+                  isMuted: p.muted || false,
+                  videoOff: !p.videoOn || false,
+                  role: p.role,
+                }));
+                setParticipantsSafe(serverParticipants);
+              }
+            }
+          } catch (fetchErr) {
+            console.error('[Room] Failed to fetch room as fallback:', fetchErr);
+          }
+        }
+        
+        // Also emit socket join for real-time updates
         emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
         hasJoinedRef.current = true;
       } catch (e) {
-        // ignore if already joined, but still emit socket event
-        emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+        console.error('[Room] Error joining room:', e);
+        console.error('[Room] Error details:', {
+          message: e.message,
+          response: e.response?.data,
+          status: e.response?.status,
+        });
+        
+        const errorMessage = e.response?.data?.message || e.message || 'Failed to join room';
+        setError(errorMessage);
+        setIsLoading(false);
+        hasLoadedRef.current = true;
+        
+        // Clear timeout since we've handled the error
+        if (loadingTimeoutRef.current) {
+          clearTimeout(loadingTimeoutRef.current);
+          loadingTimeoutRef.current = null;
+        }
+        
+        // Still try socket join even if API failed
+        try {
+          emit(SOCKET_EVENTS.JOIN_ROOM, { roomId });
+        } catch (socketErr) {
+          console.error('[Room] Error emitting socket join:', socketErr);
+        }
+        
         hasJoinedRef.current = true;
       } finally {
         isJoiningRef.current = false;
@@ -128,6 +267,7 @@ const Room = () => {
     };
     doJoin();
 
+    // Participant management functions
     const upsertParticipant = (p) => {
       setParticipantsSafe((prev) => {
         const idx = prev.findIndex((x) => (x.id || x.userId) === (p.id || p.userId));
@@ -144,46 +284,63 @@ const Room = () => {
       setParticipantsSafe((prev) => prev.filter((x) => (x.id || x.userId) !== id));
     };
 
+    // Event handlers
     const handleRoomJoined = (payload) => {
-      const room = payload?.room;
-      setRoom(room);
-      setIsLoading(false);
-      
-      const serverParticipants = (room?.participants || []).map((p) => ({
-        id: p.user?.id || p.id,
-        userId: p.user?.id || p.id,
-        name: p.user?.username || p.username,
-        avatarUrl: p.user?.avatarUrl || p.avatarUrl,
-        status: p.status || 'ONLINE'
-      }));
-      if (serverParticipants.length) {
-        setParticipantsSafe((prev) => {
-          // preserve local stream for self if present
-          const byId = new Map(prev.map((x) => [x.userId || x.id, x]));
-          return serverParticipants.map((sp) => ({ ...byId.get(sp.userId) , ...sp }));
-        });
+      const roomData = payload?.room;
+      if (roomData && roomData.id === roomId) {
+        setRoom(roomData);
+        setIsLoading(false);
+        hasLoadedRef.current = true;
+        setError(null);
+        
+        // Clear timeout since we've received room data
+        if (loadingTimeoutRef.current) {
+          clearTimeout(loadingTimeoutRef.current);
+          loadingTimeoutRef.current = null;
+        }
+
+        const serverParticipants = (roomData?.participants || []).map((p) => ({
+          id: p.user?.id || p.id,
+          userId: p.user?.id || p.id,
+          name: p.user?.username || p.username,
+          avatarUrl: p.user?.avatarUrl || p.avatarUrl,
+          status: p.status || 'ONLINE',
+          isMuted: p.muted || false,
+          videoOff: !p.videoOn || false,
+        }));
+
+        if (serverParticipants.length) {
+          setParticipantsSafe((prev) => {
+            const byId = new Map(prev.map((x) => [x.userId || x.id, x]));
+            return serverParticipants.map((sp) => ({ ...byId.get(sp.userId), ...sp }));
+          });
+        }
       }
     };
 
     const handleParticipantJoined = (data) => {
       const p = data?.participant;
-      if (!p) return;
+      if (!p || data.roomId !== roomId) return;
+
       upsertParticipant({
         id: p.user?.id || p.id,
         userId: p.user?.id || p.id,
         name: p.user?.username || p.username,
         avatarUrl: p.user?.avatarUrl || p.avatarUrl,
-        status: p.status || 'ONLINE'
+        status: p.status || 'ONLINE',
+        stream: null,
       });
     };
 
     const handleParticipantLeft = (data) => {
+      if (data.roomId !== roomId) return;
       const id = data?.userId;
       if (!id) return;
       removeParticipant(id);
     };
 
     const handleParticipantsAdded = (data) => {
+      if (data.roomId !== roomId) return;
       const added = data?.participants || [];
       if (!added.length) return;
       added.forEach((p) => {
@@ -191,19 +348,43 @@ const Room = () => {
           id: p.id,
           userId: p.id,
           name: p.username,
-          status: p.status || 'ONLINE'
+          status: p.status || 'ONLINE',
         });
       });
     };
-    
+
     const handleRoomUpdated = (data) => {
-      // Use ref to get current roomId to avoid stale closure
-      if (data.roomId === currentRoomIdRef.current) {
-        setRoom(prevRoom => ({ ...prevRoom, ...data.updates }));
+      if (data?.roomId === roomId || data?.room?.id === roomId) {
+        // Backend sends the full room object in data.room
+        if (data.room) {
+          setRoom(data.room);
+          
+          // Update participants from the room data
+          const serverParticipants = (data.room?.participants || []).map((p) => ({
+            id: p.user?.id || p.id || p.userId,
+            userId: p.user?.id || p.id || p.userId,
+            name: p.user?.username || p.username || p.name,
+            avatarUrl: p.user?.avatarUrl || p.avatarUrl || p.avatar,
+            status: p.status || p.user?.status || 'ONLINE',
+            isMuted: p.muted || false,
+            videoOff: !p.videoOn || false,
+            role: p.role,
+          }));
+          
+          if (serverParticipants.length) {
+            setParticipantsSafe((prev) => {
+              const byId = new Map(prev.map((x) => [x.userId || x.id, x]));
+              return serverParticipants.map((sp) => ({ ...byId.get(sp.userId), ...sp }));
+            });
+          }
+        } else if (data.updates) {
+          // Fallback for old format
+          setRoom((prevRoom) => ({ ...prevRoom, ...data.updates }));
+        }
       }
     };
 
-    // Only set up listeners once per room
+    // Set up listeners only once per room
     if (!listenersSetupRef.current) {
       on(SOCKET_EVENTS.ROOM_JOINED, handleRoomJoined);
       on(SOCKET_EVENTS.PARTICIPANT_JOINED, handleParticipantJoined);
@@ -230,42 +411,88 @@ const Room = () => {
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId]); // Only depend on roomId - isCallActive, currentCall, callType are checked inside
+  }, [roomId, isCallActive, currentCall, callType]);
 
-  // Add current user to participants - merge with existing instead of replacing
+  // Sync remote streams from peer store to participants
   useEffect(() => {
-    if (user) {
-      setParticipantsSafe((prev) => {
-        const existingIndex = prev.findIndex((p) => (p.userId || p.id) === user.id);
-        const currentUserParticipant = {
-          userId: user.id,
-          name: user.username,
-          avatarUrl: user.avatarUrl,
-          stream: localStream || null,
-          isMuted: !audioOn,
-          videoOff: !videoOn,
-          online: true,
-          status: 'ONLINE',
-        };
+    if (!remoteStreams || Object.keys(remoteStreams).length === 0) {
+      return;
+    }
 
-        if (existingIndex >= 0) {
-          // Update existing participant
-          const updated = [...prev];
-          updated[existingIndex] = { ...updated[existingIndex], ...currentUserParticipant };
-          return updated;
-        } else {
-          // Add new participant
-          return [...prev, currentUserParticipant];
+    setParticipantsSafe((prev) => {
+      return prev.map((p) => {
+        const participantUserId = p.userId || p.id;
+        if (participantUserId && participantUserId !== user?.id && remoteStreams[participantUserId]) {
+          return {
+            ...p,
+            stream: remoteStreams[participantUserId],
+          };
         }
+        return p;
       });
-    }
-  }, [localStream, user, audioOn, videoOn]);
+    });
+  }, [remoteStreams, user?.id, setParticipantsSafe]);
 
-  const handleSendMessage = useCallback((content) => {
-    if (content?.trim()) {
-      sendMessage(content);
-    }
-  }, [sendMessage]);
+  // Add current user to participants with local stream and media state
+  useEffect(() => {
+    if (!user) return;
+
+    setParticipantsSafe((prev) => {
+      const existingIndex = prev.findIndex((p) => (p.userId || p.id) === user.id);
+      const currentUserParticipant = {
+        userId: user.id,
+        id: user.id,
+        name: user.username,
+        avatarUrl: user.avatarUrl,
+        stream: localStream || null,
+        isMuted: !audioOn,
+        videoOff: !videoOn,
+        online: true,
+        status: 'ONLINE',
+        isSelf: true,
+      };
+
+      if (existingIndex >= 0) {
+        const updated = [...prev];
+        updated[existingIndex] = { ...updated[existingIndex], ...currentUserParticipant };
+        return updated;
+      } else {
+        return [...prev, currentUserParticipant];
+      }
+    });
+  }, [localStream, user, audioOn, videoOn, setParticipantsSafe]);
+
+  // Sync remote streams when they change (subscribe to peer store)
+  useEffect(() => {
+    const unsubscribe = usePeerStore.subscribe(
+      (state) => state.remoteStreams,
+      (remoteStreams) => {
+        setParticipantsSafe((prev) => {
+          return prev.map((p) => {
+            const participantUserId = p.userId || p.id;
+            if (participantUserId && participantUserId !== user?.id && remoteStreams[participantUserId]) {
+              return {
+                ...p,
+                stream: remoteStreams[participantUserId],
+              };
+            }
+            return p;
+          });
+        });
+      }
+    );
+
+    return () => unsubscribe();
+  }, [user?.id, setParticipantsSafe]);
+
+  const handleSendMessage = useCallback(
+    (content) => {
+      if (content?.trim()) {
+        sendMessage(content);
+      }
+    },
+    [sendMessage]
+  );
 
   // If in an active call, render call UI immediately (VideoCallRoom manages its own loading)
   if (isCallActive || (currentCall && (callType === CALL_TYPE.VIDEO || callType === CALL_TYPE.VOICE))) {
@@ -277,7 +504,10 @@ const Room = () => {
     return (
       <AppLayout fullBleed>
         <div className="flex items-center justify-center h-full">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
+            <p className="text-gray-600">Joining room...</p>
+          </div>
         </div>
       </AppLayout>
     );
@@ -289,10 +519,10 @@ const Room = () => {
         <div className="flex flex-col items-center justify-center h-full">
           <div className="text-red-500 text-xl mb-4">{error}</div>
           <button
-            onClick={() => window.history.back()}
-            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            onClick={() => navigate(-1)}
+            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
           >
-            Back
+            Go Back
           </button>
         </div>
       </AppLayout>
@@ -300,15 +530,14 @@ const Room = () => {
   }
 
   // Normal room UI
-  
   return (
     <AppLayout fullBleed>
-      <div className="h-full flex flex-col">
+      <div className="h-full flex flex-col bg-gray-50">
         {/* Top Bar */}
-        <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 z-10">
+        <div className="flex items-center justify-between px-4 py-3 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 z-10 shadow-sm">
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="font-semibold truncate text-sm sm:text-base">
-              {room?.name || `Room: ${roomId.substring(0, 8)}...`}
+            <div className="font-semibold truncate text-sm sm:text-base text-gray-900">
+              {room?.name || `Room: ${roomId?.substring(0, 8)}...`}
             </div>
             {room?.type && (
               <span className="hidden sm:inline-flex px-2 py-0.5 text-xs rounded-full bg-blue-100 text-blue-700">
@@ -358,8 +587,8 @@ const Room = () => {
         {/* Main Content */}
         <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
           {/* Video Area */}
-          <div className="flex-1 p-2 sm:p-4 min-h-0 flex flex-col">
-            <div className="flex-1 h-full w-full rounded-xl bg-gray-950/2">
+          <div className="flex-1 p-2 sm:p-4 min-h-0 flex flex-col bg-gray-900">
+            <div className="flex-1 h-full w-full rounded-xl bg-gray-950 overflow-hidden">
               <VideoGrid participants={uniqueParticipants} className="" />
             </div>
             {/* Controls aligned under video grid on md+ */}
@@ -369,7 +598,7 @@ const Room = () => {
                 videoOn={videoOn}
                 onToggleAudio={toggleAudio}
                 onToggleVideo={toggleVideo}
-                onHangUp={() => window.history.back()}
+                onHangUp={() => navigate(-1)}
                 isReconnecting={isReconnecting}
                 connectionQuality={connectionQuality}
               />
@@ -385,11 +614,13 @@ const Room = () => {
             }
           >
             {/* Room Details and Participants */}
-            <div className="border-b">
-              {room && <RoomDetailsPanel room={room} />}
-              {uniqueParticipants.length > 0 && <ParticipantsList participants={uniqueParticipants} roomId={roomId} />}
+            <div className="border-b overflow-y-auto">
+              {room && <RoomDetailsPanel room={room} participants={uniqueParticipants} />}
+              {uniqueParticipants.length > 0 && (
+                <ParticipantsList participants={uniqueParticipants} roomId={roomId} />
+              )}
             </div>
-            
+
             {/* Chat Panel */}
             <div className="flex-1 overflow-hidden flex flex-col min-h-0">
               <ChatPanel roomId={roomId} onSendMessage={handleSendMessage} />
@@ -398,13 +629,13 @@ const Room = () => {
         </div>
 
         {/* Controls - sticky on mobile only */}
-        <div className="md:hidden border-t bg-white p-3 sm:p-4 sticky bottom-0">
+        <div className="md:hidden border-t bg-white p-3 sm:p-4 sticky bottom-0 z-10 shadow-lg">
           <ControlsBar
             audioOn={audioOn}
             videoOn={videoOn}
             onToggleAudio={toggleAudio}
             onToggleVideo={toggleVideo}
-            onHangUp={() => window.history.back()}
+            onHangUp={() => navigate(-1)}
             isReconnecting={isReconnecting}
             connectionQuality={connectionQuality}
           />
@@ -414,7 +645,7 @@ const Room = () => {
         isOpen={showInviteModal}
         onClose={() => setShowInviteModal(false)}
         roomId={roomId}
-        existingParticipantIds={(uniqueParticipants || []).map(p => p.userId || p.id).filter(Boolean)}
+        existingParticipantIds={(uniqueParticipants || []).map((p) => p.userId || p.id).filter(Boolean)}
       />
     </AppLayout>
   );

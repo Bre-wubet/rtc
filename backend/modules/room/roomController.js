@@ -155,6 +155,175 @@ export const getRoomParticipants = async (req, res) => {
   }
 };
 
+/**
+ * Update room settings
+ */
+export const updateRoom = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    
+    // Get Socket.IO instance if available for real-time updates
+    let io = null;
+    try {
+      const { getSocketIO } = await import('../../core/socket/index.js');
+      io = getSocketIO();
+    } catch (socketError) {
+      // Non-fatal: socket might not be initialized
+      console.debug('Could not get Socket.IO instance for room update:', socketError.message);
+    }
+    
+    const room = await roomService.updateRoom(roomId, req.userId, req.body, io);
+    return sendSuccess(res, room, 'Room updated successfully');
+  } catch (error) {
+    const statusCode = error.message.includes('Only room host') ? 403 : 400;
+    return sendError(res, error.message, statusCode);
+  }
+};
+
+/**
+ * Add participants to a room
+ */
+export const addParticipants = async (req, res) => {
+  try {
+    const { roomId } = req.params;
+    const { participantIds } = req.body;
+
+    if (!participantIds || !Array.isArray(participantIds) || participantIds.length === 0) {
+      return sendError(res, 'participantIds array is required', 400);
+    }
+
+    const result = await roomService.addParticipants(roomId, req.userId, participantIds);
+    
+    // Emit socket events for real-time updates and invitations
+    try {
+      const { getSocketIO } = await import('../../core/socket/index.js');
+      const { SocketEvents } = await import('../../core/socket/events.js');
+      const io = getSocketIO();
+      const prisma = (await import('../../config/db.js')).default;
+      
+      // Get user information (the person who added participants)
+      const addedByUser = await prisma.user.findUnique({
+        where: { id: req.userId },
+        select: {
+          id: true,
+          username: true,
+          avatarUrl: true,
+        },
+      });
+
+      // Get room information
+      const roomData = await prisma.room.findUnique({
+        where: { id: roomId },
+        select: {
+          id: true,
+          name: true,
+          type: true,
+          description: true,
+        },
+      });
+
+      // Get details of newly added participants
+      const newParticipants = await prisma.roomParticipant.findMany({
+        where: {
+          roomId,
+          userId: { in: result.added },
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              username: true,
+              avatarUrl: true,
+            },
+          },
+        },
+      });
+
+      // Notify existing participants in the room about the new additions
+      if (newParticipants.length > 0) {
+        io.to(roomId).emit(SocketEvents.PARTICIPANTS_ADDED, {
+          roomId,
+          addedBy: addedByUser?.username || 'Unknown',
+          participants: newParticipants.map(p => ({
+            id: p.user.id,
+            username: p.user.username,
+            role: p.role,
+          })),
+        });
+
+        // Send invitation notifications to newly added participants
+        for (const newParticipant of newParticipants) {
+          const userRoom = `user:${newParticipant.userId}`;
+          io.to(userRoom).emit(SocketEvents.ROOM_INVITATION, {
+            room: roomData,
+            invitedBy: {
+              id: addedByUser?.id,
+              username: addedByUser?.username,
+              avatarUrl: addedByUser?.avatarUrl,
+            },
+          });
+        }
+      }
+    } catch (socketError) {
+      // Non-fatal: socket might not be initialized, but log it
+      console.warn('Could not emit socket events for participant addition:', socketError.message);
+    }
+
+    return sendSuccess(res, result, `Added ${result.added.length} participant(s) to room`);
+  } catch (error) {
+    const statusCode = error.message.includes('Only room host') ? 403 : 
+                      error.message.includes('not found') ? 404 : 400;
+    return sendError(res, error.message, statusCode);
+  }
+};
+
+/**
+ * Remove a participant from a room
+ */
+export const removeParticipant = async (req, res) => {
+  try {
+    const { roomId, participantId } = req.params;
+    
+    if (!participantId) {
+      return sendError(res, 'Participant ID is required', 400);
+    }
+
+    await roomService.removeParticipant(roomId, req.userId, participantId);
+    return sendSuccess(res, null, 'Participant removed successfully');
+  } catch (error) {
+    const statusCode = error.message.includes('not a participant') ? 404 :
+                      error.message.includes('must be a host') ? 403 : 400;
+    return sendError(res, error.message, statusCode);
+  }
+};
+
+/**
+ * Bulk delete rooms
+ */
+export const bulkDeleteRooms = async (req, res) => {
+  try {
+    const { roomIds } = req.body;
+
+    if (!roomIds || !Array.isArray(roomIds) || roomIds.length === 0) {
+      return sendError(res, 'roomIds array is required', 400);
+    }
+
+    const result = await roomService.bulkDeleteRooms(roomIds, req.userId);
+    
+    if (result.failed.length > 0) {
+      return res.status(207).json({
+        success: true,
+        data: result,
+        message: `Deleted ${result.deleted.length} room(s), ${result.failed.length} failed`,
+      });
+    }
+
+    return sendSuccess(res, result, `Successfully deleted ${result.deleted.length} room(s)`);
+  } catch (error) {
+    return sendError(res, error.message, 400);
+  }
+};
+
 export default {
   createRoom,
   getRoom,
@@ -162,7 +331,11 @@ export default {
   joinRoom,
   leaveRoom,
   deleteRoom,
+  updateRoom,
   updateParticipantMedia,
   getRoomParticipants,
+  addParticipants,
+  removeParticipant,
+  bulkDeleteRooms,
 };
 

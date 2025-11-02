@@ -56,6 +56,14 @@ export const roomApi = {
   },
 
   /**
+   * Bulk delete rooms
+   */
+  bulkDeleteRooms: async (roomIds) => {
+    const response = await apiClient.post('/rooms/bulk-delete', { roomIds });
+    return unwrap(response);
+  },
+
+  /**
    * Update room settings
    */
   updateRoom: async (roomId, data) => {

@@ -86,10 +86,13 @@ const CallModal = ({ isOpen, caller, callType, onAccept, onReject }) => {
       acceptCall();
     }
 
-    // Navigate receiver to the room to establish WebRTC
-    // The VideoCallRoom component will handle joining the room properly
+    // Navigate receiver to the appropriate call page based on call type
     if (targetRoomId) {
-      navigate(`/room/${targetRoomId}`);
+      if (type === 'VIDEO') {
+        navigate(`/call/video/${targetRoomId}`);
+      } else {
+        navigate(`/call/voice/${targetRoomId}`);
+      }
     } else {
       console.error('No room ID in call object');
     }

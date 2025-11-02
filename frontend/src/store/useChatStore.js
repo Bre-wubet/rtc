@@ -32,9 +32,22 @@ const useChatStore = create(
        * Add message
        */
       addMessage: (roomId, message) => {
+        if (!roomId || !message) {
+          console.warn('[useChatStore] Cannot add message: missing roomId or message', { roomId, message });
+          return;
+        }
+
         console.log('[useChatStore] Adding message - roomId:', roomId, 'message:', message);
         set((state) => {
           const roomMessages = state.messages[roomId] || [];
+          
+          // Check for duplicate by message ID
+          const isDuplicate = roomMessages.some(m => m.id === message.id);
+          if (isDuplicate) {
+            console.debug('[useChatStore] Message already exists, skipping:', message.id);
+            return state;
+          }
+          
           const updated = {
             messages: {
               ...state.messages,

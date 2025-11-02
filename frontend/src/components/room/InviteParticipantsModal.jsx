@@ -5,15 +5,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import Modal from '../shared/Modal.jsx';
 import Avatar from '../shared/Avatar.jsx';
+import Button from '../shared/Button.jsx';
 import { authApi } from '../../api/authApi.js';
+import { roomApi } from '../../api/roomApi.js';
 import useSocketStore from '../../store/useSocketStore.js';
 import { SOCKET_EVENTS } from '../../utils/constants.js';
 
-const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantIds = [] }) => {
+const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantIds = [], onParticipantsAdded }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [selectedIds, setSelectedIds] = useState(new Set());
+  const [isAdding, setIsAdding] = useState(false);
+  const [error, setError] = useState(null);
   const { emit, on, off, isConnected } = useSocketStore();
 
   const existingIdsSet = useMemo(() => new Set(existingParticipantIds.filter(Boolean)), [existingParticipantIds]);
@@ -52,15 +56,30 @@ const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantI
     };
   }, [query, isOpen]);
 
+  // Listen for socket events as backup/confirmation
   useEffect(() => {
     if (!isOpen || !isConnected) return;
     const handleSuccess = (data) => {
       if (data?.roomId !== roomId) return;
-      onClose?.();
+      // Socket event confirms the addition, refresh if callback provided
+      if (onParticipantsAdded && data?.count > 0) {
+        onParticipantsAdded(data);
+      }
+    };
+    const handleAdded = (data) => {
+      if (data?.roomId !== roomId) return;
+      // Refresh participants list
+      if (onParticipantsAdded) {
+        onParticipantsAdded(data);
+      }
     };
     on(SOCKET_EVENTS.PARTICIPANTS_ADDED_SUCCESS, handleSuccess);
-    return () => off(SOCKET_EVENTS.PARTICIPANTS_ADDED_SUCCESS, handleSuccess);
-  }, [isOpen, isConnected, roomId, on, off, onClose]);
+    on(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleAdded);
+    return () => {
+      off(SOCKET_EVENTS.PARTICIPANTS_ADDED_SUCCESS, handleSuccess);
+      off(SOCKET_EVENTS.PARTICIPANTS_ADDED, handleAdded);
+    };
+  }, [isOpen, isConnected, roomId, on, off, onParticipantsAdded]);
 
   const toggleSelect = (userId) => {
     setSelectedIds((prev) => {
@@ -69,13 +88,47 @@ const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantI
       else next.add(userId);
       return next;
     });
+    setError(null); // Clear error when selection changes
   };
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     const participantIds = Array.from(selectedIds).filter((id) => !existingIdsSet.has(id));
-    if (!participantIds.length) return onClose?.();
-    if (!isConnected || !emit) return;
-    emit(SOCKET_EVENTS.ADD_PARTICIPANTS, { roomId, participantIds });
+    if (!participantIds.length) {
+      setError('Please select at least one user to add');
+      return;
+    }
+
+    setIsAdding(true);
+    setError(null);
+
+    try {
+      // Use REST API for better error handling and immediate feedback
+      const result = await roomApi.addParticipants(roomId, participantIds);
+      
+      if (result?.added && result.added.length > 0) {
+        // Success - notify parent and close modal
+        if (onParticipantsAdded) {
+          onParticipantsAdded({ roomId, participants: result.room?.participants || [], added: result.added });
+        }
+        onClose?.();
+        
+        // Also emit socket event for real-time updates (optional, API already handles this)
+        if (isConnected && emit) {
+          emit(SOCKET_EVENTS.ADD_PARTICIPANTS, { roomId, participantIds });
+        }
+      } else if (result?.skipped && result.skipped.length > 0) {
+        // All users were skipped (already participants)
+        setError(`All selected users are already in the room`);
+      } else {
+        setError('No participants were added');
+      }
+    } catch (err) {
+      const errorMsg = err.response?.data?.message || err.message || 'Failed to add participants';
+      setError(errorMsg);
+      console.error('Error adding participants:', err);
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   return (
@@ -128,15 +181,24 @@ const InviteParticipantsModal = ({ isOpen, onClose, roomId, existingParticipantI
           })}
         </div>
 
+        {error && (
+          <div className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-md">
+            {error}
+          </div>
+        )}
+
         <div className="flex items-center justify-end gap-2 pt-2">
-          <button onClick={onClose} className="px-3 py-2 text-sm border rounded-md hover:bg-gray-50">Cancel</button>
-          <button
+          <Button variant="secondary" onClick={onClose} disabled={isAdding}>
+            Cancel
+          </Button>
+          <Button
+            variant="primary"
             onClick={handleAdd}
-            className="px-3 py-2 text-sm rounded-md bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50"
-            disabled={!selectedIds.size}
+            disabled={!selectedIds.size || isAdding}
+            isLoading={isAdding}
           >
             Add {selectedIds.size ? `(${selectedIds.size})` : ''}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>
